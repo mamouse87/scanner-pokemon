@@ -3209,9 +3209,12 @@ async function readMarket(l, pid) {
   if (pid && state.pg?.p?.[pid]) return Object.assign({ v: 2, src: 'pg', upd: state.pg.at }, fromVals(l, state.pg.p[pid]));
   return null;
 }
-let upd = null; // aggiornamento in corso
+let upd = null, updForce = false; // aggiornamento in corso (e se è quello completo chiesto col pulsante)
 async function updatePrices(force) {
-  if (upd) return upd;
+  // "Aggiorna adesso" mentre gira l'aggiornamento automatico (che salta le carte lette nelle ultime 12 ore):
+  // aspetto che finisca e poi rileggo davvero tutto, invece di restituire quello automatico
+  if (upd) { if (!force || updForce) return upd; try { await upd; } catch (e) {} if (upd) return upd; }
+  updForce = !!force;
   state.standby = state.standby || {};
   const jobs = [
     ...Object.entries(state.listings).map(([k, l]) => ({ k, l, sb: false })),

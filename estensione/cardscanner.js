@@ -11,6 +11,8 @@ window.__csMain = async (csExt) => {
   // nuovo modello (dati di TCGdex): ogni variante speciale è un prodotto Cardmarket a parte → lettera S + numero prodotto (p),
   // con il nome (vl, es. "Reverse Poké Ball") e la sigla (vb, es. "PB") mandati dal gestionale
   const isVx = v => v === 'S';
+  const VER = '29/11 b';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
+  const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;   // "1 copia", "3 copie"
   // ---------- grafica comune dei riquadri (isolata dalla grafica di Cardmarket con lo Shadow DOM) ----------
   const CS_CSS = `
     :host{all:initial}
@@ -62,7 +64,7 @@ window.__csMain = async (csExt) => {
     .msg{font-size:13px;color:#12284c;font-weight:600}
     .log{font-size:12.5px;line-height:1.5;max-height:26vh;overflow:auto}
     .log div{padding:1px 0}.log .warn{color:#b4541c}.log .err{color:#b42318;font-weight:600}.log .ok{color:#1c7c47;font-weight:600}.log .mutd{color:#6b7587}
-    .ft{padding:9px 16px;border-top:1px solid #e3e8f0;background:#f6f8fb;font-size:12px;display:flex;gap:14px;justify-content:flex-end;white-space:nowrap;align-items:center}
+    .ft{padding:9px 16px;border-top:1px solid #e3e8f0;background:#f6f8fb;font-size:12px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:flex-end;align-items:center}.ft>*{white-space:nowrap}
     .ft a{color:#5b6678;text-decoration:none}.ft a:hover{color:#12284c;text-decoration:underline}
     .hide{display:none!important}
     .ag{padding:6px 14px;font-size:12px;color:#5b6577;background:#f4f6fa;border-bottom:1px solid #e3e7ee}.ag.old{background:#fff4e5;color:#8a4b00}
@@ -243,13 +245,14 @@ window.__csMain = async (csExt) => {
       R.getElementById('pnIn').innerHTML = stepsHtml(['Leggi le offerte', 'Invia al gestionale'], fresh ? 1 : 0, sent ? 2 : fresh ? 1 : 0) + `<div class="bd">
         <div class="card info"><div class="nm">Controllo del magazzino</div>
           <div>Leggo tutte le tue offerte di carte singole (tutte le pagine, Normali e Reverse; oltre le 300 che Cardmarket mostra, set per set) e le mando al gestionale, che ti mostra le differenze.</div>
-          <div class="mut">Su Cardmarket non cambio nulla. · versione 22/11 d</div></div>
+          <div class="mut">Su Cardmarket non cambio nulla.</div></div>
         <div class="msg" id="oProg">${escH(msg)}</div>
-        ${fresh ? `<button class="big go" id="kSend">📤 Invia al gestionale (${offers.list.length} offerte)</button>` : `<button class="big navy" id="oRead">🔎 Leggi le mie offerte</button>`}
-        ${fresh ? `<div class="stat"><span><b>${offers.list.length}</b> offerte · ${offers.list.reduce((a, o) => a + (o.qty || 1), 0)} copie</span><span class="mut">${offers.list.filter(o => o.rev).length} Reverse</span></div>` : ''}
-      </div><div class="ft">${fresh ? '<a href="#" id="oRead">Rileggi le offerte</a>' : ''}<a href="#" id="kExit">Esci dal controllo</a></div>`;
+        ${fresh ? (sent ? `<button class="big go" disabled>✓ Inviato al gestionale (${pl(offers.list.length, 'offerta', 'offerte')})</button>` : `<button class="big go" id="kSend">📤 Invia al gestionale (${pl(offers.list.length, 'offerta', 'offerte')})</button>`) : `<button class="big navy" id="oRead">🔎 Leggi le mie offerte</button>`}
+        ${fresh ? `<div class="stat"><span><b>${offers.list.length}</b> offerte · ${pl(offers.list.reduce((a, o) => a + (o.qty || 1), 0), 'copia', 'copie')}</span><span class="mut">${offers.list.filter(o => o.rev).length} Reverse</span></div>` : ''}
+      </div><div class="ft">${fresh && sent ? '<a href="#" id="kResend" title="Rimanda lo stesso controllo, se il gestionale non l\'ha ricevuto">Invia di nuovo</a>' : ''}${fresh ? '<a href="#" id="oRead">Rileggi le offerte</a>' : ''}<a href="#" id="kExit">Esci dal controllo</a><span class="mut">v. ${VER}</span></div>`;
       R.querySelectorAll('#oRead').forEach(b => b.onclick = e => { e.preventDefault(); readAll(); });
-      if ($o('kSend')) $o('kSend').onclick = sendCheck;
+      if ($o('kSend')) $o('kSend').onclick = () => sendCheck();
+      if ($o('kResend')) $o('kResend').onclick = e => { e.preventDefault(); sendCheck(); };
       $o('kExit').onclick = e => { e.preventDefault(); check = 0; ls.set('cs_check', 0); msg = ''; render(); };
     }
     // controllo + correzione: dopo la lettura preparo l'elenco delle carte con copie in più su Cardmarket
@@ -273,14 +276,14 @@ window.__csMain = async (csExt) => {
       check = 0; ls.set('cs_check', 0);
       tab = 'todo';
       render();
-      prog(`Lette ${offers.list.length} offerte. ${fix.length} ${fix.length === 1 ? 'carta ha' : 'carte hanno'} più copie su Cardmarket che nel gestionale: premi ▶ Correggi le quantità. Alla fine "Invia al gestionale" manda anche il controllo.`);
+      prog(`Lette ${pl(offers.list.length, 'offerta', 'offerte')}. ${fix.length} ${fix.length === 1 ? 'carta ha' : 'carte hanno'} più copie su Cardmarket che nel gestionale: premi ▶ Correggi le quantità. Alla fine "Invia al gestionale" manda anche il controllo.`);
     }
     function sendCheck(fixed) {
       const ex = [], o = offers.list.map(x => { let i = ex.indexOf(x.exp); if (i < 0) i = ex.push(x.exp) - 1; const r = [x.code, x.num, x.rev ? 1 : 0, x.lang, x.qty || 1, x.price, x.name, i]; if (x.sl) r.push(x.sl); return r; });
-      const enc = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, at: offers.at, ex, o, full: offers.full === false ? 0 : 1, rx: offers.rx || [], warn: offers.warn || [], fixed: fixed || [] }))));
+      const enc = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, at: offers.at, ex, o, full: offers.full === false ? 0 : 1, rx: offers.rx || [], warn: offers.warn || [], fixed: Array.isArray(fixed) ? fixed : [] }))));
       toGest('#cmchk=' + encodeURIComponent(enc));
       ls.set('cs_check_sent', check);
-      prog(`Inviate ${o.length} offerte al gestionale ✓ Guarda il risultato nella scheda "Controllo".`);
+      prog(`Inviate ${pl(o.length, 'offerta', 'offerte')} al gestionale ✓ Guarda il risultato nella scheda "Controllo".`);
       renderCheck();
     }
     function render() {
@@ -300,18 +303,22 @@ window.__csMain = async (csExt) => {
       const todo = m.filter(x => x.o && x.st !== 'ok' && x.st !== 'same' && x.st !== 'zero');
       const step = !job ? 0 : !offers ? 0 : todo.length ? 1 : 2;
       const sentOk = job && done.__sent;
+      // risultati già mandati al gestionale: il pulsante si riaccende solo se nel frattempo ne hai fatti altri
+      const sentK = new Set(done.__sentK || (sentOk ? fatte.map(x => x.it.k) : []));
+      const unsent = fatte.filter(x => !sentK.has(x.it.k));
       const pct = found.length ? Math.round(fatte.length / found.length * 100) : 0;
       const listOf = tab === 'todo' ? todo : tab === 'done' ? fatte : miss;
       const auto = ls.get('cs_edit_auto', false);
       let primary = '';
       if (job && !offers) primary = `<button class="big navy" id="oRead">🔎 Leggi le mie offerte</button>`;
       else if (job && todo.length) primary = `<button class="big" id="oGo">${running ? '⏸ Metti in pausa' : isQ ? `▶ Correggi le quantità (${todo.length})` : `▶ Cambia i prezzi (${todo.length})`}</button>`;
-      else if (job) primary = `<button class="big go" id="oSend">📤 Invia al gestionale (${fatte.length})</button>`;
+      else if (job) primary = sentOk && !unsent.length ? `<button class="big go" disabled>✓ Inviati al gestionale (${fatte.length})</button>`
+        : `<button class="big go" id="oSend">📤 Invia al gestionale (${fatte.length})</button>`;
       R.getElementById('pnIn').innerHTML = (job ? stepsHtml(['Leggi le offerte', isQ ? 'Correggi le quantità' : 'Cambia i prezzi', 'Invia al gestionale'], step, sentOk ? 3 : step) : '') + `<div class="bd">
         ${job ? `<div class="card info"><div class="nm">${escH(job.name)}</div>
-            ${isQ ? `<div>${job.items.length} carte · porto le <b>copie</b> su Cardmarket a quelle del gestionale</div>
+            ${isQ ? `<div>${pl(job.items.length, 'carta', 'carte')} · porto le <b>copie</b> su Cardmarket a quelle del gestionale</div>
             <div class="mut">Il prezzo non cambia. Le offerte che devono scendere a 0 copie le togli tu da Cardmarket (lo script non cancella offerte).</div>`
-            : `<div>${job.items.length} offerte da cambiare · nuovo prezzo <b>${ruleTxt(job)}</b></div>
+            : `<div>${pl(job.items.length, 'offerta', 'offerte')} da cambiare · nuovo prezzo <b>${ruleTxt(job)}</b></div>
             <div class="mut">Il gestionale ha calcolato il prezzo di ogni carta, Normali e Reverse separate.</div>`}</div>`
           : `<div class="card warn"><b>Nessun elenco di prezzi.</b><br>Nel gestionale premi <b>✏️ Cambia prezzi su Cardmarket</b>, scegli il prezzo e premi "Apri le mie offerte": poi premi di nuovo questo pulsante.</div>
              <button class="big navy" id="kStart">🔎 Controlla il magazzino con il gestionale</button>`}
@@ -324,12 +331,12 @@ window.__csMain = async (csExt) => {
           <div><div class="tabs"><button class="tab ${tab === 'todo' ? 'on' : ''}" data-t="todo">Da fare (${todo.length})</button><button class="tab ${tab === 'done' ? 'on' : ''}" data-t="done">Fatte (${fatte.length})</button><button class="tab ${tab === 'miss' ? 'on' : ''}" data-t="miss">Non trovate (${miss.length})</button></div>
             <div class="list">${listOf.length ? listOf.map(x => `<div class="li"><span class="c">${escH((x.it.code || '') + ' ' + x.it.u)}${isVx(x.it.v) ? ' <span class="rv" style="background:#d99a00">' + escH(x.it.vb || 'SP') + '</span>' : x.it.rev ? ' <span class="rv">R</span>' : ''}</span>
               <span class="n">${escH(x.it.n || x.o?.name || '')}</span>
-              <span class="p">${x.it.qt != null ? `${x.o ? x.o.qty : '—'} → <b>${x.tq ?? x.it.qt} copie</b>` : `${x.o ? eur(x.o.price) : eur(x.it.old)} → <b>${eur(x.it.price)}</b>`} ${!x.o ? '' : x.st === 'zero' ? '<span class="pill err">togli a mano</span>' : x.st === 'ok' ? '<span class="pill ok">fatto</span>' : x.st === 'same' ? '<span class="pill ok">già così</span>' : x.st === 'skip' ? '<span class="pill oth">saltata</span>' : x.st === 'err' ? '<span class="pill err">errore</span>' : ''}</span>
+              <span class="p">${x.it.qt != null ? `${x.o ? x.o.qty : '—'} → <b>${pl(x.tq ?? x.it.qt, 'copia', 'copie')}</b>` : `${x.o ? eur(x.o.price) : eur(x.it.old)} → <b>${eur(x.it.price)}</b>`} ${!x.o ? '' : x.st === 'zero' ? '<span class="pill err">togli a mano</span>' : x.st === 'ok' ? '<span class="pill ok">fatto</span>' : x.st === 'same' ? '<span class="pill ok">già così</span>' : x.st === 'skip' ? '<span class="pill oth">saltata</span>' : x.st === 'err' ? '<span class="pill err">errore</span>' : ''}</span>
               ${!x.o || (x.st === 'err' && x.why) ? `<span class="why">${escH(x.why || '')}</span>` : ''}</div>`).join('')
               : `<div class="mut" style="padding:10px 2px">${tab === 'todo' ? 'Nessuna offerta da cambiare.' : tab === 'done' ? 'Ancora nessuna.' : 'Tutte le carte dell\'elenco sono su Cardmarket.'}</div>`}</div></div>
-          ${todo.length && fatte.length ? `<div class="row"><button class="sec" id="oSend">📤 Invia al gestionale le ${fatte.length} già cambiate</button></div>` : ''}`
+          ${todo.length && unsent.length ? `<div class="row"><button class="sec" id="oSend">📤 Invia al gestionale le ${fatte.length} già cambiate</button></div>` : ''}`
           : !job ? '' : ''}
-      </div><div class="ft">${offers ? `<span class="mut" style="margin-right:auto">${offers.list.length} offerte lette alle ${new Date(offers.at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}</span>` : ''}${job && offers ? '<a href="#" id="oVer" title="Rilegge le offerte e controlla che i prezzi su Cardmarket siano davvero cambiati">Verifica i prezzi</a><a href="#" id="oRead">Rileggi le offerte</a>' : ''}${job && job.fromCheck ? '<a href="#" id="oSendChk" title="Manda il controllo al gestionale con le correzioni fatte finora">Invia il controllo</a>' : ''}<a href="#" id="oClip">Incolla elenco</a><span class="mut" style="margin-left:8px">v. 29/11</span></div>`;
+      </div><div class="ft">${offers ? `<span class="mut" style="margin-right:auto">${pl(offers.list.length, 'offerta', 'offerte')} lette alle ${new Date(offers.at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}</span>` : ''}${job && offers ? '<a href="#" id="oVer" title="Rilegge le offerte e controlla che i prezzi su Cardmarket siano davvero cambiati">Verifica i prezzi</a><a href="#" id="oRead">Rileggi le offerte</a>' : ''}${job && sentOk ? '<a href="#" id="oResend" title="Rimanda gli stessi risultati, se il gestionale non li ha ricevuti">Invia di nuovo</a>' : ''}${job && job.fromCheck ? '<a href="#" id="oSendChk" title="Manda il controllo al gestionale con le correzioni fatte finora">Invia il controllo</a>' : ''}<a href="#" id="oClip">Incolla elenco</a><span class="mut" style="margin-left:8px">v. ${VER}</span></div>`;
       $o('oClip').onclick = async e => {
         e.preventDefault();
         let t = ''; try { t = await navigator.clipboard.readText(); } catch (er) { t = prompt('Incolla qui il testo copiato dal gestionale (inizia con csedit=)') || ''; }
@@ -338,6 +345,7 @@ window.__csMain = async (csExt) => {
       R.querySelectorAll('#oRead').forEach(b => b.onclick = e => { e.preventDefault(); readAll(); });
       R.querySelectorAll('#oSend').forEach(b => b.onclick = () => send());
       if ($o('oSendChk')) $o('oSendChk').onclick = e => { e.preventDefault(); send(); };
+      if ($o('oResend')) $o('oResend').onclick = e => { e.preventDefault(); send(); };
       if ($o('oGo')) $o('oGo').onclick = () => { if (running) { stopReq = true; prog('Mi fermo dopo questa carta…'); } else run(); };
       if ($o('oAuto')) $o('oAuto').onchange = () => ls.set('cs_edit_auto', $o('oAuto').checked);
       if ($o('oVer')) $o('oVer').onclick = e => { e.preventDefault(); verify(); };
@@ -460,7 +468,7 @@ window.__csMain = async (csExt) => {
       }
       running = false;
       render();
-      prog(`Lette ${offers.list.length} offerte (${offers.list.filter(o => o.rev).length} Reverse)` + (offers.full === false ? `, set per set (${offers.rx.length} set).` : '.') + (warn.length ? ' ⚠ ' + warn.join(' · ') : ''));
+      prog(`Lette ${pl(offers.list.length, 'offerta', 'offerte')} (${offers.list.filter(o => o.rev).length} Reverse)` + (offers.full === false ? `, set per set (${offers.rx.length} set).` : '.') + (warn.length ? ' ⚠ ' + warn.join(' · ') : ''));
       if (check) prepareFix();
     }
 
@@ -710,7 +718,7 @@ window.__csMain = async (csExt) => {
       running = false; render();
       const left = matchAll().filter(x => x.o && x.st !== 'ok' && x.st !== 'same' && x.st !== 'zero').length;
       const zero = matchAll().filter(x => x.st === 'zero');
-      prog(left ? (lastErr ? `⚠ ${lastErr}` : `Fermo. Mancano ${left} offerte: premi ▶ per continuare.`) : `Finito ✓${zero.length ? ` Togli tu da Cardmarket ${zero.length === 1 ? "l'offerta che va" : 'le ' + zero.length + ' offerte che vanno'} a 0 copie (${zero.map(x => x.o.name).join(', ')}).` : ''} Ogni carta è stata ricontrollata su Cardmarket: premi "📤 Invia al gestionale".`);
+      prog(left ? (lastErr ? `⚠ ${lastErr}` : `Fermo. Mancano ${pl(left, 'offerta', 'offerte')}: premi ▶ per continuare.`) : `Finito ✓${zero.length ? ` Togli tu da Cardmarket ${zero.length === 1 ? "l'offerta che va" : 'le ' + zero.length + ' offerte che vanno'} a 0 copie (${zero.map(x => x.o.name).join(', ')}).` : ''} Ogni carta è stata ricontrollata su Cardmarket: premi "📤 Invia al gestionale".`);
     }
 
     // ---- verifica: rilegge le offerte e controlla i prezzi ----
@@ -752,13 +760,13 @@ window.__csMain = async (csExt) => {
         job.done = 1; ls.set(EKEY, null); job = null;
         check = 0; ls.set('cs_check', 0);
         render();
-        prog(`Inviato il controllo al gestionale ✓ (${fixed.filter(r => !r.zero).length} carte corrette su Cardmarket). Guarda la scheda "Controllo".`);
+        prog(`Inviato il controllo al gestionale ✓ (${pl(fixed.filter(r => !r.zero).length, 'carta', 'carte')} corrette su Cardmarket). Guarda la scheda "Controllo".`);
         return;
       }
       if (!res.length) { alert(job.type === 'qty' ? 'Nessuna quantità corretta da inviare.' : 'Nessun prezzo cambiato da inviare.'); return; }
       const enc = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, type: job.type || 'edit', name: job.name, res }))));
       toGest('#cmedit=' + encodeURIComponent(enc));
-      done.__sent = 1; ls.set(DKEY, done);
+      done.__sent = 1; done.__sentK = res.map(r => r.k); ls.set(DKEY, done);
       prog(`Inviati ${res.length} ${job.type === 'qty' ? 'risultati' : 'prezzi'} al gestionale ✓`);
       render();
     }
@@ -779,12 +787,12 @@ window.__csMain = async (csExt) => {
     if (j && !j.done) {
       const opt = sel && [...sel.options].find(o => simp0(o.textContent) === simp0(j.set));
       const id = j.cm || (opt ? opt.value : '');
-      if (confirm(`Il gestionale ha preparato ${j.items.reduce((a, it) => a + it.q, 0)} copie di "${j.set}".\n\nVado alla pagina "Inserisci carte bulk"${id ? ' del set' : ''}? Quando si apre, ${AGAIN}.`))
+      if (confirm(`Il gestionale ha preparato ${pl(j.items.reduce((a, it) => a + it.q, 0), 'copia', 'copie')} di "${j.set}".\n\nVado alla pagina "Inserisci carte bulk"${id ? ' del set' : ''}? Quando si apre, ${AGAIN}.`))
         location.href = '/it/Pokemon/Stock/ListingMethods/BulkListing' + (id ? '?idExpansion=' + encodeURIComponent(id) : '');
       return;
     }
     let ej = null; try { ej = JSON.parse(localStorage.getItem('cs_edit')); } catch (e) {}
-    if (ej && confirm(`Il gestionale ha preparato "${ej.name}" (${ej.items.length} prezzi da cambiare).\n\nVado alla pagina delle tue offerte? Quando si apre, ${EXT ? 'premi l\'icona di Card Scanner in alto in Chrome' : 'premi di nuovo il pulsante Card Scanner'}.`)) { location.href = '/it/Pokemon/Stock/Offers/Singles'; return; }
+    if (ej && confirm(`Il gestionale ha preparato "${ej.name}" (${pl(ej.items.length, 'prezzo', 'prezzi')} da cambiare).\n\nVado alla pagina delle tue offerte? Quando si apre, ${EXT ? 'premi l\'icona di Card Scanner in alto in Chrome' : 'premi di nuovo il pulsante Card Scanner'}.`)) { location.href = '/it/Pokemon/Stock/Offers/Singles'; return; }
     alert('Apri prima la pagina "Inserisci carte bulk" di Cardmarket per un\'espansione, poi premi di nuovo il pulsante (o l\'icona di Card Scanner).\n\nSe hai preparato le carte nel gestionale ("Metti in vendita su Cardmarket"), apri Cardmarket da lì.');
     return;
   }
@@ -828,7 +836,7 @@ window.__csMain = async (csExt) => {
       <div><label class="mut" for="csComment">Commento sulle offerte</label><input id="csComment" placeholder="es. Collezione privata"></div>
       <details id="csDet" class="hide"><summary class="mut" style="cursor:pointer">Dettagli della compilazione</summary><div id="csLog" class="log"></div></details>
     </div>
-    <div class="ft"><a href="#" id="csClip">Incolla elenco dal gestionale</a><a href="#" id="csCat" title="Manda al gestionale l'elenco delle carte e delle sigle di questo set (senza metterle in vendita)">Aggiorna i dati del set nel gestionale</a></div>`;
+    <div class="ft"><a href="#" id="csClip">Incolla elenco dal gestionale</a><a href="#" id="csCat" title="Manda al gestionale l'elenco delle carte e delle sigle di questo set (senza metterle in vendita)">Aggiorna i dati del set nel gestionale</a><span class="mut">v. ${VER}</span></div>`;
   const $ = id => PR.getElementById(id);
   const LOGC = { '#ff9f43': 'warn', '#ff3b3b': 'err', '#ff6b6b': 'err', '#3ecf6e': 'ok', '#9aa3ad': 'mutd' };
   const log = (t, color) => {
@@ -1173,7 +1181,7 @@ window.__csMain = async (csExt) => {
     }).join('');
     lastCounts = { tot, sent, hereLeft, otherLeft, leftVx, leftMain };
     box.classList.remove('hide');
-    box.innerHTML = `<div class="stat"><span>Inviate al gestionale <b>${sent}</b> di ${tot} copie</span><span class="mut">${hereLeft} da compilare qui · ${otherLeft} in altre pagine</span></div>
+    box.innerHTML = `<div class="stat"><span>Inviate al gestionale <b>${sent}</b> di ${pl(tot, 'copia', 'copie')}</span><span class="mut">${hereLeft} da compilare qui · ${otherLeft} in altre pagine</span></div>
       <div class="bar"><i style="width:${tot ? Math.round(sent / tot * 100) : 0}%"></i></div>
       <details style="margin-top:8px"><summary class="mut" style="cursor:pointer">Elenco delle carte (${list.length})</summary><div class="list">${rowsHtml}</div></details>
       <div style="text-align:right;margin-top:4px"><a href="#" id="csReset" class="mut">Azzera l'avanzamento</a></div>`;
@@ -1196,7 +1204,7 @@ window.__csMain = async (csExt) => {
     const n = (live.length ? live : lastSnap).reduce((a, r) => a + r.q, 0);
     b.disabled = false; b.dataset.sent = '';
     b.classList.toggle('hide', !n);
-    b.textContent = `📤 Le ho messe in vendita: invia al gestionale (${n} copie)`;
+    b.textContent = `📤 Le ho messe in vendita: invia al gestionale (${pl(n, 'copia', 'copie')})`;
     steps();
   }
   // ---------- controllo della messa in vendita: copie del set su Cardmarket prima e dopo ----------
@@ -1284,17 +1292,17 @@ window.__csMain = async (csExt) => {
             const there = miss.filter(r => (A.map[offKey(r)] || 0) >= r.q);
             if (there.length) {
               const tq = there.reduce((a, r) => a + r.q, 0), tt = there.slice(0, 12).map(r => `${r.u}${vTagT(r)} ×${r.q}`).join(', ') + (there.length > 12 ? '…' : '');
-              if (confirm(`Queste carte ora sono in vendita su Cardmarket, ma c'erano già quando ho controllato dopo "Compila": ${tt} (${tq} copie).\n\nSuccede se le hai messe in vendita mentre leggevo o se hai premuto di nuovo "Compila" dopo averle messe in vendita.\n\nLe hai messe in vendita adesso tu? OK = le invio al gestionale. Annulla = no, erano già in vendita da prima.`)) {
+              if (confirm(`Queste carte ora sono in vendita su Cardmarket, ma c'erano già quando ho controllato dopo "Compila": ${tt} (${pl(tq, 'copia', 'copie')}).\n\nSuccede se le hai messe in vendita mentre leggevo o se hai premuto di nuovo "Compila" dopo averle messe in vendita.\n\nLe hai messe in vendita adesso tu? OK = le invio al gestionale. Annulla = no, erano già in vendita da prima.`)) {
                 there.forEach(r => { ok.push(r); miss.splice(miss.indexOf(r), 1); });
               }
             }
             const mq = miss.reduce((a, r) => a + r.q, 0), txt = miss.slice(0, 12).map(r => `${r.u}${vTagT(r)} ×${r.q}`).join(', ') + (miss.length > 12 ? '…' : '');
             if (!miss.length) { /* tutte confermate */ }
             else if (!ok.length) {
-              log(`⚠ Su Cardmarket non risulta in vendita nessuna delle ${tot} copie compilate: non ho inviato nulla. Premi "Mettere in vendita le carte" (o controlla gli errori di Cardmarket) e poi di nuovo il pulsante verde.`, '#ff6b6b');
+              log(`⚠ Su Cardmarket non risulta in vendita nessuna delle ${pl(tot, 'copia', 'copie')} compilate: non ho inviato nulla. Premi "Mettere in vendita le carte" (o controlla gli errori di Cardmarket) e poi di nuovo il pulsante verde.`, '#ff6b6b');
               lastSnap = rows; return;
             }
-            else if (!confirm(`Su Cardmarket risultano in vendita ${tot - mq} copie su ${tot}.\n\nNon risultano: ${txt} (${mq} copie). Forse Cardmarket le ha rifiutate.\n\nInvio al gestionale solo le ${tot - mq} copie che risultano in vendita?`)) { lastSnap = rows; log('Invio annullato: niente è cambiato nel gestionale.'); return; }
+            else if (!confirm(`Su Cardmarket risultano in vendita ${pl(tot - mq, 'copia', 'copie')} su ${tot}.\n\nNon risultano: ${txt} (${pl(mq, 'copia', 'copie')}). Forse Cardmarket le ha rifiutate.\n\nInvio al gestionale solo le ${pl(tot - mq, 'copia', 'copie')} che risultano in vendita?`)) { lastSnap = rows; log('Invio annullato: niente è cambiato nel gestionale.'); return; }
             rows = ok;
           }
         }
@@ -1302,7 +1310,7 @@ window.__csMain = async (csExt) => {
     } catch (e) { checked = false; }
     finally { sending = false; $('csGest').disabled = false; }
     if (!checked && auto) { lastSnap = rows; return 'stop'; }
-    if (!checked && !confirm(`Non riesco a controllare su Cardmarket che le ${tot} copie siano davvero in vendita.\n\nLe hai messe in vendita con "Mettere in vendita le carte"? Se sì, premi OK e le invio al gestionale.`)) { lastSnap = rows; return; }
+    if (!checked && !confirm(`Non riesco a controllare su Cardmarket che le ${pl(tot, 'copia', 'copie')} siano davvero in vendita.\n\nLe hai messe in vendita con "Mettere in vendita le carte"? Se sì, premi OK e le invio al gestionale.`)) { lastSnap = rows; return; }
     lastSnap = []; before = null;
     const entry = { exp: exp.id, name: exp.name, at: new Date().toISOString(), rows, cards: catalog() };
     // segno nella lista le carte inviate
@@ -1315,8 +1323,8 @@ window.__csMain = async (csExt) => {
     const left = [...w.entries()].reduce((a, [k, x]) => a + Math.max(0, x.qty - (done[k] || 0)), 0);
     const aj = activeJob();
     if (aj && !left) { aj.done = true; try { localStorage.setItem(JKEY, JSON.stringify(aj)); } catch (e) {} }
-    log(`Inviate al gestionale ${rows.reduce((a, r) => a + r.q, 0)} copie: ora nel gestionale risultano In vendita.` +
-      (left ? ` Restano ${left} copie della lista da mettere in vendita (in questa o in altre pagine).` : ' Tutta la lista è stata inviata ✔'), left ? '#ff9f43' : '#3ecf6e');
+    log(`Inviate al gestionale ${pl(rows.reduce((a, r) => a + r.q, 0), 'copia', 'copie')}: ora nel gestionale risultano In vendita.` +
+      (left ? ` Restano ${pl(left, 'copia', 'copie')} della lista da mettere in vendita (in questa o in altre pagine).` : ' Tutta la lista è stata inviata ✔'), left ? '#ff9f43' : '#3ecf6e');
     return 'sent';
   }
   function sendToGest(listed) {
@@ -1331,7 +1339,7 @@ window.__csMain = async (csExt) => {
     toGest('#cm2=' + encodeURIComponent(enc));
   }
   $('csGest').onclick = sendCompiled;
-  $('csCat').onclick = e => { e.preventDefault(); sendToGest([]); };
+  $('csCat').onclick = e => { e.preventDefault(); sendToGest([]); log(`✓ Dati del set "${expansion().name}" inviati al gestionale ✓ (carte e sigle, niente messo in vendita).`, '#3ecf6e'); };
   form.addEventListener('input', () => { if (!$('csGest').disabled) showGest(); });
   // ---------- elenco dal gestionale ----------
   function jobText(j) {
@@ -1370,7 +1378,7 @@ window.__csMain = async (csExt) => {
       const toSup = !!(j.cmx && j.items.every(it => isVx(it.v)));
       const id = (toSup ? j.cmx : '') || j.cm || (opt ? opt.value : '');
       box.className = 'card warn';
-      box.innerHTML = `<div class="nm">${esc(j.name || j.set)}</div><div>Il gestionale ha preparato <b>${esc(j.set)}</b> (${copies} copie), ma questa pagina è <b>${esc(exp.name || '?')}</b>.</div>` +
+      box.innerHTML = `<div class="nm">${esc(j.name || j.set)}</div><div>Il gestionale ha preparato <b>${esc(j.set)}</b> (${pl(copies, 'copia', 'copie')}), ma questa pagina è <b>${esc(exp.name || '?')}</b>.</div>` +
         (id ? `<button class="big navy" id="csJobGo" style="margin-top:10px">Vai a ${esc(toSup ? j.setx || j.set + ': Supplementi' : j.set)}</button><div class="mut" style="margin-top:6px">Quando la pagina si apre, ${AGAIN}.</div>` : '<div class="mut">Scegli il set giusto in "Edizione" e premi di nuovo il pulsante.</div>');
       if (id) $('csJobGo').onclick = e => { e.preventDefault(); location.href = location.pathname + '?idExpansion=' + encodeURIComponent(id); };
       $('csGo').classList.add('hide'); $('csSteps').innerHTML = stepsHtml(['Elenco dal gestionale', 'Compila la pagina', 'Metti in vendita e invia'], 0, 0);
@@ -1386,10 +1394,10 @@ window.__csMain = async (csExt) => {
     $('csPrice').checked = true;
     const nM = j.items.filter(it => it.mp != null).length, nMiss = j.items.filter(it => it.mp == null && it.lo == null && it.t == null).length;
     box.innerHTML = `<div class="nm">${esc(j.name || 'Elenco dal gestionale')}</div>
-      <div>${esc(j.set)} · ${copies} copie (${j.items.length} righe) · prezzo <b>${rule}</b></div>` +
-      (j.items.some(it => isVx(it.v)) ? `<div class="mut">${j.items.filter(it => isVx(it.v)).reduce((a, it) => a + it.q, 0)} copie sono varianti speciali (${[...new Set(j.items.filter(it => isVx(it.v)).map(it => it.vl).filter(Boolean))].map(esc).join(', ')}): si mettono in vendita nella pagina <b>${esc(j.setx || j.set + ': Supplementi')}</b>${String(j.cmx) === exp.id ? ' (questa)' : j.cmx ? ` · <a href="${esc(location.pathname + '?idExpansion=' + encodeURIComponent(j.cmx))}">vai alla pagina dei Supplementi</a>` : ' · non la trovo nel menu "Edizione"'}${String(j.cmx) === exp.id && j.items.some(it => !isVx(it.v)) && j.cm ? ` · <a href="${esc(location.pathname + '?idExpansion=' + encodeURIComponent(j.cm))}">torna a ${esc(j.set)}</a>` : ''}.</div>` : '') + `
+      <div>${esc(j.set)} · ${pl(copies, 'copia', 'copie')} (${pl(j.items.length, 'riga', 'righe')}) · prezzo <b>${rule}</b></div>` +
+      (j.items.some(it => isVx(it.v)) ? `<div class="mut">${pl(j.items.filter(it => isVx(it.v)).reduce((a, it) => a + it.q, 0), 'copia', 'copie')} sono varianti speciali (${[...new Set(j.items.filter(it => isVx(it.v)).map(it => it.vl).filter(Boolean))].map(esc).join(', ')}): si mettono in vendita nella pagina <b>${esc(j.setx || j.set + ': Supplementi')}</b>${String(j.cmx) === exp.id ? ' (questa)' : j.cmx ? ` · <a href="${esc(location.pathname + '?idExpansion=' + encodeURIComponent(j.cmx))}">vai alla pagina dei Supplementi</a>` : ' · non la trovo nel menu "Edizione"'}${String(j.cmx) === exp.id && j.items.some(it => !isVx(it.v)) && j.cm ? ` · <a href="${esc(location.pathname + '?idExpansion=' + encodeURIComponent(j.cm))}">torna a ${esc(j.set)}</a>` : ''}.</div>` : '') + `
       <div class="mut">Prezzi calcolati dal gestionale, Normali e Reverse separate${nM ? ` · ${nM} con il prezzo fissato nel gestionale (scritto da te o già in vendita)` : ''}.</div>` +
-      (nMiss ? `<div style="color:#b42318;font-size:12.5px;margin-top:4px">${nMiss} carte senza prezzo di mercato: dopo la compilazione hanno il bordo rosso, scrivi tu il prezzo.</div>` : '');
+      (nMiss ? `<div style="color:#b42318;font-size:12.5px;margin-top:4px">${pl(nMiss, 'carta', 'carte')} senza prezzo di mercato: dopo la compilazione hanno il bordo rosso, scrivi tu il prezzo.</div>` : '');
     steps();
   }
   $('csClip').onclick = async e => {
@@ -1422,11 +1430,11 @@ window.__csMain = async (csExt) => {
     let u = null, what = '';
     if (mine && cur < tot) { u = new URL(location.href); u.searchParams.set('site', String(cur + 1)); what = `alla pagina ${cur + 1} di ${tot}`; }
     else {
-      if (mine) log(`⚠ Restano ${mine} copie della lista che non trovo da questa pagina in poi: controlla le pagine prima di questa o il set su Cardmarket.`, '#ff9f43');
+      if (mine) log(`⚠ Restano ${pl(mine, 'copia', 'copie')} della lista che non trovo da questa pagina in poi: controlla le pagine prima di questa o il set su Cardmarket.`, '#ff9f43');
       const to = !j ? '' : onSup ? j.cm : j.cmx;
       if (other && to) { u = new URL(location.origin + location.pathname); u.searchParams.set('idExpansion', String(to)); what = onSup ? `al set ${j.set}` : `a ${j.setx || 'Supplementi'} (varianti speciali)`; }
     }
-    if (!u) { if (!mine) log(`⚠ Restano ${c.otherLeft} copie della lista che non trovo da questa pagina in poi: controlla le pagine prima di questa o il set su Cardmarket.`, '#ff9f43'); return; }
+    if (!u) { if (!mine) log(`⚠ Restano ${pl(c.otherLeft, 'copia', 'copie')} della lista che non trovo da questa pagina in poi: controlla le pagine prima di questa o il set su Cardmarket.`, '#ff9f43'); return; }
     log(`➡ Tra 3 secondi vado ${what}…`, '#3ecf6e');
     const b = document.createElement('button'); b.className = 'big'; b.textContent = 'Resta qui'; b.style.marginTop = '6px';
     b.onclick = () => { stayHere = true; b.remove(); log('Resto su questa pagina.'); };
@@ -1497,7 +1505,7 @@ window.__csMain = async (csExt) => {
     const plus = (+$('csSign').value || 1) * Math.abs(parseInt($('csPlus').value || '0', 10) || 0) / 100;
     const comment = $('csComment').value.trim();
     const fmtPlus = plus ? ` ${plus > 0 ? '+' : '−'} ${Math.abs(plus).toFixed(2).replace('.', ',')} €` : '';
-    log(`${setName ? setName + ' · ' : ''}${LANG_NAME[lang]} · ${items.length} righe` +
+    log(`${setName ? setName + ' · ' : ''}${LANG_NAME[lang]} · ${pl(items.length, 'riga', 'righe')}` +
         (wantPrice ? ` · prezzo = ${BASE_NAME[base]}${fmtPlus}` : '') + (comment ? ` · commento "${comment}"` : ''));
 
     const byNum = new Map();
@@ -1549,7 +1557,7 @@ window.__csMain = async (csExt) => {
       if (it.rev) g.rev += it.qty; else g.normal += it.qty;
       byNum.set(k, g);
     }
-    if (skipped) log(`${skipped} copie della lista erano già state inviate al gestionale: non le compilo di nuovo.` +
+    if (skipped) log(`${pl(skipped, 'copia', 'copie')} della lista erano già state inviate al gestionale: non le compilo di nuovo.` +
       (!byNum.size ? ' Se non è vero, premi "azzera avanzamento" sotto la lista e poi di nuovo "Compila la pagina".' : ''), byNum.size ? '#9aa3ad' : '#ff9f43');
     if (missing.length) log('Non in questa pagina (altra pagina del set o set sbagliato): ' + missing.join(', '), '#ff9f43');
     if (rarFix.size) log('Rarità corretta: ' + [...rarFix].join(', ') + '. Il gestionale (dati TCGdex) indicava la versione Promo: ho usato la riga con la rarità della tua lista e il suo prezzo di Cardmarket (Da), controllalo.', '#9aa3ad');
@@ -1561,7 +1569,7 @@ window.__csMain = async (csExt) => {
     let total = 0, warnings = 0, noPrice = 0;
     const job = activeJob();
     const jobMap = job ? new Map(job.items.map(it => [isVx(it.v) ? 'p' + it.p + '|N' : norm(it.u) + '|' + (it.rev ? 'R' : 'N'), it])) : null;
-    if (job) log(`Prezzi dall'elenco del gestionale (${job.items.length} righe, calcolati per Normali e Reverse).`, '#9aa3ad');
+    if (job) log(`Prezzi dall'elenco del gestionale (${pl(job.items.length, 'riga', 'righe')}, calcolati per Normali e Reverse).`, '#9aa3ad');
     // la Price Guide serve solo per le Reverse che l'elenco del gestionale non copre
     const revNoJob = [...byNum.entries()].some(([gk, g]) => g.rev && (g.rf || !(jobMap && (() => { const ji = jobMap.get((g.jk || gk) + '|R'); return ji && (ji.mp != null || ji.lo != null || ji.t != null); })())));
     if (wantPrice && revNoJob) {
@@ -1615,8 +1623,8 @@ window.__csMain = async (csExt) => {
       }
       checks.forEach(c => log('   ⚠ ' + c, '#ff9f43'));
     }
-    if (noPrice) log(`\n⚠ ${noPrice} righe SENZA PREZZO (bordo rosso): scrivi tu il prezzo prima di metterle in vendita.`, '#ff3b3b');
-    log(`\nCompilate ${total} copie. Verde = normali, viola = Reverse${filled.some(f => isVx(f.v)) ? ', oro = varianti speciali' : ''}, arancione = da controllare (${warnings}).`, '#3ecf6e');
+    if (noPrice) log(`\n⚠ ${pl(noPrice, 'riga', 'righe')} SENZA PREZZO (bordo rosso): scrivi tu il prezzo prima di metterle in vendita.`, '#ff3b3b');
+    log(`\nCompilate ${pl(total, 'copia', 'copie')}. Verde = normali, viola = Reverse${filled.some(f => isVx(f.v)) ? ', oro = varianti speciali' : ''}, arancione = da controllare (${warnings}).`, '#3ecf6e');
     showGest();
     if (filled.length) log(autoOn() ? 'Controlla la pagina e premi tu "Mettere in vendita le carte" (quando qui compare "Pronto"): poi la invio io al gestionale e passo alla pagina dopo.' : 'Controlla la pagina e metti in vendita su Cardmarket (lo fai tu). Poi premi il pulsante verde "Invia al gestionale".', '#3ecf6e');
   }

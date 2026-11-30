@@ -3177,7 +3177,8 @@ function tcgBaseOf(setId, u) {
     let S = mem[p];
     if (!S) { try { S = (JSON.parse(localStorage.getItem('tcg:' + p)) || {}).d; } catch (e) {} }
     const c = (S?.cards || []).find(x => norm(x.localId) === norm(u));
-    if (c) { const V = varCache(c.id); return V && V.base ? String(V.base) : null; }
+    // solo varianti lette con le regole attuali (VAR_VER): quelle vecchie potevano avere la base sbagliata
+    if (c) { const V = varCache(c.id); return V && V.vv === VAR_VER && V.base ? String(V.base) : null; }
   }
   return null;
 }

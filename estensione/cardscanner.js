@@ -11,7 +11,7 @@ window.__csMain = async (csExt) => {
   // nuovo modello (dati di TCGdex): ogni variante speciale è un prodotto Cardmarket a parte → lettera S + numero prodotto (p),
   // con il nome (vl, es. "Reverse Poké Ball") e la sigla (vb, es. "PB") mandati dal gestionale
   const isVx = v => v === 'S';
-  const VER = '30/11';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
+  const VER = '30/11 b';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
   const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;   // "1 copia", "3 copie"
   // ---------- grafica comune dei riquadri (isolata dalla grafica di Cardmarket con lo Shadow DOM) ----------
   const CS_CSS = `
@@ -1511,7 +1511,7 @@ window.__csMain = async (csExt) => {
         (wantPrice ? ` · prezzo = ${BASE_NAME[base]}${fmtPlus}` : '') + (comment ? ` · commento "${comment}"` : ''));
 
     const byNum = new Map();
-    const missing = [], missVx = [], dupNum = new Set(), rarFix = new Set();
+    const missing = [], missVx = [], dupNum = new Set(), rarFix = new Set(), numFix = new Set();
     const vxPids = new Set(items.filter(x => isVx(x.v) && x.p).map(x => String(x.p)));
     const done = Object.assign({}, doneGet());
     let skipped = 0;
@@ -1535,7 +1535,15 @@ window.__csMain = async (csExt) => {
       }
       const k0n = norm(it.num);
       const ji = (jobGet()?.items || []).find(x => !isVx(x.v) && norm(x.u) === k0n && x.bp);
-      let bRow = ji && rows.byP.get(String(ji.bp));
+      let bRow = ji && rows.byP.get(String(ji.bp)), rf = false;
+      // due carte con lo stesso nome nel set (es. Dominio Delta 096 e 097 "Cima Leggendaria"): il prodotto indicato dal gestionale
+      // (dati TCGdex) può essere quello dell'altro numero. Se la riga ha un numero diverso e c'è una riga con il numero giusto e lo
+      // stesso nome, vale il numero
+      if (bRow && norm(bRow.num) !== k0n && rows.all) {
+        const same = (rows.all.get(k0n) || []).filter(r => !vxPids.has(String(r.pid)) && (simpN(r.name) === simpN(bRow.name) || simpN(r.name) === simpN(it.name)))
+          .sort((a, b) => (+a.pid || 0) - (+b.pid || 0));
+        if (same.length) { numFix.add(`${it.num} ${it.name || ''} (indicata come ${bRow.num})`.trim()); bRow = same[0]; rf = true; }
+      }
       if (!bRow && rows.all && (rows.all.get(k0n) || []).length > 1) {
         // più prodotti con questo numero: escludo quelli delle varianti speciali dell'elenco, poi tengo il più vecchio
         const cand = rows.all.get(k0n).filter(r => !vxPids.has(String(r.pid))).sort((a, b) => (+a.pid || 0) - (+b.pid || 0));
@@ -1546,7 +1554,6 @@ window.__csMain = async (csExt) => {
       // TCGdex a volte scambia la carta base con la sua versione promo (riga "V2" con rarità Promo, es. Scintille Folgoranti 029, 031,
       // 092, 161): se la riga scelta ha una rarità diversa dalla lista e un'altra riga con lo stesso numero ha quella giusta, uso quella
       const cur = bRow || rows.get(k0n);
-      let rf = false;
       if (cur && it.rarity && sameRarity(it.rarity, cur.rarity) === false && rows.all) {
         const ok = (rows.all.get(k0n) || []).filter(r => r !== cur && !vxPids.has(String(r.pid)) && sameRarity(it.rarity, r.rarity) === true)
           .sort((a, b) => (+a.pid || 0) - (+b.pid || 0));
@@ -1562,6 +1569,7 @@ window.__csMain = async (csExt) => {
     if (skipped) log(`${pl(skipped, 'copia', 'copie')} della lista erano già state inviate al gestionale: non le compilo di nuovo.` +
       (!byNum.size ? ' Se non è vero, premi "azzera avanzamento" sotto la lista e poi di nuovo "Compila la pagina".' : ''), byNum.size ? '#9aa3ad' : '#ff9f43');
     if (missing.length) log('Non in questa pagina (altra pagina del set o set sbagliato): ' + missing.join(', '), '#ff9f43');
+    if (numFix.size) log('Numero corretto: ' + [...numFix].join(', ') + '. Ho usato la riga con il numero della tua lista e il suo prezzo di Cardmarket (Da): controllalo.', '#9aa3ad');
     if (rarFix.size) log('Rarità corretta: ' + [...rarFix].join(', ') + '. Il gestionale (dati TCGdex) indicava la versione Promo: ho usato la riga con la rarità della tua lista e il suo prezzo di Cardmarket (Da), controllalo.', '#9aa3ad');
     if (dupNum.size) log('Attenzione: in questa pagina ci sono più versioni con lo stesso numero (' + [...dupNum].join(', ') + '). Ho scelto la più vecchia, di solito la carta base: controlla la foto della riga prima di mettere in vendita.', '#ff9f43');
     // le varianti rare (Jumbo, timbrate, promo…) possono stare in un'Edizione diversa dai Supplementi: lo script le riconosce dal prodotto in qualunque pagina

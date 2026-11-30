@@ -222,7 +222,7 @@ function varBadge(v, bt) {
   if (t === 'holo') return 'HO';
   return unacc(v.type).slice(0, 2).toUpperCase() || 'SP';
 }
-const VAR_VER = 5;   // cambia quando cambiano i nomi delle varianti: le varianti salvate si rileggono
+const VAR_VER = 6;   // cambia quando cambiano i nomi delle varianti: le varianti salvate si rileggono
 let varSaveT = null;
 function varStore(cardId, d) {
   const det = Array.isArray(d && d.variants_detailed) ? d.variants_detailed : [];
@@ -230,7 +230,10 @@ function varStore(cardId, d) {
   const plain = v => !v.foil && !vstamps(v).length && !vjumbo(v);
   const isRev = v => vtype(v) === 'reverse';
   const baseV = det.find(v => plain(v) && !isRev(v) && cmId(v));
-  const base = String((d && d.pricing && d.pricing.cardmarket && d.pricing.cardmarket.idProduct) || cmId(baseV) || '');
+  // base = prodotto della variante normale (dati di TCGdex scritti carta per carta); il prodotto dei prezzi solo se manca.
+  // I prezzi di TCGdex sono abbinati per nome: con due carte uguali nello stesso set (es. Dominio Delta 096 e 097
+  // "Cima Leggendaria") la 097 riceveva il prodotto della 096 e lo script compilava la riga sbagliata
+  const base = String(cmId(baseV) || (d && d.pricing && d.pricing.cardmarket && d.pricing.cardmarket.idProduct) || '');
   const bt = vtype(det.find(v => plain(v) && !isRev(v) && cmId(v) === base) || baseV || {});
   // "senza Reverse semplice" solo se TCGdex elenca delle Reverse e sono tutte speciali (Ball, Energia…): se non elenca nessuna Reverse,
   // i dati sono incompleti o vecchi (es. Dominio Delta sul servizio TCGdex) e non segnalo nulla

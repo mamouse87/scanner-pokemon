@@ -10,7 +10,7 @@
   // nuovo modello (dati di TCGdex): ogni variante speciale è un prodotto Cardmarket a parte → lettera S + numero prodotto (p),
   // con il nome (vl, es. "Reverse Poké Ball") e la sigla (vb, es. "PB") mandati dal gestionale
   const isVx = v => v === 'S';
-  const VER = '29/11 b';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
+  const VER = '30/11';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
   const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;   // "1 copia", "3 copie"
   // ---------- grafica comune dei riquadri (isolata dalla grafica di Cardmarket con lo Shadow DOM) ----------
   const CS_CSS = `
@@ -971,6 +971,8 @@
     if (o.rule) { tr.dataset.csB = o.rule.b; tr.dataset.csO = String(o.rule.o); tr.dataset.csRef = o.rule.ref != null ? String(o.rule.ref) : ''; tr.dataset.csP = o.price != null ? o.price.toFixed(2) : ''; tr.dataset.csM = o.rule.m ? '1' : ''; }
     else { delete tr.dataset.csB; delete tr.dataset.csO; delete tr.dataset.csRef; delete tr.dataset.csP; delete tr.dataset.csM; }
     if (isVx(o.v)) tr.dataset.csV = o.v; else delete tr.dataset.csV;
+    // numero della carta nell'elenco del gestionale: lo rimando così, anche se Cardmarket scrive un numero diverso sulla riga
+    if (o.u) tr.dataset.csU = o.u; else delete tr.dataset.csU;
     tr.style.outline = '3px solid ' + (o.err ? '#ff3b3b' : o.warn ? '#ff9f43' : isVx(o.v) ? '#e0a100' : o.rev ? '#cc5de8' : '#3ecf6e');
   }
   async function duplicate(tr) {
@@ -1125,7 +1127,7 @@
       if (!amt || !pid) return;
       const p = parseFloat(String((field(tr, 'price') || {}).value || '').replace(',', '.'));
       const lab = ((tr.querySelector('.col-product a') || {}).textContent || '').trim().match(/\(([A-Z0-9-]+)\s+([A-Z]*\d+[a-z]?)\)\s*$/i);
-      rows.push({ p: pid.value, u: lab ? lab[2] : '', rev: !!(field(tr, 'isReverseHolo') || {}).checked, q: amt, price: isNaN(p) ? null : p,
+      rows.push({ p: pid.value, u: tr.dataset.csU || (lab ? lab[2] : ''), rev: !!(field(tr, 'isReverseHolo') || {}).checked, q: amt, price: isNaN(p) ? null : p,
         lang: LANG_CODE[(field(tr, 'idLanguage') || {}).value] || 'it', cond: +((field(tr, 'idCondition') || {}).value || 2),
         com: (field(tr, 'comments') || {}).value || '', ...slOfRow(tr), ...vxOfRow(tr, pid.value),
         // regola e valore di mercato al caricamento; se hai cambiato il prezzo a mano la regola resta ma vale il tuo prezzo
@@ -1551,7 +1553,7 @@
       }
       if ((!rows.has(k0n) && !bRow) || supHere) { missing.push(it.num + (it.rev ? 'R' : '')); continue; }
       const k = bRow ? 'p' + bRow.pid + '|b' : k0n;
-      const g = byNum.get(k) || { row: bRow || rows.get(k0n), jk: k0n, normal: 0, rev: 0, name: it.name, rarity: it.rarity };
+      const g = byNum.get(k) || { row: bRow || rows.get(k0n), jk: k0n, u: it.num, normal: 0, rev: 0, name: it.name, rarity: it.rarity };
       if (rf) g.rf = true;   // prezzo dalla riga giusta, non dall'elenco (calcolato sulla Promo)
       if (it.rev) g.rev += it.qty; else g.normal += it.qty;
       byNum.set(k, g);
@@ -1613,7 +1615,7 @@
           if (!tr) { log(`${g.row.label}: non riesco a duplicare la riga per la Reverse, inseriscila a mano.`, '#ff6b6b'); continue; }
         }
         first = false;
-        fillRow(tr, { lang, rev: v.rev, v: v.v, qty: v.qty, price, comment, rule, err: wantPrice && price == null, warn: warn || (wantPrice && (price == null || pwarn)) });
+        fillRow(tr, { u: g.u, lang, rev: v.rev, v: v.v, qty: v.qty, price, comment, rule, err: wantPrice && price == null, warn: warn || (wantPrice && (price == null || pwarn)) });
         filled.push({ num: g.row.num.replace(/^0+(?=\d)/, ''), rev: v.rev, v: v.v, qty: v.qty, price, name: g.name || g.row.name, rarity: g.rarity || '' });
         total += v.qty;
         if (!warn && wantPrice && (price == null || pwarn)) warnings++;

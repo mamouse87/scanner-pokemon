@@ -1,1103 +1,259 @@
 {
- "quando": "2026-12-01 20:44:04 UTC",
- "tcgdex": [
-  {
-   "lang": "it",
-   "id": "me06-001",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918810,
-   "updated": "2026-12-01T16:33:31.915Z",
-   "low": 0.02,
-   "trend": 0.03,
-   "avg1": 0.05,
-   "avg7": 0.03,
-   "low_holo": 0.02,
-   "trend_holo": 0.05,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+ "quando": "2026-12-01 21:16 UTC",
+ "secondi": 49,
+ "pg_createdAt": "2026-12-01T02:41:16+0100",
+ "set": {
+  "sv01": {
+   "nome": "Scarlatto e Violetto",
+   "carte": 258,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 258,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 0,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "it",
-   "id": "me06-002",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918811,
-   "updated": "2026-12-01T16:33:31.804Z",
-   "low": 0.02,
-   "trend": 0.02,
-   "avg1": 0.04,
-   "avg7": 0.03,
-   "low_holo": 0.02,
-   "trend_holo": 0.07,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+  "sv02": {
+   "nome": "Evoluzioni a Paldea",
+   "carte": 279,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 279,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "it",
-   "id": "me06-003",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918812,
-   "updated": "2026-12-01T16:33:31.920Z",
-   "low": 0.02,
-   "trend": 0.03,
-   "avg1": 0.04,
-   "avg7": 0.03,
-   "low_holo": 0.02,
-   "trend_holo": 0.07,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+  "sv03": {
+   "nome": "Ossidiana Infuocata",
+   "carte": 230,
+   "senza_prezzo": 32,
+   "senza_id_varianti": 32,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 1,
+   "varianti_con_prezzo_proprio": 198,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "it",
-   "id": "me06-010",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918819,
-   "updated": "2026-12-01T16:33:31.832Z",
-   "low": 0.02,
-   "trend": 0.03,
-   "avg1": 0.04,
-   "avg7": 0.03,
-   "low_holo": 0.02,
-   "trend_holo": 0.06,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+  "sv03.5": {
+   "nome": "151",
+   "carte": 207,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 207,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "it",
-   "id": "me06-034",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918850,
-   "updated": "2026-12-01T16:33:31.915Z",
-   "low": 0.02,
-   "trend": 0.02,
-   "avg1": 0.04,
-   "avg7": 0.02,
-   "low_holo": 0.02,
-   "trend_holo": 0.06,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+  "sv04": {
+   "nome": "Paradosso Temporale",
+   "carte": 266,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 266,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "it",
-   "id": "me06-096",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918926,
-   "updated": "2026-12-01T16:33:31.832Z",
-   "low": 0.02,
-   "trend": 0.05,
-   "avg1": 0.08,
-   "avg7": 0.1,
-   "low_holo": null,
-   "trend_holo": 2.99,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+  "sv04.5": {
+   "nome": "Destino di Paldea",
+   "carte": 245,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 245,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "it",
-   "id": "me06-097",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918926,
-   "updated": "2026-12-01T16:33:31.832Z",
-   "low": 0.02,
-   "trend": 0.05,
-   "avg1": 0.08,
-   "avg7": 0.1,
-   "low_holo": null,
-   "trend_holo": 2.99,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+  "sv05": {
+   "nome": "Cronoforze",
+   "carte": 218,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 218,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "it",
-   "id": "sv08-029",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 794946,
-   "updated": "2026-12-01T16:33:31.915Z",
-   "low": 0.2,
-   "trend": 9.19,
-   "avg1": 14,
-   "avg7": 6.94,
-   "low_holo": 0.2,
-   "trend_holo": 0.37,
-   "variants": [
-    {
-     "p": 794946,
-     "type": "Normale",
-     "upd": "2026-12-01T16:33:31.915Z",
-     "low": 0.2,
-     "trend": 9.19
-    },
-    {
-     "p": 794946,
-     "type": "Reverse",
-     "upd": "2026-12-01T16:33:31.915Z",
-     "low": 0.2,
-     "trend": 9.19
-    },
-    {
-     "p": 794286,
-     "type": "Normale",
-     "upd": "2026-12-01T16:33:31.915Z",
-     "low": 0.02,
-     "trend": 0.03
-    }
-   ]
+  "sv06": {
+   "nome": "Crepuscolo Mascherato",
+   "carte": 226,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 226,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "it",
-   "id": "sv08-031",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 833332,
-   "updated": "2026-12-01T16:33:31.832Z",
-   "low": 0.02,
-   "trend": 0.32,
-   "avg1": 0.8,
-   "avg7": 0.34,
-   "low_holo": null,
-   "trend_holo": 0,
-   "variants": [
-    {
-     "p": 833332,
-     "type": "Olografica",
-     "upd": "2026-12-01T16:33:31.832Z",
-     "low": 0.02,
-     "trend": 0.32
-    },
-    {
-     "p": 833332,
-     "type": "Reverse",
-     "upd": "2026-12-01T16:33:31.832Z",
-     "low": 0.02,
-     "trend": 0.32
-    },
-    {
-     "p": 794290,
-     "type": "Olografica",
-     "upd": "2026-12-01T16:33:31.832Z",
-     "low": 0.02,
-     "trend": 0.07
-    }
-   ]
+  "sv06.5": {
+   "nome": "Segreto Fiabesco",
+   "carte": 99,
+   "senza_prezzo": 5,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 99,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "it",
-   "id": "sv08-161",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 794948,
-   "updated": "2026-12-01T16:33:31.832Z",
-   "low": 0.03,
-   "trend": 7.25,
-   "avg1": 11.73,
-   "avg7": 6,
-   "low_holo": null,
-   "trend_holo": 0,
-   "variants": [
-    {
-     "p": 794948,
-     "type": "Olografica",
-     "upd": "2026-12-01T16:33:31.832Z",
-     "low": 0.03,
-     "trend": 7.25
-    },
-    {
-     "p": 794948,
-     "type": "Reverse",
-     "upd": "2026-12-01T16:33:31.832Z",
-     "low": 0.03,
-     "trend": 7.25
-    },
-    {
-     "p": 794534,
-     "type": "Olografica",
-     "upd": "2026-12-01T16:33:31.832Z",
-     "low": 0.02,
-     "trend": 0.06
-    }
-   ]
+  "sv07": {
+   "nome": "Corona Astrale",
+   "carte": 175,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 175,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "it",
-   "id": "me02.5-001",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 869612,
-   "updated": "2026-12-01T16:33:31.915Z",
-   "low": 0.02,
-   "trend": 0.05,
-   "avg1": 0.09,
-   "avg7": 0.05,
-   "low_holo": null,
-   "trend_holo": 0,
-   "variants": [
-    {
-     "p": 869612,
-     "type": "Normale",
-     "upd": "2026-12-01T16:33:31.915Z",
-     "low": 0.02,
-     "trend": 0.05
-    },
-    {
-     "p": 870136,
-     "type": "Reverse",
-     "upd": "2026-12-01T16:33:31.915Z",
-     "low": 0.02,
-     "trend": 0.13
-    },
-    {
-     "p": 870135,
-     "type": "Reverse",
-     "upd": "2026-12-01T16:33:31.915Z",
-     "low": 0.02,
-     "trend": 0.16
-    }
-   ]
+  "sv08": {
+   "nome": "Scintille Folgoranti",
+   "carte": 252,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 252,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "it",
-   "id": "me02.5-011",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 869622,
-   "updated": "2026-12-01T16:33:31.915Z",
-   "low": 0.02,
-   "trend": 0.03,
-   "avg1": 0.04,
-   "avg7": 0.03,
-   "low_holo": null,
-   "trend_holo": 0,
-   "variants": [
-    {
-     "p": 869622,
-     "type": "Normale",
-     "upd": "2026-12-01T16:33:31.915Z",
-     "low": 0.02,
-     "trend": 0.03
-    },
-    {
-     "p": 870152,
-     "type": "Reverse",
-     "upd": "2026-12-01T16:33:31.915Z",
-     "low": 0.02,
-     "trend": 0.16
-    },
-    {
-     "p": 870151,
-     "type": "Reverse",
-     "upd": "2026-12-01T16:33:31.915Z",
-     "low": 0.02,
-     "trend": 0.11
-    }
-   ]
+  "sv08.5": {
+   "nome": "Evoluzioni Prismatiche",
+   "carte": 180,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 180,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "it",
-   "id": "me01-001",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 851072,
-   "updated": "2026-12-01T16:33:31.832Z",
-   "low": 0.02,
-   "trend": 0.06,
-   "avg1": 0.02,
-   "avg7": 0.07,
-   "low_holo": 0.02,
-   "trend_holo": 0.15,
-   "variants": [
-    {
-     "p": 851072,
-     "type": "Normale",
-     "upd": "2026-12-01T16:33:31.832Z",
-     "low": 0.02,
-     "trend": 0.06
-    },
-    {
-     "p": 851072,
-     "type": "Reverse",
-     "upd": "2026-12-01T16:33:31.832Z",
-     "low": 0.02,
-     "trend": 0.06
-    },
-    {
-     "p": 871308,
-     "type": "Reverse",
-     "upd": "2026-12-01T16:33:31.832Z",
-     "low": 3,
-     "trend": 5.49
-    }
-   ]
+  "sv09": {
+   "nome": "Avventure Insieme",
+   "carte": 190,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 190,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "it",
-   "id": "me01-050",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 851121,
-   "updated": "2026-12-01T16:33:31.838Z",
-   "low": 0.04,
-   "trend": 0.56,
-   "avg1": 0.6,
-   "avg7": 0.59,
-   "low_holo": null,
-   "trend_holo": 0,
-   "variants": [
-    {
-     "p": 851121,
-     "type": "Olografica",
-     "upd": "2026-12-01T16:33:31.838Z",
-     "low": 0.04,
-     "trend": 0.56
-    }
-   ]
+  "sv10": {
+   "nome": "Rivali Predestinati",
+   "carte": 244,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 244,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "en",
-   "id": "me06-001",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918810,
-   "updated": "2026-12-01T16:33:32.056Z",
-   "low": 0.02,
-   "trend": 0.03,
-   "avg1": 0.05,
-   "avg7": 0.03,
-   "low_holo": 0.02,
-   "trend_holo": 0.05,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+  "sv10.5w": {
+   "nome": "Fuoco Bianco",
+   "carte": 173,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 173,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "en",
-   "id": "me06-002",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918811,
-   "updated": "2026-12-01T16:33:31.804Z",
-   "low": 0.02,
-   "trend": 0.02,
-   "avg1": 0.04,
-   "avg7": 0.03,
-   "low_holo": 0.02,
-   "trend_holo": 0.07,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+  "sv10.5b": {
+   "nome": "Luce Nera",
+   "carte": 172,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 172,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "en",
-   "id": "me06-003",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918812,
-   "updated": "2026-12-01T16:33:31.804Z",
-   "low": 0.02,
-   "trend": 0.03,
-   "avg1": 0.04,
-   "avg7": 0.03,
-   "low_holo": 0.02,
-   "trend_holo": 0.07,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+  "me01": {
+   "nome": "Megaevoluzione",
+   "carte": 188,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 188,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "en",
-   "id": "me06-010",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918819,
-   "updated": "2026-12-01T16:33:31.804Z",
-   "low": 0.02,
-   "trend": 0.03,
-   "avg1": 0.04,
-   "avg7": 0.03,
-   "low_holo": 0.02,
-   "trend_holo": 0.06,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+  "me02": {
+   "nome": "Fiamme Spettrali",
+   "carte": 130,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 130,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "en",
-   "id": "me06-034",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918850,
-   "updated": "2026-12-01T16:33:31.832Z",
-   "low": 0.02,
-   "trend": 0.02,
-   "avg1": 0.04,
-   "avg7": 0.02,
-   "low_holo": 0.02,
-   "trend_holo": 0.06,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+  "me02.5": {
+   "nome": "Ascesa Eroica",
+   "carte": 295,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 295,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "en",
-   "id": "me06-096",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918926,
-   "updated": "2026-12-01T16:33:32.056Z",
-   "low": 0.02,
-   "trend": 0.05,
-   "avg1": 0.08,
-   "avg7": 0.1,
-   "low_holo": null,
-   "trend_holo": 2.99,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+  "me03": {
+   "nome": "Equilibrio Perfetto",
+   "carte": 124,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 124,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "en",
-   "id": "me06-097",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 918926,
-   "updated": "2026-12-01T16:33:31.804Z",
-   "low": 0.02,
-   "trend": 0.05,
-   "avg1": 0.08,
-   "avg7": 0.1,
-   "low_holo": null,
-   "trend_holo": 2.99,
-   "variants": [
-    {
-     "p": null,
-     "type": "normal",
-     "upd": null,
-     "low": null,
-     "trend": null
-    }
-   ]
+  "me04": {
+   "nome": "Caos Nascente",
+   "carte": 122,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 122,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "en",
-   "id": "sv08-029",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 794946,
-   "updated": "2026-12-01T16:33:31.804Z",
-   "low": 0.2,
-   "trend": 9.19,
-   "avg1": 14,
-   "avg7": 6.94,
-   "low_holo": 0.2,
-   "trend_holo": 0.37,
-   "variants": [
-    {
-     "p": 794946,
-     "type": "normal",
-     "upd": "2026-12-01T16:33:31.804Z",
-     "low": 0.2,
-     "trend": 9.19
-    },
-    {
-     "p": 794946,
-     "type": "reverse",
-     "upd": "2026-12-01T16:33:31.804Z",
-     "low": 0.2,
-     "trend": 9.19
-    },
-    {
-     "p": 794286,
-     "type": "normal",
-     "upd": "2026-12-01T16:33:31.804Z",
-     "low": 0.02,
-     "trend": 0.03
-    }
-   ]
+  "me05": {
+   "nome": "Buio Pesto",
+   "carte": 120,
+   "senza_prezzo": 0,
+   "senza_id_varianti": 0,
+   "prezzo_condiviso": 0,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 120,
+   "esempi_condivisi": []
   },
-  {
-   "lang": "en",
-   "id": "sv08-031",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 833332,
-   "updated": "2026-12-01T16:33:31.804Z",
-   "low": 0.02,
-   "trend": 0.32,
-   "avg1": 0.8,
-   "avg7": 0.34,
-   "low_holo": null,
-   "trend_holo": 0,
-   "variants": [
-    {
-     "p": 833332,
-     "type": "holo",
-     "upd": "2026-12-01T16:33:31.804Z",
-     "low": 0.02,
-     "trend": 0.32
-    },
-    {
-     "p": 833332,
-     "type": "reverse",
-     "upd": "2026-12-01T16:33:31.804Z",
-     "low": 0.02,
-     "trend": 0.32
-    },
-    {
-     "p": 794290,
-     "type": "holo",
-     "upd": "2026-12-01T16:33:31.804Z",
-     "low": 0.02,
-     "trend": 0.07
-    }
-   ]
-  },
-  {
-   "lang": "en",
-   "id": "sv08-161",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 794948,
-   "updated": "2026-12-01T16:33:32.056Z",
-   "low": 0.03,
-   "trend": 7.25,
-   "avg1": 11.73,
-   "avg7": 6,
-   "low_holo": null,
-   "trend_holo": 0,
-   "variants": [
-    {
-     "p": 794948,
-     "type": "holo",
-     "upd": "2026-12-01T16:33:32.056Z",
-     "low": 0.03,
-     "trend": 7.25
-    },
-    {
-     "p": 794948,
-     "type": "reverse",
-     "upd": "2026-12-01T16:33:32.056Z",
-     "low": 0.03,
-     "trend": 7.25
-    },
-    {
-     "p": 794534,
-     "type": "holo",
-     "upd": "2026-12-01T16:33:32.056Z",
-     "low": 0.02,
-     "trend": 0.06
-    }
-   ]
-  },
-  {
-   "lang": "en",
-   "id": "me02.5-001",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 869612,
-   "updated": "2026-12-01T16:33:31.832Z",
-   "low": 0.02,
-   "trend": 0.05,
-   "avg1": 0.09,
-   "avg7": 0.05,
-   "low_holo": null,
-   "trend_holo": 0,
-   "variants": [
-    {
-     "p": 869612,
-     "type": "normal",
-     "upd": "2026-12-01T16:33:31.832Z",
-     "low": 0.02,
-     "trend": 0.05
-    },
-    {
-     "p": 870136,
-     "type": "reverse",
-     "upd": "2026-12-01T16:33:31.832Z",
-     "low": 0.02,
-     "trend": 0.13
-    },
-    {
-     "p": 870135,
-     "type": "reverse",
-     "upd": "2026-12-01T16:33:31.832Z",
-     "low": 0.02,
-     "trend": 0.16
-    }
-   ]
-  },
-  {
-   "lang": "en",
-   "id": "me02.5-011",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 869622,
-   "updated": "2026-12-01T16:33:32.056Z",
-   "low": 0.02,
-   "trend": 0.03,
-   "avg1": 0.04,
-   "avg7": 0.03,
-   "low_holo": null,
-   "trend_holo": 0,
-   "variants": [
-    {
-     "p": 869622,
-     "type": "normal",
-     "upd": "2026-12-01T16:33:32.056Z",
-     "low": 0.02,
-     "trend": 0.03
-    },
-    {
-     "p": 870152,
-     "type": "reverse",
-     "upd": "2026-12-01T16:33:32.056Z",
-     "low": 0.02,
-     "trend": 0.16
-    },
-    {
-     "p": 870151,
-     "type": "reverse",
-     "upd": "2026-12-01T16:33:32.056Z",
-     "low": 0.02,
-     "trend": 0.11
-    }
-   ]
-  },
-  {
-   "lang": "en",
-   "id": "me01-001",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 851072,
-   "updated": "2026-12-01T16:33:31.804Z",
-   "low": 0.02,
-   "trend": 0.06,
-   "avg1": 0.02,
-   "avg7": 0.07,
-   "low_holo": 0.02,
-   "trend_holo": 0.15,
-   "variants": [
-    {
-     "p": 851072,
-     "type": "normal",
-     "upd": "2026-12-01T16:33:31.804Z",
-     "low": 0.02,
-     "trend": 0.06
-    },
-    {
-     "p": 851072,
-     "type": "reverse",
-     "upd": "2026-12-01T16:33:31.804Z",
-     "low": 0.02,
-     "trend": 0.06
-    },
-    {
-     "p": 871308,
-     "type": "reverse",
-     "upd": "2026-12-01T16:33:31.804Z",
-     "low": 3,
-     "trend": 5.49
-    }
-   ]
-  },
-  {
-   "lang": "en",
-   "id": "me01-050",
-   "status": 200,
-   "cache": "no-cache, no-store, must-revalidate",
-   "age": null,
-   "etag": null,
-   "lastmod": null,
-   "cf": null,
-   "idProduct": 851121,
-   "updated": "2026-12-01T16:33:31.804Z",
-   "low": 0.04,
-   "trend": 0.56,
-   "avg1": 0.6,
-   "avg7": 0.59,
-   "low_holo": null,
-   "trend_holo": 0,
-   "variants": [
-    {
-     "p": 851121,
-     "type": "holo",
-     "upd": "2026-12-01T16:33:31.804Z",
-     "low": 0.04,
-     "trend": 0.56
-    }
+  "me06": {
+   "nome": "Dominio Delta ",
+   "carte": 141,
+   "senza_prezzo": 11,
+   "senza_id_varianti": 141,
+   "prezzo_condiviso": 62,
+   "prezzo_di_altro_prodotto": 0,
+   "varianti_con_prezzo_proprio": 0,
+   "esempi_condivisi": [
+    "003 Masquerain (Comune) → 918812 trend 0.03",
+    "011 Mega Golisopod-ex (Rara doppia) → 918820 trend 0.3",
+    "012 Sprigatito (Comune) → 918821 trend 0.03",
+    "018 Growlithe (Comune) → 918832 trend 0.04",
+    "021 Magmortar (Rara) → 918836 trend 0.02",
+    "023 Rotom Calore-ex (Rara doppia) → 918838 trend 0.28",
+    "029 Wishiwashi-ex (Rara doppia) → 918845 trend 0.3",
+    "031 Electivire (Non comune) → 918847 trend 0.02",
+    "033 Raikou-ex (Rara doppia) → 918849 trend 0.34",
+    "036 Pincurchin (Comune) → 918853 trend 0.03",
+    "047 Mega Golurk-ex (Rara doppia) → 918868 trend 0.35",
+    "048 Enamorus (Non comune) → 918869 trend 0.02",
+    "053 Groudon (Rara) → 918876 trend 0.02",
+    "066 Zorua (Comune) → 918891 trend 0.03"
    ]
   }
- ],
- "pg": {
-  "createdAt": "2026-12-01T02:41:16+0100",
-  "n": 81191,
-  "righe": {
-   "794286": {
-    "low": 0.02,
-    "trend": 0.03,
-    "avg1": 0.02,
-    "avg7": 0.02,
-    "low-holo": 0.02,
-    "trend-holo": 0.13
-   },
-   "794290": {
-    "low": 0.02,
-    "trend": 0.07,
-    "avg1": 0.05,
-    "avg7": 0.05,
-    "low-holo": 0.02,
-    "trend-holo": 0.13
-   },
-   "794534": {
-    "low": 0.02,
-    "trend": 0.06,
-    "avg1": 0.04,
-    "avg7": 0.06,
-    "low-holo": 0.02,
-    "trend-holo": 0.17
-   },
-   "794946": {
-    "low": 0.2,
-    "trend": 9.19,
-    "avg1": 14,
-    "avg7": 6.94,
-    "low-holo": 0.2,
-    "trend-holo": 0.37
-   },
-   "794948": {
-    "low": 0.03,
-    "trend": 7.25,
-    "avg1": 11.73,
-    "avg7": 6,
-    "low-holo": null,
-    "trend-holo": 0
-   },
-   "833332": {
-    "low": 0.02,
-    "trend": 0.32,
-    "avg1": 0.8,
-    "avg7": 0.34,
-    "low-holo": null,
-    "trend-holo": 0
-   },
-   "851072": {
-    "low": 0.02,
-    "trend": 0.06,
-    "avg1": 0.02,
-    "avg7": 0.07,
-    "low-holo": 0.02,
-    "trend-holo": 0.15
-   },
-   "851121": {
-    "low": 0.04,
-    "trend": 0.56,
-    "avg1": 0.6,
-    "avg7": 0.59,
-    "low-holo": null,
-    "trend-holo": 0
-   },
-   "869612": {
-    "low": 0.02,
-    "trend": 0.05,
-    "avg1": 0.09,
-    "avg7": 0.05,
-    "low-holo": null,
-    "trend-holo": 0
-   },
-   "869622": {
-    "low": 0.02,
-    "trend": 0.03,
-    "avg1": 0.04,
-    "avg7": 0.03,
-    "low-holo": null,
-    "trend-holo": 0
-   },
-   "870135": {
-    "low": 0.02,
-    "trend": 0.16,
-    "avg1": 0.15,
-    "avg7": 0.14,
-    "low-holo": 0.02,
-    "trend-holo": 0.14
-   },
-   "870136": {
-    "low": 0.02,
-    "trend": 0.13,
-    "avg1": 0.1,
-    "avg7": 0.23,
-    "low-holo": 0.02,
-    "trend-holo": 0.14
-   },
-   "870151": {
-    "low": 0.02,
-    "trend": 0.11,
-    "avg1": 0.1,
-    "avg7": 0.12,
-    "low-holo": 0.02,
-    "trend-holo": 0.08
-   },
-   "870152": {
-    "low": 0.02,
-    "trend": 0.16,
-    "avg1": 0.17,
-    "avg7": 0.16,
-    "low-holo": 0.02,
-    "trend-holo": 0.07
-   },
-   "871308": {
-    "low": 3,
-    "trend": 5.49,
-    "avg1": 4.98,
-    "avg7": 8.23,
-    "low-holo": 3,
-    "trend-holo": 8.68
-   },
-   "918810": {
-    "low": 0.02,
-    "trend": 0.03,
-    "avg1": 0.05,
-    "avg7": 0.03,
-    "low-holo": 0.02,
-    "trend-holo": 0.05
-   },
-   "918811": {
-    "low": 0.02,
-    "trend": 0.02,
-    "avg1": 0.04,
-    "avg7": 0.03,
-    "low-holo": 0.02,
-    "trend-holo": 0.07
-   },
-   "918812": {
-    "low": 0.02,
-    "trend": 0.03,
-    "avg1": 0.04,
-    "avg7": 0.03,
-    "low-holo": 0.02,
-    "trend-holo": 0.07
-   },
-   "918819": {
-    "low": 0.02,
-    "trend": 0.03,
-    "avg1": 0.04,
-    "avg7": 0.03,
-    "low-holo": 0.02,
-    "trend-holo": 0.06
-   },
-   "918850": {
-    "low": 0.02,
-    "trend": 0.02,
-    "avg1": 0.04,
-    "avg7": 0.02,
-    "low-holo": 0.02,
-    "trend-holo": 0.06
-   },
-   "918926": {
-    "low": 0.02,
-    "trend": 0.05,
-    "avg1": 0.08,
-    "avg7": 0.1,
-    "low-holo": null,
-    "trend-holo": 2.99
-   }
-  }
+ },
+ "totale": {
+  "carte": 4534,
+  "senza_prezzo": 48,
+  "prezzo_condiviso": 62,
+  "prezzo_di_altro_prodotto": 1,
+  "senza_id_varianti": 431
  }
 }

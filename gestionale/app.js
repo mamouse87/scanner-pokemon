@@ -679,6 +679,7 @@ async function renderSet() {
       ${sbQ ? `<div class="fig f-sb"><b>${sbQ}</b><span>in Standby · stima ${eur(sbEst('low'))}–${eur(sbEst('trend'))}</span></div>` : ''}
       ${vars.length ? `<button class="fig f-var figbtn" id="bVarBox" title="Mostra o nascondi il riquadro dei prezzi cambiati"><b>${vars.length}</b><span>prezzi di mercato cambiati · <u>${varOpen ? 'nascondi' : 'rivedi'}</u></span></button>` : ''}
     </div>
+    ${pgWarn()}
     ${vars.length && varOpen ? `<div class="notice var"><span><b>${vars.length} ${vars.length === 1 ? 'carta ha' : 'carte hanno'} il prezzo di mercato cambiato</b> rispetto a quando l'hai messa in vendita.</span>
       <span class="row"><button id="bPdf">📄 PDF revisione</button><button id="bConf">✔ Conferma prezzi</button></span></div>` : ''}
     ${wrong.length ? `<div class="notice var"><span><b>⚠ ${wrong.length} ${wrong.length === 1 ? 'carta è segnata' : 'carte sono segnate'} Reverse, ma in questo set ${wrong.length === 1 ? 'non ha' : 'non hanno'} la Reverse semplice.</b>
@@ -772,13 +773,14 @@ async function renderSet() {
   $('bInfo').onclick = e => { e.preventDefault(); setInfoDlg(SI, mine, sbList); };
   $('bLog').onclick = () => { Object.assign(logF, { sid: selected, name: setName, t: '', q: '', open: {} }); goTab('__log'); };
   if (selMode) {
-    const upd = () => { $('selN').textContent = `${pl(sel.size, 'carta selezionata', 'carte selezionate')}`; document.querySelectorAll('.card').forEach(el => el.classList.toggle('sel', sel.has(el.dataset.n))); };
+    const upd = () => { document.querySelectorAll('.card').forEach(el => el.classList.toggle('sel', sel.has(el.dataset.n))); selSync(); };
     $('sAll').onclick = () => { document.querySelectorAll('.card:not(.hide)').forEach(el => { if (!el.classList.contains('no')) sel.add(el.dataset.n); }); upd(); };
     $('sNone').onclick = () => { sel.clear(); upd(); };
     $('sDone').onclick = () => { selMode = false; sel.clear(); renderSet(); };
     $('sDel').onclick = () => bulkAction('del', setId || selected, setName);
     $('sToSb').onclick = () => bulkAction('toSb', setId || selected, setName);
     $('sDelSb').onclick = () => bulkAction('delSb', setId || selected, setName);
+    selSync();
     upd();
   }
   if ($('bWr')) $('bWr').onclick = () => { filter = 'wr'; $('fChips').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x.dataset.f === 'wr')); applyCardFilter(); };
@@ -806,7 +808,7 @@ function renderTabs() {
   // Controllo: numero di differenze dell'ultimo controllo; "!" se è passato più di un giorno (o non l'hai mai fatto) e hai carte in vendita
   const nChk = chkDiffs().length + (state.cmTodo || []).length, chkOld = Object.keys(state.listings).length && (!state.chkAt || daysAgo(state.chkAt) >= 1);
   const chkBadge = nChk ? `<i class="o" title="differenze con Cardmarket o ordini a mano da sistemare">${nChk}</i>` : chkOld ? `<i class="w" title="${state.chkAt ? 'Ultimo controllo con Cardmarket: ' + ({ 0: 'oggi', 1: 'ieri' }[daysAgo(state.chkAt)] || daysAgo(state.chkAt) + ' giorni fa') : 'Controllo con Cardmarket mai fatto'}">!</i>` : '';
-  $('tabs').innerHTML = TABS.map(([id, l]) => `<button class="tb ${cur === id ? 'on' : ''}" data-tab="${id}" style="--tc:${TABC[id]}">${l}${id === '__sales' && sold ? `<i>${sold}</i>` : ''}${id === '__chk' ? chkBadge : ''}${id === '__out' && nOut ? `<i class="o" title="carte con il prezzo lontano dal Consigliato">${nOut}</i>` : ''}${id === '__set' && (!bkOk() || (gh && ghState === 'err')) ? '<i class="w" title="Backup non attivo o in errore">!</i>' : ''}</button>`).join('');
+  $('tabs').innerHTML = TABS.map(([id, l]) => `<button class="tb ${cur === id ? 'on' : ''}" data-tab="${id}" style="--tc:${TABC[id]}">${l}${id === '__sales' && sold ? `<i>${sold}</i>` : ''}${id === '__chk' ? chkBadge : ''}${id === '__out' && nOut ? `<i class="o" title="carte con il prezzo lontano dal Consigliato">${nOut}</i>` : ''}${id === '__out' && !pgIsFresh() && Object.keys(state.listings).length ? '<i class="w" title="Price Guide di Cardmarket non aggiornata: i prezzi di mercato arrivano da TCGdex">⚠</i>' : ''}${id === '__set' && (!bkOk() || (gh && ghState === 'err')) ? '<i class="w" title="Backup non attivo o in errore">!</i>' : ''}</button>`).join('');
   document.querySelector('.wrap').classList.toggle('nosets', cur !== 'cards');
   document.querySelector('.wrap').style.setProperty('--tabc', TABC[cur] || TABC.cards);
 }
@@ -1760,6 +1762,7 @@ function renderOut() {
     <div class="sub">Le tue carte in vendita il cui prezzo si allontana dal <b>Consigliato</b> di almeno ${t.c} cent. e del ${t.pct}% (soglia in Impostazioni).
     Troppo alte rischiano di restare ferme; troppo basse le stai svendendo.</div></div>
     <div class="row">${nList ? '<button id="oAll" title="Una nuova regola di prezzo per tutte le carte in vendita, di tutti i set">Cambia i prezzi di tutte le carte…</button>' : ''}${list.length ? `<button class="pri" id="oGo">Cambia questi prezzi su Cardmarket (${list.length})</button>` : ''}</div></div>
+    ${pgWarn()}
     <div class="figs"><div class="fig f-hi"><b>${hi.length}</b><span>troppo alte · ${pl(cps(hi), 'copia', 'copie')}</span></div>
       <div class="fig f-lo"><b>${lo.length}</b><span>troppo basse · ${pl(cps(lo), 'copia', 'copie')}</span></div>
       <div class="fig f-ok"><b>${nList - all.length - noMk}</b><span>in linea con il mercato</span></div>
@@ -2131,6 +2134,19 @@ function showUndo(msg) {
   document.body.appendChild(b);
   setTimeout(() => b.remove(), uiCfg().undoS * 1000);
 }
+/** barra della selezione: conteggio e pulsanti attivi solo se tra le carte scelte c'è qualcosa su cui agire */
+function selSync() {
+  if (!$('selN')) return;
+  $('selN').textContent = sel.size ? pl(sel.size, 'carta selezionata', 'carte selezionate') : 'Nessuna carta selezionata';
+  const inSet = l => sel.has(norm(l.u));
+  const ls = sel.size && (listingsBySet()[selected] || []).some(([, l]) => inSet(l));
+  const sb = sel.size && Object.values(state.standby || {}).some(x => x.s === selected && inSet(x));
+  const on = (id, ok, why) => { const b = $(id); if (b) { b.disabled = !ok; b.title = ok ? '' : why; } };
+  const why = sel.size ? 'Tra le carte selezionate nessuna ha copie ' : 'Tocca prima le carte da ';
+  on('sDel', ls, sel.size ? why + 'in vendita' : why + 'togliere dalla vendita');
+  on('sToSb', ls, sel.size ? why + 'in vendita' : why + 'riportare in Standby');
+  on('sDelSb', sb, sel.size ? why + 'in Standby' : why + 'togliere dallo Standby');
+}
 function bulkAction(kind, sid, setName) {
   if (!sel.size) { alert('Seleziona prima le carte (tocca le carte, oppure "Seleziona tutte quelle visibili").'); return; }
   const inSet = ([, l]) => sel.has(norm(l.u));
@@ -2239,7 +2255,7 @@ $('main').addEventListener('click', e => {
     const n = el.dataset.n;
     if (sel.has(n)) sel.delete(n); else sel.add(n);
     el.classList.toggle('sel', sel.has(n));
-    if ($('selN')) $('selN').textContent = `${pl(sel.size, 'carta selezionata', 'carte selezionate')}`;
+    selSync();
     return;
   }
   const n0 = el.dataset.n;
@@ -3042,6 +3058,16 @@ const r2 = v => Math.round(v * 100) / 100;
 const PG_PAGE = 'https://www.cardmarket.com/it/Pokemon/Data/Price-Guide';
 const AUTO_H = 12;  // ogni quante ore aggiorno da solo
 const PG_H = 30;    // per quante ore vale una Price Guide (quella notturna da GitHub arriva ogni giorno verso le 4)
+const pgIsFresh = () => !!(state.pg && state.pg.v === 2 && Date.now() - new Date(state.pg.at) < PG_H * 3600e3);
+/** avviso quando la Price Guide di Cardmarket è vecchia o manca: i prezzi di mercato arrivano da TCGdex, che per alcune carte sbaglia */
+function pgWarn() {
+  if (pgIsFresh() || !Object.keys(state.listings).length) return '';
+  const nT = Object.values(state.market || {}).filter(M => M && M.src === 'tcgdex').length;
+  return `<div class="notice pgw"><span><b>⚠ Price Guide di Cardmarket ${state.pg ? 'non aggiornata: l\'ultima è del ' + fmtDT(state.pg.at) : 'mai arrivata'}.</b>
+    ${nT ? `I prezzi di mercato di ${pl(nT, 'carta arrivano', 'carte arrivano')}` : 'I prezzi di mercato arrivano'} da TCGdex, che per alcune carte dà i valori di un'altra carta
+    (per esempio 62 carte di Dominio Delta): prima di cambiare i prezzi su Cardmarket ${gh ? 'controlla il lavoro notturno su GitHub o ' : ''}carica la Price Guide a mano.</span>
+    <span class="row">${gh && gh.repo ? `<a class="btn sm" href="https://github.com/${esc(gh.repo)}/actions" target="_blank" rel="noopener">Lavoro notturno su GitHub ↗</a>` : ''}<button class="sm" data-pgw="1">📂 Carica Price Guide…</button></span></div>`;
+}
 const BASEN = { low: 'Da', trend: 'Tendenza', cons: 'Consigliato' };
 const mOf = k => { const M = (state.market || {})[k]; return M && M.v === 2 ? M : null; };
 const sbmOf = k => { const M = (state.sbMarket || {})[k]; return M && M.v === 2 ? M : null; };
@@ -3210,7 +3236,7 @@ function sbPid(S) {
 async function readMarket(l, pid) {
   // La Price Guide è la foto di un giorno: la uso finché ha meno di PG_H ore (arriva ogni notte da GitHub, o caricata a mano).
   // Prima valeva 3 giorni anche se caricata a mano una volta sola: copriva TCGdex e i valori restavano fermi
-  const pgFresh = state.pg && state.pg.v === 2 && Date.now() - new Date(state.pg.at) < PG_H * 3600e3;
+  const pgFresh = pgIsFresh();
   if (l.vp) {
     // varianti speciali: Cardmarket le tratta come "Reverse Holo" (casella fissa): uso i valori holo, se mancano quelli normali
     const mk = (src, upd, arr) => Object.assign({ v: 2, src, upd }, fromVals({ rev: true }, arr), { rn: 0, vx: 1 });
@@ -3597,7 +3623,7 @@ async function openPriceEdit(scopeSet, opt = {}) {
     $('peGo').disabled = !ch.length;
     $('peGo').textContent = ch.length ? `Apri le mie offerte su Cardmarket ↗ (${ch.length})` : 'Niente da cambiare';
   };
-  openDlg(`<h3>Cambia prezzi su Cardmarket</h3>
+  openDlg(`<h3>Cambia prezzi su Cardmarket</h3>${pgWarn()}
     <p class="small">Scegli il nuovo prezzo: il gestionale calcola quello di ogni offerta (Normali e Reverse separate) e lo script Card Scanner lo scrive su Cardmarket, nella pagina delle tue offerte.</p>
     <div class="filters"><select id="peSet"><option value="">Tutti i set</option>${sets.map(x => `<option ${x === scope ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>
       <label>Nuovo prezzo = <select id="peBase"><option value="low">"Da" (prezzo minimo)</option><option value="trend">Tendenza</option><option value="cons">Consigliato</option></select>
@@ -3973,6 +3999,11 @@ async function ghSha() {
   try { return (await ghApi('/contents/' + GH_PATH, {}, 'application/vnd.github.object')).sha; }
   catch (e) { if (e.status === 404) return null; throw e; }
 }
+// Backup su GitHub senza la Price Guide (~0,4 MB): arriva già ogni notte dal ramo "prezzi" e il gestionale la riscarica da solo.
+// Il backup nel PC e il file scaricato restano completi.
+const ghJson = () => { const o = Object.assign({}, state); delete o.pg; return JSON.stringify(o); };
+/** dati letti da GitHub: tengo la Price Guide di questo browser se è più recente di quella del file (o il file non l'ha) */
+function ghKeep(s) { const a = s.pg, b = state.pg; if (b && (!a || new Date(b.at) > new Date(a.at))) s.pg = b; return s; }
 async function ghWrite(force) {
   if (!gh || ghBusy) return;
   if (ghConflict && !force) return;
@@ -3981,7 +4012,7 @@ async function ghWrite(force) {
   try {
     const ls = Object.values(state.listings), sbq = Object.values(state.standby || {}).reduce((a, x) => a + x.q, 0);
     const body = sha => JSON.stringify(Object.assign({ message: `Backup ${new Date().toLocaleString('it-IT')} · ${ls.reduce((a, l) => a + l.q, 0)} in vendita, ${sbq} in Standby`,
-      content: ghB64(JSON.stringify(state)) }, sha ? { sha } : {}));
+      content: ghB64(ghJson()) }, sha ? { sha } : {}));
     let sha = gh.sha !== undefined ? gh.sha : await ghSha(), r;
     try { r = await ghApi('/contents/' + GH_PATH, { method: 'PUT', body: body(sha) }); }
     catch (e) {
@@ -4035,7 +4066,7 @@ async function ghCheck(quiet) {
     const st = await ghLoad();
     if (ghChg && gh.dirty) return false;                               // hai modificato qualcosa mentre leggevo: non sovrascrivo
     const sel = selected;
-    state = Object.assign({ cm: {}, sold: [], standby: {} }, st);
+    state = Object.assign({ cm: {}, sold: [], standby: {} }, ghKeep(st));
     gh.sha = remote; gh.dirty = false; ghDirty = false; clearTimeout(ghTimer); ghTimer = null; ghStore();
     ghState = 'ok'; ghErr = '';
     ghQuiet = true;
@@ -4102,12 +4133,14 @@ async function ghLoad(ref) {
   return s;
 }
 function ghRestore(s, label, same) {
-  state = Object.assign({ cm: {}, sold: [], standby: {} }, s);
+  state = Object.assign({ cm: {}, sold: [], standby: {} }, ghKeep(s));
   logOp('dati', '', `Ripristinato il backup di GitHub ${label}`);
   // same = ho caricato proprio l'ultima versione di GitHub: non c'è niente di nuovo da rimandare su
   if (same) { ghQuiet = true; try { save(); } finally { ghQuiet = false; } if (gh) { gh.dirty = false; ghDirty = false; clearTimeout(ghTimer); ghTimer = null; ghStore(); } }
   else save();
   refresh(); toast('Dati ripristinati da GitHub ✔');
+  // la Price Guide non è nel backup: se qui manca o è vecchia la prendo subito dal ramo "prezzi"
+  if (!pgIsFresh()) setTimeout(() => updatePrices(), 800);
 }
 async function ghVersionsDlg() {
   openDlg('<h3>Versioni salvate su GitHub</h3><p>Leggo la cronologia…</p>');
@@ -4259,6 +4292,7 @@ document.addEventListener('drop', async e => {
   const rest = fs.filter(f => !cat.includes(f));
   if (rest.length) importSales(rest);
 });
+document.addEventListener('click', e => { const b = e.target.closest('[data-pgw]'); if (!b) return; e.preventDefault(); if (b.closest('#dlg')) closeDlg(); $('fPg').click(); });   // (dal dialogo: lo chiudo, i prezzi vanno ricalcolati)
 $('fPg').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) pgFile(f); };
 window.addEventListener('hashchange', () => { if (importCheckFromHash() || importEditFromHash()) { refresh(); return; } const name = importFromHash(); if (name) selected = tcgIdFor(name) || selected; refresh(); });
 

@@ -1,4724 +1,1103 @@
 {
- "quando": "2026-11-22 17:30:40 UTC",
- "price_guide": {
-  "stato": 200,
-  "byte": 15904415,
-  "secondi": 0.1,
-  "last_modified": "Sun, 22 Nov 2026 01:44:09 GMT",
-  "tipo": "application/json",
-  "chiavi": [
-   "version",
-   "createdAt",
-   "priceGuides"
-  ],
-  "version": 1,
-  "createdAt": "2026-11-22T02:43:59+0100",
-  "numero": 80934,
-  "esempio": {
-   "idProduct": 870135,
-   "idCategory": 51,
-   "avg": null,
+ "quando": "2026-12-01 20:44:04 UTC",
+ "tcgdex": [
+  {
+   "lang": "it",
+   "id": "me06-001",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918810,
+   "updated": "2026-12-01T16:33:31.915Z",
    "low": 0.02,
-   "trend": 0.16,
-   "avg1": 0.15,
-   "avg7": 0.14,
-   "avg30": 0.14,
-   "avg-holo": 0.16,
-   "low-holo": 0.02,
-   "trend-holo": 0.13,
-   "avg1-holo": 0.11,
-   "avg7-holo": 0.12,
-   "avg30-holo": 0.15
-  }
- },
- "products": {
-  "stato": 200,
-  "byte": 13890368,
-  "secondi": 0.1,
-  "last_modified": "Sun, 22 Nov 2026 10:53:55 GMT",
-  "tipo": "application/json",
-  "chiavi": [
-   "version",
-   "createdAt",
-   "products"
-  ],
-  "version": 1,
-  "createdAt": "2026-11-22T11:53:52+0100",
-  "numero": 75774,
-  "esempio": [
-   {
-    "idProduct": 273532,
-    "name": "Weedle [Multiply]",
-    "idCategory": 51,
-    "categoryName": "Pokémon Single",
-    "idExpansion": 1585,
-    "idMetacard": 340471,
-    "dateAdded": "0000-00-00 00:00:00"
-   },
-   {
-    "idProduct": 273533,
-    "name": "Kakuna [Bug Bite | Primal Clash]",
-    "idCategory": 51,
-    "categoryName": "Pokémon Single",
-    "idExpansion": 1585,
-    "idMetacard": 340472,
-    "dateAdded": "0000-00-00 00:00:00"
-   }
-  ]
- },
- "set_principale": {
-  "2023sv": [
-   5430,
-   "McDonald’s Match Battle 2023"
-  ],
-  "2024sv": [
-   5978,
-   "McDonald’s Dragon Discovery"
-  ],
-  "30th": [
-   6601,
-   null
-  ],
-  "30th-c": [
-   6601,
-   null
-  ],
-  "me02.5": [
-   6395,
-   "Ascended Heroes"
-  ],
-  "me04": [
-   6517,
-   null
-  ],
-  "me06": [
-   6704,
-   null
-  ],
-  "mep": [
-   6232,
-   "MEP Black Star Promos"
-  ],
-  "me01": [
-   6209,
-   "Mega Evolution"
-  ],
-  "mee": [
-   6324,
-   "Mega Evolution Energies"
-  ],
-  "me03": [
-   6443,
-   null
-  ],
-  "me02": [
-   6299,
-   "Phantasmal Flames"
-  ],
-  "me05": [
-   6569,
-   null
-  ],
-  "sv03.5": [
-   5402,
-   "151"
-  ],
-  "sv10.5b": [
-   6134,
-   "Black Bolt"
-  ],
-  "sv10": [
-   6096,
-   "Destined Rivals"
-  ],
-  "sv09": [
-   6006,
-   "Journey Together"
-  ],
-  "mfb": [
-   5526,
-   "My First Battle"
-  ],
-  "sv03": [
-   5385,
-   "Obsidian Flames"
-  ],
-  "sv02": [
-   5318,
-   "Paldea Evolved"
-  ],
-  "sv04.5": [
-   5546,
-   "Paldean Fates"
-  ],
-  "sv04": [
-   5444,
-   "Paradox Rift"
-  ],
-  "sv08.5": [
-   5944,
-   "Prismatic Evolutions"
-  ],
-  "svp": [
-   5241,
-   "SV Black Star Promos"
-  ],
-  "sv01": [
-   null,
-   null
-  ],
-  "sve": [
-   5224,
-   "Scarlet & Violet Energies"
-  ],
-  "sv06.5": [
-   5760,
-   "Shrouded Fable"
-  ],
-  "sv07": [
-   5802,
-   "Stellar Crown"
-  ],
-  "sv08": [
-   5879,
-   "Surging Sparks"
-  ],
-  "sv05": [
-   5589,
-   "Temporal Forces"
-  ],
-  "sv06": [
-   5691,
-   "Twilight Masquerade"
-  ],
-  "sv10.5w": [
-   6135,
-   "White Flare"
-  ],
-  "swsh12.5": [
-   5201,
-   "Crown Zenith"
-  ],
-  "swsh12.5gg": [
-   5201,
-   "Crown Zenith"
-  ],
-  "swsh12": [
-   5142,
-   "Silver Tempest"
-  ],
-  "swsh12tg": [
-   5142,
-   "Silver Tempest"
-  ]
- },
- "varianti_per_edizione": {
-  "reverse/pokeball": {
-   "Ascended Heroes: Additionals": 34,
-   "Black Bolt: Additionals": 80,
-   "Prismatic Evolutions: Additionals": 100,
-   "set principale": 8,
-   "White Flare: Additionals": 80
-  },
-  "reverse/energy": {
-   "Ascended Heroes: Additionals": 140
-  },
-  "holo/cosmos": {
-   "Ascended Heroes: Additionals": 7,
-   "Mega Evolution: Additionals": 5,
-   "Edizione 6516": 4,
-   "Phantasmal Flames: Additionals": 8,
-   "Edizione 6640": 1,
-   "set principale": 72,
-   "Destined Rivals: Additionals": 7,
-   "Journey Together: Additionals": 8,
-   "Prismatic Evolutions: Additionals": 8
-  },
-  "reverse/friendball": {
-   "Ascended Heroes: Additionals": 23
-  },
-  "reverse/loveball": {
-   "Ascended Heroes: Additionals": 25
-  },
-  "reverse/quickball": {
-   "Ascended Heroes: Additionals": 22
-  },
-  "reverse/team-rocket": {
-   "Ascended Heroes: Additionals": 10
-  },
-  "normal +player-rewards-program": {
-   "Edizione 6616": 9,
-   "Play! Pokémon Prize Pack Series Eight": 1,
-   "Play! Pokémon Prize Pack Series Four": 5
-  },
-  "holo/cosmos +player-rewards-program": {
-   "Edizione 6616": 8,
-   "Play! Pokémon Prize Pack Series Eight": 2
-  },
-  "reverse/duskball": {
-   "Ascended Heroes: Additionals": 26
-  },
-  "holo +gamestop": {
-   "Edizione 6518": 1,
-   "Mega Evolution: Additionals": 1,
-   "Journey Together: Additionals": 1,
-   "set principale": 4
-  },
-  "holo +eb-games": {
-   "Edizione 6518": 1,
-   "Mega Evolution: Additionals": 1,
-   "Phantasmal Flames: Additionals": 1,
-   "Journey Together: Additionals": 1,
-   "set principale": 3
-  },
-  "normal": {
-   "Edizione 6518": 5,
-   "Mega Evolution: Additionals": 3,
-   "Edizione 6516": 6,
-   "Phantasmal Flames: Additionals": 4,
-   "Edizione 6640": 5,
-   "Destined Rivals: Additionals": 5,
-   "Journey Together: Additionals": 2,
-   "set principale": 16
-  },
-  "holo +set-logo": {
-   "Edizione 6518": 2,
-   "Mega Evolution: Additionals": 2,
-   "Phantasmal Flames: Additionals": 1,
-   "Black Bolt: Additionals": 1,
-   "Destined Rivals: Additionals": 9,
-   "Journey Together: Additionals": 7,
-   "set principale": 20,
-   "Prismatic Evolutions: Additionals": 13,
-   "Paldean Fates": 2,
-   "White Flare: Additionals": 2
-  },
-  "holo +set-logo+staff": {
-   "set principale": 52,
-   "Destined Rivals: Additionals": 3
-  },
-  "holo +pokemon-center": {
-   "set principale": 27
-  },
-  "lenticular/jumbo": {
-   "set principale": 9
-  },
-  "holo/jumbo": {
-   "set principale": 34,
-   "Black Bolt: Additionals": 1,
-   "Journey Together: Additionals": 1,
-   "Prismatic Evolutions: Additionals": 2
-  },
-  "holo +staff": {
-   "set principale": 5,
-   "Destined Rivals: Additionals": 1
-  },
-  "holo +winner": {
-   "set principale": 1
-  },
-  "holo +game-on": {
-   "set principale": 2
-  },
-  "reverse/league +30th-pokeday": {
-   "Mega Evolution: Additionals": 1
-  },
-  "normal +set-logo": {
-   "Mega Evolution: Additionals": 1,
-   "Edizione 6516": 2,
-   "set principale": 6,
-   "Prismatic Evolutions: Additionals": 1
-  },
-  "normal +trick-or-trade": {
-   "Mega Evolution: Additionals": 1,
-   "Trick or Trade 2024": 4
-  },
-  "holo/cosmos +gamestop": {
-   "Edizione 6516": 1,
-   "Phantasmal Flames: Additionals": 1
-  },
-  "holo/cosmos +eb-games": {
-   "Edizione 6516": 1,
-   "Destined Rivals: Additionals": 1
-  },
-  "holo/cosmos +set-logo": {
-   "Phantasmal Flames: Additionals": 1,
-   "Black Bolt: Additionals": 1,
-   "set principale": 1
-  },
-  "reverse/cosmos": {
-   "set principale": 16,
-   "Prismatic Evolutions: Additionals": 1
-  },
-  "normal +gamestop": {
-   "set principale": 2
-  },
-  "reverse +eb-games": {
-   "set principale": 2
-  },
-  "normal +pokemon-center": {
-   "set principale": 1
-  },
-  "normal +pokemon-together": {
-   "set principale": 2
-  },
-  "normal +snowflake": {
-   "set principale": 4
-  },
-  "holo/galaxy": {
-   "set principale": 6
-  },
-  "holo/gold": {
-   "set principale": 1
-  },
-  "holo/gold/jumbo": {
-   "set principale": 1
-  },
-  "holo/tinsel": {
-   "Black Bolt: Additionals": 1,
-   "White Flare: Additionals": 2
-  },
-  "reverse/masterball": {
-   "Black Bolt: Additionals": 72,
-   "Prismatic Evolutions: Additionals": 67,
-   "White Flare: Additionals": 72
-  },
-  "holo +player-rewards-program": {
-   "Play! Pokémon Prize Pack Series Eight": 3,
-   "Edizione 6616": 1,
-   "Play! Pokémon Prize Pack Series Four": 1,
-   "Play! Pokémon Prize Pack Series Five": 1,
-   "Play! Pokémon Prize Pack Series Six": 2,
-   "Play! Pokémon Prize Pack Series Three": 4
-  },
-  "holo +ultra-ball-league": {
-   "Southeast Asia Promos": 1
-  },
-  "normal +liao-fu-guan": {
-   "Edizione 6454": 3
-  },
-  "holo/cosmos +great-ball-league": {
-   "Southeast Asia Promos": 1
-  },
-  "normal +jose-cruz-galindo-resendiz": {
-   "Edizione 6454": 1
-  },
-  "reverse/pokeball +professor-program": {
-   "Professor Program": 1
-  },
-  "holo": {
-   "Destined Rivals: Additionals": 1,
-   "set principale": 4
-  },
-  "holo/jumbo +set-logo": {
-   "Journey Together: Additionals": 3,
-   "Prismatic Evolutions: Additionals": 1,
-   "Paldean Fates": 1,
-   "set principale": 10
-  },
-  "holo +snowflake": {
-   "Journey Together: Additionals": 1,
-   "set principale": 7,
-   "Prismatic Evolutions: Additionals": 1
-  },
-  "normal +bulbasaur+pokeball": {
-   "set principale": 2
-  },
-  "normal +charmander+pokeball": {
-   "set principale": 2
-  },
-  "normal +pikachu+pokeball": {
-   "set principale": 2
-  },
-  "normal +squirtle+pokeball": {
-   "set principale": 1
-  },
-  "normal +bulbasaur": {
-   "set principale": 2
-  },
-  "normal +charmander": {
-   "set principale": 2
-  },
-  "normal +squirtle": {
-   "set principale": 1
-  },
-  "normal +gym-challenge": {
-   "Southeast Asia Promos": 2
-  },
-  "reverse": {
-   "set principale": 4
-  },
-  "normal +pre-release": {
-   "set principale": 3
-  },
-  "reverse +set-logo": {
-   "set principale": 4
-  },
-  "normal +eb-games": {
-   "set principale": 2
-  },
-  "holo +trick-or-trade": {
-   "Trick or Trade 2024": 2
-  },
-  "normal/cosmos": {
-   "set principale": 1
-  },
-  "holo +gym-challenge": {
-   "Southeast Asia Promos": 1
-  },
-  "holo +asia-promo": {
-   "Southeast Asia Promos": 1,
-   "set principale": 1
-  },
-  "reverse +regional-championships": {
-   "Promos": 1
-  },
-  "normal +worlds-2024": {
-   "WCD 2024": 1,
-   "set principale": 1
-  },
-  "normal +horizons": {
-   "set principale": 3
-  },
-  "holo/cosmos +snowflake": {
-   "set principale": 5
-  },
-  "normal/jumbo +rain-city": {
-   "set principale": 1
-  },
-  "holo +pokemon-day": {
-   "set principale": 2
-  },
-  "reverse +gamestop": {
-   "set principale": 1
-  },
-  "holo +30th-pokeday": {
-   "Prismatic Evolutions: Additionals": 1
-  },
-  "normal/jumbo +set-logo": {
-   "Prismatic Evolutions: Additionals": 1
-  },
-  "normal +worlds-2023+staff": {
-   "set principale": 1
-  },
-  "normal +asia-2023-24": {
-   "set principale": 1
-  },
-  "normal +worlds-2024+staff": {
-   "set principale": 1
-  },
-  "normal +professor-program": {
-   "Professor Program": 3
-  },
-  "normal +worlds-2025+staff": {
-   "set principale": 1
-  },
-  "reverse/league +winner": {
-   "set principale": 1
-  },
-  "reverse/cracked-ice": {
-   "set principale": 8
-  },
-  "reverse/tinsel": {
-   "set principale": 8
-  },
-  "normal/league": {
-   "set principale": 3
-  },
-  "holo +horizons": {
-   "set principale": 1
-  },
-  "reverse/galaxy +gamestop": {
-   "set principale": 1
-  },
-  "holo/galaxy +set-logo": {
-   "set principale": 1
-  },
-  "metal": {
-   "set principale": 1
-  },
-  "holo +fossil-museum": {
-   "White Flare: Additionals": 1
-  }
- },
- "per_prodotto": {
-  "871308": [
-   "me01",
-   "001",
-   "reverse/league +30th-pokeday",
-   6290,
-   "Bulbasaur [Bind Down]",
-   "Mega Evolution: Additionals"
-  ],
-  "851261": [
-   "me01",
-   "010",
-   "normal",
-   6290,
-   "Meganium [Wild Growth | Solar Beam]",
-   "Mega Evolution: Additionals"
-  ],
-  "867789": [
-   "me01",
-   "034",
-   "holo/cosmos",
-   6290,
-   "Kyogre [Riptide | Swirling Waves]",
-   "Mega Evolution: Additionals"
-  ],
-  "867790": [
-   "me01",
-   "048",
-   "holo/cosmos",
-   6290,
-   "Raikou [Electro Fall]",
-   "Mega Evolution: Additionals"
-  ],
-  "862193": [
-   "me01",
-   "058",
-   "holo/cosmos",
-   6290,
-   "Ralts [Collect | Headbutt]",
-   "Mega Evolution: Additionals"
-  ],
-  "862194": [
-   "me01",
-   "059",
-   "holo/cosmos",
-   6290,
-   "Kirlia [Call Sign | Psyshot]",
-   "Mega Evolution: Additionals"
-  ],
-  "851263": [
-   "me01",
-   "064",
-   "normal",
-   6290,
-   "Xerneas [Geo Gate | Bright Horns]",
-   "Mega Evolution: Additionals"
-  ],
-  "851264": [
-   "me01",
-   "064",
-   "normal +set-logo",
-   6290,
-   "Xerneas [Geo Gate | Bright Horns]",
-   "Mega Evolution: Additionals"
-  ],
-  "851262": [
-   "me01",
-   "073",
-   "normal",
-   6290,
-   "Hariyama [Heave-Ho Catcher | Wild Press]",
-   "Mega Evolution: Additionals"
-  ],
-  "862195": [
-   "me01",
-   "076",
-   "holo/cosmos",
-   6290,
-   "Riolu [Accelerating Stab]",
-   "Mega Evolution: Additionals"
-  ],
-  "850911": [
-   "me01",
-   "087",
-   "normal +trick-or-trade",
-   6290,
-   "Spiritomb [Spiteful Swirl | Mountain Breaker]",
-   "Mega Evolution: Additionals"
-  ],
-  "851265": [
-   "me01",
-   "088",
-   "holo +gamestop",
-   6290,
-   "Yveltal [Clutch | Dark Feather]",
-   "Mega Evolution: Additionals"
-  ],
-  "851266": [
-   "me01",
-   "088",
-   "holo +eb-games",
-   6290,
-   "Yveltal [Clutch | Dark Feather]",
-   "Mega Evolution: Additionals"
-  ],
-  "854291": [
-   "me01",
-   "088",
-   "holo +set-logo",
-   6290,
-   "Yveltal [Clutch | Dark Feather]",
-   "Mega Evolution: Additionals"
-  ],
-  "851067": [
-   "me01",
-   "133",
-   "holo +set-logo",
-   6290,
-   "Bulbasaur [Bind Down]",
-   "Mega Evolution: Additionals"
-  ],
-  "836667": [
-   "sv10.5b",
-   "001",
-   "holo/tinsel",
-   6197,
-   "Snivy [Tackle | Vine Whip | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836259": [
-   "sv10.5b",
-   "001",
-   "reverse/pokeball",
-   6197,
-   "Snivy [Tackle | Vine Whip | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836269": [
-   "sv10.5b",
-   "001",
-   "reverse/masterball",
-   6197,
-   "Snivy [Tackle | Vine Whip | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836260": [
-   "sv10.5b",
-   "002",
-   "reverse/pokeball",
-   6197,
-   "Servine [Wrap | Vine Whip]",
-   "Black Bolt: Additionals"
-  ],
-  "836270": [
-   "sv10.5b",
-   "002",
-   "reverse/masterball",
-   6197,
-   "Servine [Wrap | Vine Whip]",
-   "Black Bolt: Additionals"
-  ],
-  "836261": [
-   "sv10.5b",
-   "004",
-   "reverse/pokeball",
-   6197,
-   "Pansage [Collect | Scratch | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836271": [
-   "sv10.5b",
-   "004",
-   "reverse/masterball",
-   6197,
-   "Pansage [Collect | Scratch | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836262": [
-   "sv10.5b",
-   "005",
-   "reverse/pokeball",
-   6197,
-   "Simisage [Gentle Slap]",
-   "Black Bolt: Additionals"
-  ],
-  "836272": [
-   "sv10.5b",
-   "005",
-   "reverse/masterball",
-   6197,
-   "Simisage [Gentle Slap]",
-   "Black Bolt: Additionals"
-  ],
-  "836263": [
-   "sv10.5b",
-   "006",
-   "reverse/pokeball",
-   6197,
-   "Petilil [Hide | Leafage]",
-   "Black Bolt: Additionals"
-  ],
-  "836273": [
-   "sv10.5b",
-   "006",
-   "reverse/masterball",
-   6197,
-   "Petilil [Hide | Leafage]",
-   "Black Bolt: Additionals"
-  ],
-  "836264": [
-   "sv10.5b",
-   "007",
-   "reverse/pokeball",
-   6197,
-   "Lilligant [Bemusing Aroma | Cut]",
-   "Black Bolt: Additionals"
-  ],
-  "836274": [
-   "sv10.5b",
-   "007",
-   "reverse/masterball",
-   6197,
-   "Lilligant [Bemusing Aroma | Cut]",
-   "Black Bolt: Additionals"
-  ],
-  "836265": [
-   "sv10.5b",
-   "008",
-   "reverse/pokeball",
-   6197,
-   "Maractus [Lively Needles | Pierce]",
-   "Black Bolt: Additionals"
-  ],
-  "836275": [
-   "sv10.5b",
-   "008",
-   "reverse/masterball",
-   6197,
-   "Maractus [Lively Needles | Pierce]",
-   "Black Bolt: Additionals"
-  ],
-  "836266": [
-   "sv10.5b",
-   "009",
-   "reverse/pokeball",
-   6197,
-   "Karrablast [Stimulated Evolution | Horn Attack]",
-   "Black Bolt: Additionals"
-  ],
-  "836276": [
-   "sv10.5b",
-   "009",
-   "reverse/masterball",
-   6197,
-   "Karrablast [Stimulated Evolution | Horn Attack]",
-   "Black Bolt: Additionals"
-  ],
-  "836267": [
-   "sv10.5b",
-   "010",
-   "reverse/pokeball",
-   6197,
-   "Foongus [Toxic Spore]",
-   "Black Bolt: Additionals"
-  ],
-  "836268": [
-   "sv10.5b",
-   "010",
-   "reverse/masterball",
-   6197,
-   "Foongus [Toxic Spore]",
-   "Black Bolt: Additionals"
-  ],
-  "836278": [
-   "sv10.5b",
-   "011",
-   "reverse/pokeball",
-   6197,
-   "Amoonguss [Dangerous Reaction | Seed Bomb]",
-   "Black Bolt: Additionals"
-  ],
-  "836280": [
-   "sv10.5b",
-   "011",
-   "reverse/masterball",
-   6197,
-   "Amoonguss [Dangerous Reaction | Seed Bomb]",
-   "Black Bolt: Additionals"
-  ],
-  "836281": [
-   "sv10.5b",
-   "012",
-   "reverse/pokeball",
-   6197,
-   "Victini [V-Force]",
-   "Black Bolt: Additionals"
-  ],
-  "836282": [
-   "sv10.5b",
-   "012",
-   "reverse/masterball",
-   6197,
-   "Victini [V-Force]",
-   "Black Bolt: Additionals"
-  ],
-  "865205": [
-   "sv10.5b",
-   "012",
-   "holo/cosmos +set-logo",
-   6197,
-   "Victini [V-Force]",
-   "Black Bolt: Additionals"
-  ],
-  "836283": [
-   "sv10.5b",
-   "013",
-   "reverse/pokeball",
-   6197,
-   "Darumaka [Will-O-Wisp]",
-   "Black Bolt: Additionals"
-  ],
-  "836284": [
-   "sv10.5b",
-   "013",
-   "reverse/masterball",
-   6197,
-   "Darumaka [Will-O-Wisp]",
-   "Black Bolt: Additionals"
-  ],
-  "836285": [
-   "sv10.5b",
-   "014",
-   "reverse/pokeball",
-   6197,
-   "Darmanitan [Searing Flame | Smashing Headbutt]",
-   "Black Bolt: Additionals"
-  ],
-  "836286": [
-   "sv10.5b",
-   "014",
-   "reverse/masterball",
-   6197,
-   "Darmanitan [Searing Flame | Smashing Headbutt]",
-   "Black Bolt: Additionals"
-  ],
-  "836287": [
-   "sv10.5b",
-   "015",
-   "reverse/pokeball",
-   6197,
-   "Larvesta [Peck Off]",
-   "Black Bolt: Additionals"
-  ],
-  "836288": [
-   "sv10.5b",
-   "015",
-   "reverse/masterball",
-   6197,
-   "Larvesta [Peck Off]",
-   "Black Bolt: Additionals"
-  ],
-  "836289": [
-   "sv10.5b",
-   "016",
-   "reverse/pokeball",
-   6197,
-   "Volcarona [Torrid Scales | Fire Wing]",
-   "Black Bolt: Additionals"
-  ],
-  "836290": [
-   "sv10.5b",
-   "016",
-   "reverse/masterball",
-   6197,
-   "Volcarona [Torrid Scales | Fire Wing]",
-   "Black Bolt: Additionals"
-  ],
-  "836291": [
-   "sv10.5b",
-   "017",
-   "reverse/pokeball",
-   6197,
-   "Panpour [Collect | Scratch | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836292": [
-   "sv10.5b",
-   "017",
-   "reverse/masterball",
-   6197,
-   "Panpour [Collect | Scratch | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836294": [
-   "sv10.5b",
-   "018",
-   "reverse/pokeball",
-   6197,
-   "Simipour [Gentle Slap]",
-   "Black Bolt: Additionals"
-  ],
-  "836295": [
-   "sv10.5b",
-   "018",
-   "reverse/masterball",
-   6197,
-   "Simipour [Gentle Slap]",
-   "Black Bolt: Additionals"
-  ],
-  "836299": [
-   "sv10.5b",
-   "019",
-   "reverse/pokeball",
-   6197,
-   "Tympole [Round]",
-   "Black Bolt: Additionals"
-  ],
-  "836297": [
-   "sv10.5b",
-   "019",
-   "reverse/masterball",
-   6197,
-   "Tympole [Round]",
-   "Black Bolt: Additionals"
-  ],
-  "836300": [
-   "sv10.5b",
-   "020",
-   "reverse/pokeball",
-   6197,
-   "Palpitoad [Round | Wave Splash]",
-   "Black Bolt: Additionals"
-  ],
-  "836302": [
-   "sv10.5b",
-   "020",
-   "reverse/masterball",
-   6197,
-   "Palpitoad [Round | Wave Splash]",
-   "Black Bolt: Additionals"
-  ],
-  "836306": [
-   "sv10.5b",
-   "021",
-   "reverse/pokeball",
-   6197,
-   "Seismitoad [Round | Hyper Voice | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836305": [
-   "sv10.5b",
-   "021",
-   "reverse/masterball",
-   6197,
-   "Seismitoad [Round | Hyper Voice | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836308": [
-   "sv10.5b",
-   "022",
-   "reverse/pokeball",
-   6197,
-   "Tirtouga [Ancient Seaweed | Surf]",
-   "Black Bolt: Additionals"
-  ],
-  "836309": [
-   "sv10.5b",
-   "022",
-   "reverse/masterball",
-   6197,
-   "Tirtouga [Ancient Seaweed | Surf]",
-   "Black Bolt: Additionals"
-  ],
-  "836312": [
-   "sv10.5b",
-   "023",
-   "reverse/pokeball",
-   6197,
-   "Carracosta [Mighty Shell | Big Bite]",
-   "Black Bolt: Additionals"
-  ],
-  "836310": [
-   "sv10.5b",
-   "023",
-   "reverse/masterball",
-   6197,
-   "Carracosta [Mighty Shell | Big Bite]",
-   "Black Bolt: Additionals"
-  ],
-  "836314": [
-   "sv10.5b",
-   "024",
-   "reverse/pokeball",
-   6197,
-   "Alomomola [Gentle Fin | Waterfall]",
-   "Black Bolt: Additionals"
-  ],
-  "836315": [
-   "sv10.5b",
-   "024",
-   "reverse/masterball",
-   6197,
-   "Alomomola [Gentle Fin | Waterfall]",
-   "Black Bolt: Additionals"
-  ],
-  "836318": [
-   "sv10.5b",
-   "025",
-   "reverse/pokeball",
-   6197,
-   "Cubchoo [Snotted Up]",
-   "Black Bolt: Additionals"
-  ],
-  "836317": [
-   "sv10.5b",
-   "025",
-   "reverse/masterball",
-   6197,
-   "Cubchoo [Snotted Up]",
-   "Black Bolt: Additionals"
-  ],
-  "836321": [
-   "sv10.5b",
-   "026",
-   "reverse/pokeball",
-   6197,
-   "Beartic [Continuous Headbutt | Sheer Cold]",
-   "Black Bolt: Additionals"
-  ],
-  "836322": [
-   "sv10.5b",
-   "026",
-   "reverse/masterball",
-   6197,
-   "Beartic [Continuous Headbutt | Sheer Cold]",
-   "Black Bolt: Additionals"
-  ],
-  "836326": [
-   "sv10.5b",
-   "027",
-   "reverse/pokeball",
-   6197,
-   "Cryogonal [Drag Off | Icicle]",
-   "Black Bolt: Additionals"
-  ],
-  "836324": [
-   "sv10.5b",
-   "027",
-   "reverse/masterball",
-   6197,
-   "Cryogonal [Drag Off | Icicle]",
-   "Black Bolt: Additionals"
-  ],
-  "864375": [
-   "sv10.5b",
-   "028",
-   "holo +player-rewards-program",
-   6425,
-   "Kyurem ex [Slash | Blizzard Burst]",
-   "Play! Pokémon Prize Pack Series Eight"
-  ],
-  "867785": [
-   "sv10.5b",
-   "028",
-   "holo/jumbo",
-   6197,
-   "Kyurem ex [Slash | Blizzard Burst]",
-   "Black Bolt: Additionals"
-  ],
-  "836327": [
-   "sv10.5b",
-   "029",
-   "reverse/pokeball",
-   6197,
-   "Emolga [Call for Family | Static Shock | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836329": [
-   "sv10.5b",
-   "029",
-   "reverse/masterball",
-   6197,
-   "Emolga [Call for Family | Static Shock | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836334": [
-   "sv10.5b",
-   "030",
-   "reverse/pokeball",
-   6197,
-   "Tynamo [Hold Still]",
-   "Black Bolt: Additionals"
-  ],
-  "836333": [
-   "sv10.5b",
-   "030",
-   "reverse/masterball",
-   6197,
-   "Tynamo [Hold Still]",
-   "Black Bolt: Additionals"
-  ],
-  "894191": [
-   "sv10.5b",
-   "030",
-   "holo/cosmos +player-rewards-program",
-   6616,
-   "Tynamo [Hold Still]",
-   null
-  ],
-  "836335": [
-   "sv10.5b",
-   "031",
-   "reverse/pokeball",
-   6197,
-   "Eelektrik [Dynamotor | Electric Ball]",
-   "Black Bolt: Additionals"
-  ],
-  "836336": [
-   "sv10.5b",
-   "031",
-   "reverse/masterball",
-   6197,
-   "Eelektrik [Dynamotor | Electric Ball]",
-   "Black Bolt: Additionals"
-  ],
-  "864358": [
-   "sv10.5b",
-   "031",
-   "holo/cosmos +player-rewards-program",
-   6425,
-   "Eelektrik [Dynamotor | Electric Ball]",
-   "Play! Pokémon Prize Pack Series Eight"
-  ],
-  "836338": [
-   "sv10.5b",
-   "032",
-   "reverse/pokeball",
-   6197,
-   "Eelektross [Thunder Fang | Buzz Flip]",
-   "Black Bolt: Additionals"
-  ],
-  "836337": [
-   "sv10.5b",
-   "032",
-   "reverse/masterball",
-   6197,
-   "Eelektross [Thunder Fang | Buzz Flip]",
-   "Black Bolt: Additionals"
-  ],
-  "836339": [
-   "sv10.5b",
-   "033",
-   "reverse/pokeball",
-   6197,
-   "Thundurus [Charge | Disaster Volt | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836340": [
-   "sv10.5b",
-   "033",
-   "reverse/masterball",
-   6197,
-   "Thundurus [Charge | Disaster Volt | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "867786": [
-   "sv10.5b",
-   "034",
-   "holo +set-logo",
-   6197,
-   "Zekrom ex [Slash | Voltage Burst]",
-   "Black Bolt: Additionals"
-  ],
-  "864406": [
-   "sv10.5b",
-   "034",
-   "holo +player-rewards-program",
-   6425,
-   "Zekrom ex [Slash | Voltage Burst]",
-   "Play! Pokémon Prize Pack Series Eight"
-  ],
-  "894193": [
-   "sv10.5b",
-   "034",
-   "holo +player-rewards-program",
-   6616,
-   "Zekrom ex [Slash | Voltage Burst]",
-   null
-  ],
-  "855692": [
-   "sv10.5b",
-   "034",
-   "holo +ultra-ball-league",
-   5834,
-   "Zekrom ex [Slash | Voltage Burst]",
-   "Southeast Asia Promos"
-  ],
-  "836343": [
-   "sv10.5b",
-   "035",
-   "reverse/pokeball",
-   6197,
-   "Munna [Rest | Mumble]",
-   "Black Bolt: Additionals"
-  ],
-  "836342": [
-   "sv10.5b",
-   "035",
-   "reverse/masterball",
-   6197,
-   "Munna [Rest | Mumble]",
-   "Black Bolt: Additionals"
-  ],
-  "836344": [
-   "sv10.5b",
-   "036",
-   "reverse/pokeball",
-   6197,
-   "Musharna [Dream Calling | Sleep Pulse]",
-   "Black Bolt: Additionals"
-  ],
-  "836345": [
-   "sv10.5b",
-   "036",
-   "reverse/masterball",
-   6197,
-   "Musharna [Dream Calling | Sleep Pulse]",
-   "Black Bolt: Additionals"
-  ],
-  "836348": [
-   "sv10.5b",
-   "037",
-   "reverse/pokeball",
-   6197,
-   "Solosis [Rollout]",
-   "Black Bolt: Additionals"
-  ],
-  "836347": [
-   "sv10.5b",
-   "037",
-   "reverse/masterball",
-   6197,
-   "Solosis [Rollout]",
-   "Black Bolt: Additionals"
-  ],
-  "836350": [
-   "sv10.5b",
-   "038",
-   "reverse/pokeball",
-   6197,
-   "Duosion [Cellular Evolution | Spray Fluid]",
-   "Black Bolt: Additionals"
-  ],
-  "836351": [
-   "sv10.5b",
-   "038",
-   "reverse/masterball",
-   6197,
-   "Duosion [Cellular Evolution | Spray Fluid]",
-   "Black Bolt: Additionals"
-  ],
-  "836355": [
-   "sv10.5b",
-   "039",
-   "reverse/pokeball",
-   6197,
-   "Reuniclus [Cellular Ascension | Evo-Lariat]",
-   "Black Bolt: Additionals"
-  ],
-  "836353": [
-   "sv10.5b",
-   "039",
-   "reverse/masterball",
-   6197,
-   "Reuniclus [Cellular Ascension | Evo-Lariat]",
-   "Black Bolt: Additionals"
-  ],
-  "836357": [
-   "sv10.5b",
-   "040",
-   "reverse/pokeball",
-   6197,
-   "Elgyem [Slight Shift | Beam]",
-   "Black Bolt: Additionals"
-  ],
-  "836359": [
-   "sv10.5b",
-   "040",
-   "reverse/masterball",
-   6197,
-   "Elgyem [Slight Shift | Beam]",
-   "Black Bolt: Additionals"
-  ],
-  "836362": [
-   "sv10.5b",
-   "041",
-   "reverse/pokeball",
-   6197,
-   "Beheeyem [Calm Mind | Psychic]",
-   "Black Bolt: Additionals"
-  ],
-  "836364": [
-   "sv10.5b",
-   "041",
-   "reverse/masterball",
-   6197,
-   "Beheeyem [Calm Mind | Psychic]",
-   "Black Bolt: Additionals"
-  ],
-  "836366": [
-   "sv10.5b",
-   "042",
-   "reverse/pokeball",
-   6197,
-   "Golett [Best Punch]",
-   "Black Bolt: Additionals"
-  ],
-  "836365": [
-   "sv10.5b",
-   "042",
-   "reverse/masterball",
-   6197,
-   "Golett [Best Punch]",
-   "Black Bolt: Additionals"
-  ],
-  "836367": [
-   "sv10.5b",
-   "043",
-   "reverse/pokeball",
-   6197,
-   "Golurk [Double Smash | Golurk Hammer]",
-   "Black Bolt: Additionals"
-  ],
-  "836368": [
-   "sv10.5b",
-   "043",
-   "reverse/masterball",
-   6197,
-   "Golurk [Double Smash | Golurk Hammer]",
-   "Black Bolt: Additionals"
-  ],
-  "836370": [
-   "sv10.5b",
-   "045",
-   "reverse/pokeball",
-   6197,
-   "Drilbur [Mud-Slap | Corkscrew Punch]",
-   "Black Bolt: Additionals"
-  ],
-  "836369": [
-   "sv10.5b",
-   "045",
-   "reverse/masterball",
-   6197,
-   "Drilbur [Mud-Slap | Corkscrew Punch]",
-   "Black Bolt: Additionals"
-  ],
-  "836371": [
-   "sv10.5b",
-   "047",
-   "reverse/pokeball",
-   6197,
-   "Timburr [Low Kick | Strength]",
-   "Black Bolt: Additionals"
-  ],
-  "836372": [
-   "sv10.5b",
-   "047",
-   "reverse/masterball",
-   6197,
-   "Timburr [Low Kick | Strength]",
-   "Black Bolt: Additionals"
-  ],
-  "836374": [
-   "sv10.5b",
-   "048",
-   "reverse/pokeball",
-   6197,
-   "Gurdurr [Low Kick | Hammer Arm]",
-   "Black Bolt: Additionals"
-  ],
-  "836373": [
-   "sv10.5b",
-   "048",
-   "reverse/masterball",
-   6197,
-   "Gurdurr [Low Kick | Hammer Arm]",
-   "Black Bolt: Additionals"
-  ],
-  "836375": [
-   "sv10.5b",
-   "049",
-   "reverse/pokeball",
-   6197,
-   "Conkeldurr [Craftsmanship | Swing Around]",
-   "Black Bolt: Additionals"
-  ],
-  "836376": [
-   "sv10.5b",
-   "049",
-   "reverse/masterball",
-   6197,
-   "Conkeldurr [Craftsmanship | Swing Around]",
-   "Black Bolt: Additionals"
-  ],
-  "864353": [
-   "sv10.5b",
-   "049",
-   "normal +player-rewards-program",
-   6425,
-   "Conkeldurr [Craftsmanship | Swing Around]",
-   "Play! Pokémon Prize Pack Series Eight"
-  ],
-  "836379": [
-   "sv10.5b",
-   "050",
-   "reverse/pokeball",
-   6197,
-   "Throh [Shoulder Throw]",
-   "Black Bolt: Additionals"
-  ],
-  "836377": [
-   "sv10.5b",
-   "050",
-   "reverse/masterball",
-   6197,
-   "Throh [Shoulder Throw]",
-   "Black Bolt: Additionals"
-  ],
-  "836380": [
-   "sv10.5b",
-   "051",
-   "reverse/pokeball",
-   6197,
-   "Dwebble [Flail | Dig Claws]",
-   "Black Bolt: Additionals"
-  ],
-  "836382": [
-   "sv10.5b",
-   "051",
-   "reverse/masterball",
-   6197,
-   "Dwebble [Flail | Dig Claws]",
-   "Black Bolt: Additionals"
-  ],
-  "836385": [
-   "sv10.5b",
-   "052",
-   "reverse/pokeball",
-   6197,
-   "Crustle [Sturdy | Stone Edge | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836384": [
-   "sv10.5b",
-   "052",
-   "reverse/masterball",
-   6197,
-   "Crustle [Sturdy | Stone Edge | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836387": [
-   "sv10.5b",
-   "053",
-   "reverse/pokeball",
-   6197,
-   "Landorus [Abundant Harvest | Earthquake]",
-   "Black Bolt: Additionals"
-  ],
-  "836388": [
-   "sv10.5b",
-   "053",
-   "reverse/masterball",
-   6197,
-   "Landorus [Abundant Harvest | Earthquake]",
-   "Black Bolt: Additionals"
-  ],
-  "836392": [
-   "sv10.5b",
-   "054",
-   "reverse/pokeball",
-   6197,
-   "Venipede [Poison Spray]",
-   "Black Bolt: Additionals"
-  ],
-  "836391": [
-   "sv10.5b",
-   "054",
-   "reverse/masterball",
-   6197,
-   "Venipede [Poison Spray]",
-   "Black Bolt: Additionals"
-  ],
-  "836395": [
-   "sv10.5b",
-   "055",
-   "reverse/pokeball",
-   6197,
-   "Whirlipede [Venoshock]",
-   "Black Bolt: Additionals"
-  ],
-  "836396": [
-   "sv10.5b",
-   "055",
-   "reverse/masterball",
-   6197,
-   "Whirlipede [Venoshock]",
-   "Black Bolt: Additionals"
-  ],
-  "836400": [
-   "sv10.5b",
-   "056",
-   "reverse/pokeball",
-   6197,
-   "Scolipede [Poison Point | Venoshock | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836399": [
-   "sv10.5b",
-   "056",
-   "reverse/masterball",
-   6197,
-   "Scolipede [Poison Point | Venoshock | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836403": [
-   "sv10.5b",
-   "057",
-   "reverse/pokeball",
-   6197,
-   "Sandile [Tighten Up]",
-   "Black Bolt: Additionals"
-  ],
-  "836404": [
-   "sv10.5b",
-   "057",
-   "reverse/masterball",
-   6197,
-   "Sandile [Tighten Up]",
-   "Black Bolt: Additionals"
-  ],
-  "836408": [
-   "sv10.5b",
-   "058",
-   "reverse/pokeball",
-   6197,
-   "Krokorok [Tighten Up]",
-   "Black Bolt: Additionals"
-  ],
-  "836406": [
-   "sv10.5b",
-   "058",
-   "reverse/masterball",
-   6197,
-   "Krokorok [Tighten Up]",
-   "Black Bolt: Additionals"
-  ],
-  "836410": [
-   "sv10.5b",
-   "059",
-   "reverse/pokeball",
-   6197,
-   "Krookodile [Tighten Up | Cursed Slug]",
-   "Black Bolt: Additionals"
-  ],
-  "836412": [
-   "sv10.5b",
-   "059",
-   "reverse/masterball",
-   6197,
-   "Krookodile [Tighten Up | Cursed Slug]",
-   "Black Bolt: Additionals"
-  ],
-  "836416": [
-   "sv10.5b",
-   "060",
-   "reverse/pokeball",
-   6197,
-   "Escavalier [Wild Lance]",
-   "Black Bolt: Additionals"
-  ],
-  "836414": [
-   "sv10.5b",
-   "060",
-   "reverse/masterball",
-   6197,
-   "Escavalier [Wild Lance]",
-   "Black Bolt: Additionals"
-  ],
-  "836431": [
-   "sv10.5b",
-   "061",
-   "reverse/pokeball",
-   6197,
-   "Klink [Hard Gears]",
-   "Black Bolt: Additionals"
-  ],
-  "836432": [
-   "sv10.5b",
-   "061",
-   "reverse/masterball",
-   6197,
-   "Klink [Hard Gears]",
-   "Black Bolt: Additionals"
-  ],
-  "836434": [
-   "sv10.5b",
-   "062",
-   "reverse/pokeball",
-   6197,
-   "Klang [Hard Gears]",
-   "Black Bolt: Additionals"
-  ],
-  "836433": [
-   "sv10.5b",
-   "062",
-   "reverse/masterball",
-   6197,
-   "Klang [Hard Gears]",
-   "Black Bolt: Additionals"
-  ],
-  "836436": [
-   "sv10.5b",
-   "063",
-   "reverse/pokeball",
-   6197,
-   "Klinklang [Gear Coating | Hammer In]",
-   "Black Bolt: Additionals"
-  ],
-  "836438": [
-   "sv10.5b",
-   "063",
-   "reverse/masterball",
-   6197,
-   "Klinklang [Gear Coating | Hammer In]",
-   "Black Bolt: Additionals"
-  ],
-  "836442": [
-   "sv10.5b",
-   "064",
-   "reverse/pokeball",
-   6197,
-   "Pawniard [Corner]",
-   "Black Bolt: Additionals"
-  ],
-  "836440": [
-   "sv10.5b",
-   "064",
-   "reverse/masterball",
-   6197,
-   "Pawniard [Corner]",
-   "Black Bolt: Additionals"
-  ],
-  "836444": [
-   "sv10.5b",
-   "065",
-   "reverse/pokeball",
-   6197,
-   "Bisharp [Cut Up | Finishing Blow]",
-   "Black Bolt: Additionals"
-  ],
-  "836445": [
-   "sv10.5b",
-   "065",
-   "reverse/masterball",
-   6197,
-   "Bisharp [Cut Up | Finishing Blow]",
-   "Black Bolt: Additionals"
-  ],
-  "836447": [
-   "sv10.5b",
-   "066",
-   "reverse/pokeball",
-   6197,
-   "Cobalion [Righteous Edge | Metal Arms]",
-   "Black Bolt: Additionals"
-  ],
-  "836446": [
-   "sv10.5b",
-   "066",
-   "reverse/masterball",
-   6197,
-   "Cobalion [Righteous Edge | Metal Arms]",
-   "Black Bolt: Additionals"
-  ],
-  "864365": [
-   "sv10.5b",
-   "067",
-   "holo +player-rewards-program",
-   6425,
-   "Genesect ex [Metallic Signal | Protect Charge]",
-   "Play! Pokémon Prize Pack Series Eight"
-  ],
-  "884294": [
-   "sv10.5b",
-   "067",
-   "normal +liao-fu-guan",
-   6454,
-   "Genesect ex [Metallic Signal | Protect Charge]",
-   null
-  ],
-  "836448": [
-   "sv10.5b",
-   "068",
-   "reverse/pokeball",
-   6197,
-   "Axew [Gather Strength]",
-   "Black Bolt: Additionals"
-  ],
-  "836449": [
-   "sv10.5b",
-   "068",
-   "reverse/masterball",
-   6197,
-   "Axew [Gather Strength]",
-   "Black Bolt: Additionals"
-  ],
-  "836451": [
-   "sv10.5b",
-   "069",
-   "reverse/pokeball",
-   6197,
-   "Fraxure [Bite | Boundless Power]",
-   "Black Bolt: Additionals"
-  ],
-  "836450": [
-   "sv10.5b",
-   "069",
-   "reverse/masterball",
-   6197,
-   "Fraxure [Bite | Boundless Power]",
-   "Black Bolt: Additionals"
-  ],
-  "836452": [
-   "sv10.5b",
-   "070",
-   "reverse/pokeball",
-   6197,
-   "Haxorus [Cross-Cut | Axe Blast]",
-   "Black Bolt: Additionals"
-  ],
-  "836453": [
-   "sv10.5b",
-   "070",
-   "reverse/masterball",
-   6197,
-   "Haxorus [Cross-Cut | Axe Blast]",
-   "Black Bolt: Additionals"
-  ],
-  "836455": [
-   "sv10.5b",
-   "071",
-   "reverse/pokeball",
-   6197,
-   "Pidove [Scout | Stampede]",
-   "Black Bolt: Additionals"
-  ],
-  "836454": [
-   "sv10.5b",
-   "071",
-   "reverse/masterball",
-   6197,
-   "Pidove [Scout | Stampede]",
-   "Black Bolt: Additionals"
-  ],
-  "836456": [
-   "sv10.5b",
-   "072",
-   "reverse/pokeball",
-   6197,
-   "Tranquill [Fly | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836457": [
-   "sv10.5b",
-   "072",
-   "reverse/masterball",
-   6197,
-   "Tranquill [Fly | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836459": [
-   "sv10.5b",
-   "073",
-   "reverse/pokeball",
-   6197,
-   "Unfezant [Add On | Swift Flight]",
-   "Black Bolt: Additionals"
-  ],
-  "836458": [
-   "sv10.5b",
-   "073",
-   "reverse/masterball",
-   6197,
-   "Unfezant [Add On | Swift Flight]",
-   "Black Bolt: Additionals"
-  ],
-  "836460": [
-   "sv10.5b",
-   "074",
-   "reverse/pokeball",
-   6197,
-   "Audino [Return]",
-   "Black Bolt: Additionals"
-  ],
-  "836461": [
-   "sv10.5b",
-   "074",
-   "reverse/masterball",
-   6197,
-   "Audino [Return]",
-   "Black Bolt: Additionals"
-  ],
-  "836463": [
-   "sv10.5b",
-   "075",
-   "reverse/pokeball",
-   6197,
-   "Minccino [Tail Slap | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836462": [
-   "sv10.5b",
-   "075",
-   "reverse/masterball",
-   6197,
-   "Minccino [Tail Slap | SV]",
-   "Black Bolt: Additionals"
-  ],
-  "836464": [
-   "sv10.5b",
-   "076",
-   "reverse/pokeball",
-   6197,
-   "Cinccino [Do the Wave]",
-   "Black Bolt: Additionals"
-  ],
-  "836465": [
-   "sv10.5b",
-   "076",
-   "reverse/masterball",
-   6197,
-   "Cinccino [Do the Wave]",
-   "Black Bolt: Additionals"
-  ],
-  "836467": [
-   "sv10.5b",
-   "077",
-   "reverse/pokeball",
-   6197,
-   "Rufflet [Peck | Glide]",
-   "Black Bolt: Additionals"
-  ],
-  "836466": [
-   "sv10.5b",
-   "077",
-   "reverse/masterball",
-   6197,
-   "Rufflet [Peck | Glide]",
-   "Black Bolt: Additionals"
-  ],
-  "836468": [
-   "sv10.5b",
-   "078",
-   "reverse/pokeball",
-   6197,
-   "Braviary [Aerial Ace | Speed Wing]",
-   "Black Bolt: Additionals"
-  ],
-  "836469": [
-   "sv10.5b",
-   "078",
-   "reverse/masterball",
-   6197,
-   "Braviary [Aerial Ace | Speed Wing]",
-   "Black Bolt: Additionals"
-  ],
-  "836470": [
-   "sv10.5b",
-   "079",
-   "reverse/pokeball",
-   6197,
-   "Air Balloon",
-   "Black Bolt: Additionals"
-  ],
-  "864407": [
-   "sv10.5b",
-   "079",
-   "holo/cosmos +player-rewards-program",
-   6425,
-   "Air Balloon",
-   "Play! Pokémon Prize Pack Series Eight"
-  ],
-  "855028": [
-   "sv10.5b",
-   "079",
-   "holo/cosmos +great-ball-league",
-   5834,
-   "Air Balloon",
-   "Southeast Asia Promos"
-  ],
-  "884311": [
-   "sv10.5b",
-   "079",
-   "normal +liao-fu-guan",
-   6454,
-   "Air Balloon",
-   null
-  ],
-  "884410": [
-   "sv10.5b",
-   "079",
-   "normal +jose-cruz-galindo-resendiz",
-   6454,
-   "Air Balloon",
-   null
-  ],
-  "836471": [
-   "sv10.5b",
-   "080",
-   "reverse/pokeball",
-   6197,
-   "Antique Cover Fossil",
-   "Black Bolt: Additionals"
-  ],
-  "836472": [
-   "sv10.5b",
-   "081",
-   "reverse/pokeball",
-   6197,
-   "Energy Coin",
-   "Black Bolt: Additionals"
-  ],
-  "836473": [
-   "sv10.5b",
-   "082",
-   "reverse/pokeball",
-   6197,
-   "Fennel",
-   "Black Bolt: Additionals"
-  ],
-  "836474": [
-   "sv10.5b",
-   "083",
-   "reverse/pokeball",
-   6197,
-   "N's Plan",
-   "Black Bolt: Additionals"
-  ],
-  "836475": [
-   "sv10.5b",
-   "084",
-   "reverse/pokeball",
-   6197,
-   "Pokégear 3.0",
-   "Black Bolt: Additionals"
-  ],
-  "884309": [
-   "sv10.5b",
-   "084",
-   "normal +liao-fu-guan",
-   6454,
-   "Pokégear 3.0",
-   null
-  ],
-  "836476": [
-   "sv10.5b",
-   "085",
-   "reverse/pokeball",
-   6197,
-   "Professor's Research - Professor Juniper",
-   "Black Bolt: Additionals"
-  ],
-  "878014": [
-   "sv10.5b",
-   "085",
-   "reverse/pokeball +professor-program",
-   3108,
-   "Professor's Research - Professor Juniper",
-   "Professor Program"
-  ],
-  "836477": [
-   "sv10.5b",
-   "086",
-   "reverse/pokeball",
-   6197,
-   "Prism Energy",
-   "Black Bolt: Additionals"
-  ],
-  "865202": [
-   "sv05",
-   "012",
-   "holo +set-logo",
-   5589,
-   "Torterra ex [Forest March | Jungle Hammer]",
-   "principale"
-  ],
-  "864136": [
-   "sv05",
-   "034",
-   "holo/jumbo",
-   5589,
-   "Incineroar ex [Hustle Play | Blaze Blast]",
-   "principale"
-  ],
-  "865201": [
-   "sv05",
-   "034",
-   "holo +set-logo",
-   5589,
-   "Incineroar ex [Hustle Play | Blaze Blast]",
-   "principale"
-  ],
-  "865203": [
-   "sv05",
-   "034",
-   "holo/jumbo +set-logo",
-   5589,
-   "Incineroar ex [Hustle Play | Blaze Blast]",
-   "principale"
-  ],
-  "761970": [
-   "sv05",
-   "041",
-   "normal",
-   5589,
-   "Feraligatr [Torrential Heart | Giant Wave]",
-   "principale"
-  ],
-  "800144": [
-   "sv05",
-   "051",
-   "holo/cosmos",
-   5589,
-   "Pikachu [Random Spark]",
-   "principale"
-  ],
-  "870424": [
-   "sv05",
-   "051",
-   "holo +pokemon-day",
-   5589,
-   "Pikachu [Random Spark]",
-   "principale"
-  ],
-  "761971": [
-   "sv05",
-   "062",
-   "normal",
-   5589,
-   "Iron Thorns [Destructo-Press | Megaton Lariat]",
-   "principale"
-  ],
-  "821592": [
-   "sv05",
-   "062",
-   "holo/cosmos",
-   5589,
-   "Iron Thorns [Destructo-Press | Megaton Lariat]",
-   "principale"
-  ],
-  "766664": [
-   "sv05",
-   "077",
-   "holo/cosmos",
-   5589,
-   "Scream Tail [Supportive Singing | Hyper Voice]",
-   "principale"
-  ],
-  "761972": [
-   "sv05",
-   "078",
-   "holo/cosmos",
-   5589,
-   "Flutter Mane [Midnight Fluttering | Hex Hurl]",
-   "principale"
-  ],
-  "766665": [
-   "sv05",
-   "079",
-   "holo/cosmos",
-   5589,
-   "Iron Valiant [Gemini Laser | Zen Blade]",
-   "principale"
-  ],
-  "762530": [
-   "sv05",
-   "081",
-   "holo/jumbo +set-logo",
-   5589,
-   "Iron Crown ex [Cobalt Command | Twin Shotels]",
-   "principale"
-  ],
-  "855027": [
-   "sv05",
-   "081",
-   "holo/jumbo",
-   5589,
-   "Iron Crown ex [Cobalt Command | Twin Shotels]",
-   "principale"
-  ],
-  "761973": [
-   "sv05",
-   "084",
-   "normal",
-   5589,
-   "Relicanth [Memory Dive | Razor Fin]",
-   "principale"
-  ],
-  "866039": [
-   "sv05",
-   "096",
-   "normal +set-logo",
-   5589,
-   "Great Tusk [Lunge Out | Wrathful Charge]",
-   "principale"
-  ],
-  "858723": [
-   "sv05",
-   "109",
-   "holo/cosmos",
-   5589,
-   "Roaring Moon [Vengeance Fletching | Speed Wing]",
-   "principale"
-  ],
-  "866038": [
-   "sv05",
-   "118",
-   "normal +set-logo",
-   5589,
-   "Iron Treads [Dual Core | Wheel Pass]",
-   "principale"
-  ],
-  "761962": [
-   "sv05",
-   "119",
-   "reverse/galaxy +gamestop",
-   5589,
-   "Koraidon [Primordial Beatdown | Shred]",
-   "principale"
-  ],
-  "761974": [
-   "sv05",
-   "119",
-   "normal",
-   5589,
-   "Koraidon [Primordial Beatdown | Shred]",
-   "principale"
-  ],
-  "762531": [
-   "sv05",
-   "119",
-   "holo/galaxy +set-logo",
-   5589,
-   "Koraidon [Primordial Beatdown | Shred]",
-   "principale"
-  ],
-  "762532": [
-   "sv05",
-   "119",
-   "normal +eb-games",
-   5589,
-   "Koraidon [Primordial Beatdown | Shred]",
-   "principale"
-  ],
-  "804337": [
-   "sv05",
-   "119",
-   "holo/cosmos",
-   5589,
-   "Koraidon [Primordial Beatdown | Shred]",
-   "principale"
-  ],
-  "761963": [
-   "sv05",
-   "121",
-   "holo/galaxy",
-   5589,
-   "Miraidon [Peak Acceleration | Sparking Strike]",
-   "principale"
-  ],
-  "761975": [
-   "sv05",
-   "121",
-   "normal",
-   5589,
-   "Miraidon [Peak Acceleration | Sparking Strike]",
-   "principale"
-  ],
-  "804338": [
-   "sv05",
-   "121",
-   "holo/cosmos",
-   5589,
-   "Miraidon [Peak Acceleration | Sparking Strike]",
-   "principale"
-  ],
-  "764114": [
-   "sv05",
-   "123",
-   "holo/jumbo +set-logo",
-   5589,
-   "Raging Bolt ex [Burst Roar | Bellowing Thunder]",
-   "principale"
-  ],
-  "786646": [
-   "sv05",
-   "123",
-   "holo/jumbo",
-   5589,
-   "Raging Bolt ex [Burst Roar | Bellowing Thunder]",
-   "principale"
-  ],
-  "800145": [
-   "sv05",
-   "126",
-   "holo/cosmos",
-   5589,
-   "Hoothoot [Silent Wing]",
-   "principale"
-  ],
-  "800146": [
-   "sv05",
-   "127",
-   "holo/cosmos",
-   5589,
-   "Noctowl [Talon Hunt]",
-   "principale"
-  ],
-  "883689": [
-   "sv05",
-   "129",
-   "normal/league",
-   5589,
-   "Dudunsparce [Run-Away Draw | Land Crush]",
-   "principale"
-  ],
-  "800147": [
-   "sv06",
-   "018",
-   "holo/cosmos",
-   5691,
-   "Dipplin [Festival Lead | Do the Wave]",
-   "principale"
-  ],
-  "771355": [
-   "sv06",
-   "022",
-   "holo/galaxy",
-   5691,
-   "Sinistcha [Cursed Drop | Spill the Tea]",
-   "principale"
-  ],
-  "858724": [
-   "sv06",
-   "022",
-   "holo/cosmos",
-   5691,
-   "Sinistcha [Cursed Drop | Spill the Tea]",
-   "principale"
-  ],
-  "771356": [
-   "sv06",
-   "024",
-   "holo +gamestop",
-   5691,
-   "Teal Mask Ogerpon [Mountain Stroll | Ogre Comeback]",
-   "principale"
-  ],
-  "771357": [
-   "sv06",
-   "024",
-   "holo +eb-games",
-   5691,
-   "Teal Mask Ogerpon [Mountain Stroll | Ogre Comeback]",
-   "principale"
-  ],
-  "786105": [
-   "sv06",
-   "024",
-   "holo/cosmos +set-logo",
-   5691,
-   "Teal Mask Ogerpon [Mountain Stroll | Ogre Comeback]",
-   "principale"
-  ],
-  "800148": [
-   "sv06",
-   "024",
-   "holo/cosmos",
-   5691,
-   "Teal Mask Ogerpon [Mountain Stroll | Ogre Comeback]",
-   "principale"
-  ],
-  "776161": [
-   "sv06",
-   "033",
-   "normal",
-   5691,
-   "Infernape [Pyro Dance | Scorching Fire]",
-   "principale"
-  ],
-  "821715": [
-   "sv06",
-   "038",
-   "holo/cosmos",
-   5691,
-   "Chandelure [Alluring Light | Mind Ruler]",
-   "principale"
-  ],
-  "830112": [
-   "sv06",
-   "040",
-   "holo +set-logo",
-   5691,
-   "Hearthflame Mask Ogerpon ex [Wrathful Hearth | Dynamic Blaze]",
-   "principale"
-  ],
-  "830113": [
-   "sv06",
-   "040",
-   "holo/jumbo +set-logo",
-   5691,
-   "Hearthflame Mask Ogerpon ex [Wrathful Hearth | Dynamic Blaze]",
-   "principale"
-  ],
-  "776162": [
-   "sv06",
-   "053",
-   "normal",
-   5691,
-   "Froslass [Freezing Shroud | Frost Smash]",
-   "principale"
-  ],
-  "775950": [
-   "sv06",
-   "059",
-   "holo",
-   5691,
-   "Finizen [Aqua Slash]",
-   "principale"
-  ],
-  "775951": [
-   "sv06",
-   "060",
-   "holo",
-   5691,
-   "Palafin [Zero to Hero | Wave Splash]",
-   "principale"
-  ],
-  "785467": [
-   "sv06",
-   "062",
-   "holo/cosmos +snowflake",
-   5691,
-   "Iron Bundle [Interjet]",
-   "principale"
-  ],
-  "830114": [
-   "sv06",
-   "064",
-   "holo +set-logo",
-   5691,
-   "Wellspring Mask Ogerpon ex [Sob | Torrential Pump]",
-   "principale"
-  ],
-  "812590": [
-   "sv06",
-   "082",
-   "holo/cosmos",
-   5691,
-   "Alakazam [Strange Hacking | Psychic]",
-   "principale"
-  ],
-  "776163": [
-   "sv06",
-   "095",
-   "normal",
-   5691,
-   "Munkidori [Adrena-Brain | Mind Bend]",
-   "principale"
-  ],
-  "776164": [
-   "sv06",
-   "096",
-   "normal",
-   5691,
-   "Fezandipiti [Adrena-Pheromone | Energy Feather]",
-   "principale"
-  ],
-  "858725": [
-   "sv06",
-   "100",
-   "holo/cosmos",
-   5691,
-   "Hisuian Arcanine [Proud Fangs | Searing Flame]",
-   "principale"
-  ],
-  "883809": [
-   "sv06",
-   "100",
-   "normal",
-   5691,
-   "Hisuian Arcanine [Proud Fangs | Searing Flame]",
-   "principale"
-  ],
-  "804205": [
-   "sv06",
-   "106",
-   "metal",
-   5691,
-   "Greninja ex [Shinobi Blade | Mirage Barrage]",
-   "principale"
-  ],
-  "776165": [
-   "sv06",
-   "111",
-   "normal",
-   5691,
-   "Okidogi [Adrena-Power | Good Punch]",
-   "principale"
-  ],
-  "853514": [
-   "sv06",
-   "130",
-   "holo/jumbo",
-   5691,
-   "Dragapult ex [Jet Headbutt | Phantom Dive]",
-   "principale"
-  ],
-  "841259": [
-   "sv06",
-   "134",
-   "holo +set-logo",
-   5691,
-   "Blissey ex [Happy Switch | Return]",
-   "principale"
-  ],
-  "800149": [
-   "sv06",
-   "159",
-   "holo/cosmos",
-   5691,
-   "Ogre's Mask",
-   "principale"
-  ]
- },
- "varianti_esempi": {
-  "reverse/pokeball": [
-   [
-    "me02.5",
-    "001",
-    "870136",
-    "Erika's Oddish [Reckless Charge]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "002",
-    "870138",
-    "Erika's Gloom [Poison Spray]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "004",
-    "870140",
-    "Erika's Bellsprout [Vine Slap]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "005",
-    "870142",
-    "Erika's Weepinbell [Melt | Leafy Cyclone]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
+   "trend": 0.03,
+   "avg1": 0.05,
+   "avg7": 0.03,
+   "low_holo": 0.02,
+   "trend_holo": 0.05,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
    ]
-  ],
-  "reverse/energy": [
-   [
-    "me02.5",
-    "001",
-    "870135",
-    "Erika's Oddish [Reckless Charge]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "002",
-    "870137",
-    "Erika's Gloom [Poison Spray]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "004",
-    "870139",
-    "Erika's Bellsprout [Vine Slap]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "005",
-    "870141",
-    "Erika's Weepinbell [Melt | Leafy Cyclone]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ]
-  ],
-  "holo/cosmos": [
-   [
-    "me02.5",
-    "007",
-    "870106",
-    "Erika's Tangela [Gathering of Blossoms | Bind]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "008",
-    "878074",
-    "Chikorita [Growl | Seed Bomb]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "020",
-    "870111",
-    "Charmander [Fire Claws]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "029",
-    "878075",
-    "Tepig [Steady Firebreathing]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ]
-  ],
-  "reverse/friendball": [
-   [
-    "me02.5",
-    "008",
-    "870148",
-    "Chikorita [Growl | Seed Bomb]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "009",
-    "870150",
-    "Bayleef [Leaf Step]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "016",
-    "870162",
-    "Budew [Itchy Pollen]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "020",
-    "870170",
-    "Charmander [Fire Claws]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ]
-  ],
-  "reverse/loveball": [
-   [
-    "me02.5",
-    "011",
-    "870152",
-    "Wurmple [Bug Bite]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "012",
-    "870154",
-    "Silcoon [Multiplying Cocoon | Tackle]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "013",
-    "870156",
-    "Beautifly [Stun Spore | Energy Straw]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "014",
-    "870158",
-    "Cascoon [Trading Places]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ]
-  ],
-  "reverse/quickball": [
-   [
-    "me02.5",
-    "017",
-    "870164",
-    "Grubbin [Ambush]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "025",
-    "870178",
-    "Entei [Flare Fall]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "027",
-    "870180",
-    "Numel [Incandescent Body | Combustion]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "028",
-    "870182",
-    "Camerupt [Roasting Burn | Power Stomp]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ]
-  ],
-  "reverse/team-rocket": [
-   [
-    "me02.5",
-    "018",
-    "870166",
-    "Team Rocket's Tarountula [Take Down]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "019",
-    "870168",
-    "Team Rocket's Spidops [Charging Up | Rocket Rush]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "077",
-    "870256",
-    "Team Rocket's Exeggcute [Focused Wish]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "078",
-    "870258",
-    "Team Rocket's Exeggutor [Trikinesis | Double-Edge]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ]
-  ],
-  "normal +player-rewards-program": [
-   [
-    "me02.5",
-    "039",
-    "894183",
-    "Psyduck [Damp | Ram]",
-    6616,
-    null,
-    true
-   ],
-   [
-    "me02.5",
-    "086",
-    "894173",
-    "Mismagius [Assassin's Magic]",
-    6616,
-    null,
-    true
-   ],
-   [
-    "me02.5",
-    "150",
-    "894128",
-    "Dratini [Headbutt]",
-    6616,
-    null,
-    true
-   ],
-   [
-    "me02.5",
-    "155",
-    "894179",
-    "N's Zekrom [Shred | Rampaging Thunder]",
-    6616,
-    null,
-    true
-   ]
-  ],
-  "holo/cosmos +player-rewards-program": [
-   [
-    "me02.5",
-    "039",
-    "894184",
-    "Psyduck [Damp | Ram]",
-    6616,
-    null,
-    true
-   ],
-   [
-    "me02.5",
-    "155",
-    "894178",
-    "N's Zekrom [Shred | Rampaging Thunder]",
-    6616,
-    null,
-    true
-   ],
-   [
-    "me02.5",
-    "183",
-    "894200",
-    "Boss's Orders - Corbeau",
-    6616,
-    null,
-    true
-   ],
-   [
-    "me02.5",
-    "185",
-    "894203",
-    "Canari",
-    6616,
-    null,
-    true
-   ]
-  ],
-  "reverse/duskball": [
-   [
-    "me02.5",
-    "044",
-    "870208",
-    "Sneasel [Cut | Beset]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "045",
-    "870210",
-    "Weavile [Slash | Hail Claw]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "085",
-    "870268",
-    "Misdreavus [Ascension]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ],
-   [
-    "me02.5",
-    "086",
-    "870270",
-    "Mismagius [Assassin's Magic]",
-    6455,
-    "Ascended Heroes: Additionals",
-    true
-   ]
-  ],
-  "holo +gamestop": [
-   [
-    "me04",
-    "010",
-    "886625",
-    "Ho-Oh [Flames of Revival | Bright Wing]",
-    6518,
-    null,
-    true
-   ],
-   [
-    "me01",
-    "088",
-    "851265",
-    "Yveltal [Clutch | Dark Feather]",
-    6290,
-    "Mega Evolution: Additionals",
-    true
-   ],
-   [
-    "sv09",
-    "117",
-    "817770",
-    "Hop's Snorlax [Extra Helpings | Dynamic Press]",
-    6088,
-    "Journey Together: Additionals",
-    true
-   ],
-   [
-    "sv02",
-    "105",
-    "719854",
-    "Tinkaton [Gather Materials | Special Hammer]",
-    5318,
-    "Paldea Evolved",
-    true
-   ]
-  ],
-  "holo +eb-games": [
-   [
-    "me04",
-    "010",
-    "888580",
-    "Ho-Oh [Flames of Revival | Bright Wing]",
-    6518,
-    null,
-    true
-   ],
-   [
-    "me01",
-    "088",
-    "851266",
-    "Yveltal [Clutch | Dark Feather]",
-    6290,
-    "Mega Evolution: Additionals",
-    true
-   ],
-   [
-    "me02",
-    "026",
-    "858506",
-    "Suicune [Crystal Fall]",
-    6300,
-    "Phantasmal Flames: Additionals",
-    true
-   ],
-   [
-    "sv09",
-    "117",
-    "828859",
-    "Hop's Snorlax [Extra Helpings | Dynamic Press]",
-    6088,
-    "Journey Together: Additionals",
-    true
-   ]
-  ],
-  "normal": [
-   [
-    "me04",
-    "013",
-    "888552",
-    "Delphox [Flaring Magic | Energized Storm]",
-    6518,
-    null,
-    true
-   ],
-   [
-    "me04",
-    "029",
-    "888542",
-    "Ampharos [Synchro Pulse | Flashing Bolt]",
-    6518,
-    null,
-    true
-   ],
-   [
-    "me04",
-    "051",
-    "888531",
-    "Crobat [Nighttime Maneuvers | Poison Sound Wave]",
-    6518,
-    null,
-    true
-   ],
-   [
-    "me04",
-    "068",
-    "888530",
-    "Goodra [Slimy Sliding | Dragon Pulse]",
-    6518,
-    null,
-    true
-   ]
-  ],
-  "holo +set-logo": [
-   [
-    "me04",
-    "013",
-    "886624",
-    "Delphox [Flaring Magic | Energized Storm]",
-    6518,
-    null,
-    true
-   ],
-   [
-    "me04",
-    "019",
-    "886626",
-    "Keldeo [Shoot Through | Reflect Energy]",
-    6518,
-    null,
-    true
-   ],
-   [
-    "me01",
-    "088",
-    "854291",
-    "Yveltal [Clutch | Dark Feather]",
-    6290,
-    "Mega Evolution: Additionals",
-    true
-   ],
-   [
-    "me01",
-    "133",
-    "851067",
-    "Bulbasaur [Bind Down]",
-    6290,
-    "Mega Evolution: Additionals",
-    true
-   ]
-  ],
-  "holo +set-logo+staff": [
-   [
-    "mep",
-    "001",
-    "851044",
-    "Meganium [Wild Growth | Solar Beam]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "002",
-    "851046",
-    "Inteleon [Bring Down | Water Shot]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "003",
-    "851048",
-    "Alakazam [Psychic Draw | Powerful Hand]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "004",
-    "851050",
-    "Lunatone [Lunar Cycle | Power Gem]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ]
-  ],
-  "holo +pokemon-center": [
-   [
-    "mep",
-    "009",
-    "851056",
-    "Alakazam [Psychic Draw | Powerful Hand]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "010",
-    "851059",
-    "Riolu [Accelerating Stab]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "022",
-    "859031",
-    "Charcadet [Gather Strength | Chop]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "031",
-    "873704",
-    "N's Zekrom [Shred | Rampaging Thunder]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ]
-  ],
-  "lenticular/jumbo": [
-   [
-    "mep",
-    "011",
-    "851066",
-    "Mega Latias ex [Strafe | Illusory Impulse]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "013",
-    "859012",
-    "Mega Venusaur ex [Solar Transfer | Jungle Dump]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "025",
-    "859039",
-    "Mega Kangaskhan ex [Run Errand | Rapid-Fire Combo]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "034",
-    "873718",
-    "Mega Meganium ex [Giant Bouquet]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ]
-  ],
-  "holo/jumbo": [
-   [
-    "mep",
-    "012",
-    "858147",
-    "Mega Lucario ex [Aura Jab | Mega Brave]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "099",
-    "910855",
-    "Greninja ex [Stealthy Slash | Aqua Edge]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "100",
-    "910856",
-    "Sylveon ex [Colorful Harmony]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "sv03.5",
-    "009",
-    "816812",
-    "Blastoise ex [Solid Shell | Twin Cannons]",
-    5402,
-    "151",
-    true
-   ]
-  ],
-  "holo +staff": [
-   [
-    "mep",
-    "082",
-    "903005",
-    "Miraidon [Photon Cord | Thunder]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "083",
-    "903006",
-    "Slowbro [All Out | Zen Headbutt]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "084",
-    "903007",
-    "Dhelmise [Vengeful Anchor]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "085",
-    "903008",
-    "Bastiodon [Ancient Bulwark | Hammer In]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ]
-  ],
-  "holo +winner": [
-   [
-    "mep",
-    "093",
-    "894885",
-    "Pikachu [Scrappy Spark]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ]
-  ],
-  "holo +game-on": [
-   [
-    "mep",
-    "093",
-    "914473",
-    "Pikachu [Scrappy Spark]",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ],
-   [
-    "mep",
-    "120",
-    "914431",
-    "Celebratory Fanfare",
-    6232,
-    "MEP Black Star Promos",
-    true
-   ]
-  ],
-  "reverse/league +30th-pokeday": [
-   [
-    "me01",
-    "001",
-    "871308",
-    "Bulbasaur [Bind Down]",
-    6290,
-    "Mega Evolution: Additionals",
-    true
-   ]
-  ],
-  "normal +set-logo": [
-   [
-    "me01",
-    "064",
-    "851264",
-    "Xerneas [Geo Gate | Bright Horns]",
-    6290,
-    "Mega Evolution: Additionals",
-    true
-   ],
-   [
-    "me03",
-    "024",
-    "877704",
-    "Aurorus [Tundra Wall | Freezing Chill]",
-    6516,
-    null,
-    true
-   ],
-   [
-    "me03",
-    "028",
-    "877705",
-    "Luxray [Incessant Onslaught | Strong Volt]",
-    6516,
-    null,
-    true
-   ],
-   [
-    "sv03.5",
-    "001",
-    "720365",
-    "Bulbasaur [Leech Seed | 151]",
-    5402,
-    "151",
-    true
-   ]
-  ],
-  "normal +trick-or-trade": [
-   [
-    "me01",
-    "087",
-    "850911",
-    "Spiritomb [Spiteful Swirl | Mountain Breaker]",
-    6290,
-    "Mega Evolution: Additionals",
-    true
-   ],
-   [
-    "sv03",
-    "130",
-    "785587",
-    "Umbreon [Feint Attack | Pitch-Black Blade]",
-    5796,
-    "Trick or Trade 2024",
-    true
-   ],
-   [
-    "sv03",
-    "131",
-    "785589",
-    "Houndour [Coordinated Pack | Focus Fangs]",
-    5796,
-    "Trick or Trade 2024",
-    true
-   ],
-   [
-    "sv03",
-    "133",
-    "785591",
-    "Houndoom [Daring Strike | Shadow Slash]",
-    5796,
-    "Trick or Trade 2024",
-    true
-   ]
-  ],
-  "holo/cosmos +gamestop": [
-   [
-    "me03",
-    "050",
-    "877703",
-    "Gengar [Infinite Shadow | Mind Jack]",
-    6516,
-    null,
-    true
-   ],
-   [
-    "me02",
-    "026",
-    "858505",
-    "Suicune [Crystal Fall]",
-    6300,
-    "Phantasmal Flames: Additionals",
-    true
-   ]
-  ],
-  "holo/cosmos +eb-games": [
-   [
-    "me03",
-    "050",
-    "881891",
-    "Gengar [Infinite Shadow | Mind Jack]",
-    6516,
-    null,
-    true
-   ],
-   [
-    "sv10",
-    "070",
-    "848308",
-    "Team Rocket's Zapdos [Jamming Wing | Wicked Thunder]",
-    6140,
-    "Destined Rivals: Additionals",
-    true
-   ]
-  ],
-  "holo/cosmos +set-logo": [
-   [
-    "me02",
-    "008",
-    "858502",
-    "Genesect [Bug's Cannon | Speed Attack]",
-    6300,
-    "Phantasmal Flames: Additionals",
-    true
-   ],
-   [
-    "sv10.5b",
-    "012",
-    "865205",
-    "Victini [V-Force]",
-    6197,
-    "Black Bolt: Additionals",
-    true
-   ],
-   [
-    "sv06",
-    "024",
-    "786105",
-    "Teal Mask Ogerpon [Mountain Stroll | Ogre Comeback]",
-    5691,
-    "Twilight Masquerade",
-    true
-   ]
-  ],
-  "reverse/cosmos": [
-   [
-    "sv03.5",
-    "001",
-    "794908",
-    "Bulbasaur [Leech Seed | 151]",
-    5402,
-    "151",
-    true
-   ],
-   [
-    "sv03.5",
-    "004",
-    "794909",
-    "Charmander [Blazing Destruction | Steady Firebreathing]",
-    5402,
-    "151",
-    true
-   ],
-   [
-    "sv03.5",
-    "007",
-    "794910",
-    "Squirtle [Withdraw | Skull Bash]",
-    5402,
-    "151",
-    true
-   ],
-   [
-    "sv03.5",
-    "025",
-    "794911",
-    "Pikachu [Charge | Pika Punch]",
-    5402,
-    "151",
-    true
-   ]
-  ],
-  "normal +gamestop": [
-   [
-    "sv03.5",
-    "004",
-    "720366",
-    "Charmander [Blazing Destruction | Steady Firebreathing]",
-    5402,
-    "151",
-    true
-   ],
-   [
-    "sv03",
-    "130",
-    "727070",
-    "Umbreon [Feint Attack | Pitch-Black Blade]",
-    5385,
-    "Obsidian Flames",
-    true
-   ]
-  ],
-  "reverse +eb-games": [
-   [
-    "sv03.5",
-    "004",
-    "759873",
-    "Charmander [Blazing Destruction | Steady Firebreathing]",
-    5402,
-    "151",
-    true
-   ],
-   [
-    "sv04",
-    "028",
-    "782654",
-    "Iron Moth [Thermal Reactor | Heat Ray]",
-    5444,
-    "Paradox Rift",
-    true
-   ]
-  ],
-  "normal +pokemon-center": [
-   [
-    "sv03.5",
-    "007",
-    "721198",
-    "Squirtle [Withdraw | Skull Bash]",
-    5402,
-    "151",
-    true
-   ]
-  ],
-  "normal +pokemon-together": [
-   [
-    "sv03.5",
-    "025",
-    "748474",
-    "Pikachu [Charge | Pika Punch]",
-    5402,
-    "151",
-    true
-   ],
-   [
-    "sv03.5",
-    "133",
-    "748475",
-    "Eevee [Colorful Friends | Skip]",
-    5402,
-    "151",
-    true
-   ]
-  ],
-  "normal +snowflake": [
-   [
-    "sv03.5",
-    "025",
-    "845404",
-    "Pikachu [Charge | Pika Punch]",
-    5402,
-    "151",
-    true
-   ],
-   [
-    "sv03.5",
-    "133",
-    "845405",
-    "Eevee [Colorful Friends | Skip]",
-    5402,
-    "151",
-    true
-   ],
-   [
-    "sv02",
-    "046",
-    "845403",
-    "Delibird [Double Draw | Ice Wing]",
-    5318,
-    "Paldea Evolved",
-    true
-   ],
-   [
-    "sv08",
-    "047",
-    "845408",
-    "Cryogonal [Call Sign | Ice Beam]",
-    5879,
-    "Surging Sparks",
-    true
-   ]
-  ],
-  "holo/galaxy": [
-   [
-    "sv03.5",
-    "094",
-    "861151",
-    "Gengar [Poltergeist | Hollow Dive]",
-    5402,
-    "151",
-    true
-   ],
-   [
-    "sv03",
-    "136",
-    "858721",
-    "Darkrai [Dark Slumber | Night Cyclone]",
-    5385,
-    "Obsidian Flames",
-    true
-   ],
-   [
-    "sv03",
-    "141",
-    "858722",
-    "Scizor [Punishing Scissors | Cut]",
-    5385,
-    "Obsidian Flames",
-    true
-   ],
-   [
-    "sv04",
-    "158",
-    "750081",
-    "Iron Jugulis [Homing Headbutt | Baryon Beam]",
-    5444,
-    "Paradox Rift",
-    true
-   ]
-  ],
-  "holo/gold": [
-   [
-    "sv03.5",
-    "205",
-    "733800",
-    "Mew ex [Restart | Genome Hacking]",
-    5402,
-    "151",
-    true
-   ]
-  ],
-  "holo/gold/jumbo": [
-   [
-    "sv03.5",
-    "205",
-    "814545",
-    "Mew ex [Restart | Genome Hacking]",
-    5402,
-    "151",
-    true
-   ]
-  ],
-  "holo/tinsel": [
-   [
-    "sv10.5b",
-    "001",
-    "836667",
-    "Snivy [Tackle | Vine Whip | SV]",
-    6197,
-    "Black Bolt: Additionals",
-    true
-   ],
-   [
-    "sv10.5w",
-    "011",
-    "836668",
-    "Tepig [Tackle | Rollout | SV]",
-    6198,
-    "White Flare: Additionals",
-    true
-   ],
-   [
-    "sv10.5w",
-    "021",
-    "836669",
-    "Oshawott [Tackle | Water Gun | SV]",
-    6198,
-    "White Flare: Additionals",
-    true
-   ]
-  ],
-  "reverse/masterball": [
-   [
-    "sv10.5b",
-    "001",
-    "836269",
-    "Snivy [Tackle | Vine Whip | SV]",
-    6197,
-    "Black Bolt: Additionals",
-    true
-   ],
-   [
-    "sv10.5b",
-    "002",
-    "836270",
-    "Servine [Wrap | Vine Whip]",
-    6197,
-    "Black Bolt: Additionals",
-    true
-   ],
-   [
-    "sv10.5b",
-    "004",
-    "836271",
-    "Pansage [Collect | Scratch | SV]",
-    6197,
-    "Black Bolt: Additionals",
-    true
-   ],
-   [
-    "sv10.5b",
-    "005",
-    "836272",
-    "Simisage [Gentle Slap]",
-    6197,
-    "Black Bolt: Additionals",
-    true
-   ]
-  ],
-  "holo +player-rewards-program": [
-   [
-    "sv10.5b",
-    "028",
-    "864375",
-    "Kyurem ex [Slash | Blizzard Burst]",
-    6425,
-    "Play! Pokémon Prize Pack Series Eight",
-    true
-   ],
-   [
-    "sv10.5b",
-    "034",
-    "864406",
-    "Zekrom ex [Slash | Voltage Burst]",
-    6425,
-    "Play! Pokémon Prize Pack Series Eight",
-    true
-   ],
-   [
-    "sv10.5b",
-    "034",
-    "894193",
-    "Zekrom ex [Slash | Voltage Burst]",
-    6616,
-    null,
-    true
-   ],
-   [
-    "sv10.5b",
-    "067",
-    "864365",
-    "Genesect ex [Metallic Signal | Protect Charge]",
-    6425,
-    "Play! Pokémon Prize Pack Series Eight",
-    true
-   ]
-  ],
-  "holo +ultra-ball-league": [
-   [
-    "sv10.5b",
-    "034",
-    "855692",
-    "Zekrom ex [Slash | Voltage Burst]",
-    5834,
-    "Southeast Asia Promos",
-    true
-   ]
-  ],
-  "normal +liao-fu-guan": [
-   [
-    "sv10.5b",
-    "067",
-    "884294",
-    "Genesect ex [Metallic Signal | Protect Charge]",
-    6454,
-    null,
-    true
-   ],
-   [
-    "sv10.5b",
-    "079",
-    "884311",
-    "Air Balloon",
-    6454,
-    null,
-    true
-   ],
-   [
-    "sv10.5b",
-    "084",
-    "884309",
-    "Pokégear 3.0",
-    6454,
-    null,
-    true
-   ]
-  ],
-  "holo/cosmos +great-ball-league": [
-   [
-    "sv10.5b",
-    "079",
-    "855028",
-    "Air Balloon",
-    5834,
-    "Southeast Asia Promos",
-    true
-   ]
-  ],
-  "normal +jose-cruz-galindo-resendiz": [
-   [
-    "sv10.5b",
-    "079",
-    "884410",
-    "Air Balloon",
-    6454,
-    null,
-    true
-   ]
-  ],
-  "reverse/pokeball +professor-program": [
-   [
-    "sv10.5b",
-    "085",
-    "878014",
-    "Professor's Research - Professor Juniper",
-    3108,
-    "Professor Program",
-    true
-   ]
-  ],
-  "holo": [
-   [
-    "sv10",
-    "096",
-    "828209",
-    "Team Rocket's Tyranitar [Sand Stream | Demolition Tackle]",
-    6140,
-    "Destined Rivals: Additionals",
-    true
-   ],
-   [
-    "sv03",
-    "026",
-    "727116",
-    "Charmander [Heat Tackle]",
-    5385,
-    "Obsidian Flames",
-    true
-   ],
-   [
-    "sv03",
-    "027",
-    "727117",
-    "Charmeleon [Heat Tackle]",
-    5385,
-    "Obsidian Flames",
-    true
-   ],
-   [
-    "sv06",
-    "059",
-    "775950",
-    "Finizen [Aqua Slash]",
-    5691,
-    "Twilight Masquerade",
-    true
-   ]
-  ],
-  "holo/jumbo +set-logo": [
-   [
-    "sv09",
-    "030",
-    "841283",
-    "Reshiram ex [Fire Wing | Scorching Fire]",
-    6088,
-    "Journey Together: Additionals",
-    true
-   ],
-   [
-    "sv09",
-    "069",
-    "855661",
-    "Mimikyu ex [Mischievous Hands | Ghostly Trip]",
-    6088,
-    "Journey Together: Additionals",
-    true
-   ],
-   [
-    "sv09",
-    "114",
-    "853517",
-    "Salamence ex [Wide Blast | Dragon Impact]",
-    6088,
-    "Journey Together: Additionals",
-    true
-   ],
-   [
-    "sv08.5",
-    "082",
-    "868296",
-    "Lugia ex [Hyper Whirlpool]",
-    6009,
-    "Prismatic Evolutions: Additionals",
-    true
-   ]
-  ],
-  "holo +snowflake": [
-   [
-    "sv09",
-    "032",
-    "845411",
-    "Articuno [Frigid Fluttering | Ice Blast]",
-    6088,
-    "Journey Together: Additionals",
-    true
-   ],
-   [
-    "sv03",
-    "042",
-    "785464",
-    "Eiscue ex [Scalding Block]",
-    5385,
-    "Obsidian Flames",
-    true
-   ],
-   [
-    "sv02",
-    "061",
-    "785462",
-    "Chien-Pao ex [Shivery Chill | Hail Blade]",
-    5318,
-    "Paldea Evolved",
-    true
-   ],
-   [
-    "sv02",
-    "063",
-    "785463",
-    "Pikachu ex [Pika Punch | Dynamic Bolt]",
-    5318,
-    "Paldea Evolved",
-    true
-   ]
-  ],
-  "normal +bulbasaur+pokeball": [
-   [
-    "mfb",
-    "1",
-    "741975",
-    "Bulbasaur [Tackle | Vine Whip]",
-    5526,
-    "My First Battle",
-    true
-   ],
-   [
-    "mfb",
-    "8",
-    "741985",
-    "Basic Grass Energy",
-    5526,
-    "My First Battle",
-    true
-   ]
-  ],
-  "normal +charmander+pokeball": [
-   [
-    "mfb",
-    "16",
-    "741997",
-    "Basic Fire Energy",
-    5526,
-    "My First Battle",
-    true
-   ],
-   [
-    "mfb",
-    "9",
-    "741976",
-    "Bulbasaur [Tackle | Vine Whip]",
-    5526,
-    "My First Battle",
-    true
-   ]
-  ],
-  "normal +pikachu+pokeball": [
-   [
-    "mfb",
-    "17",
-    "741999",
-    "Pikachu [Quick Attack | Electro Ball | MFB]",
-    5526,
-    "My First Battle",
-    true
-   ],
-   [
-    "mfb",
-    "24",
-    "742009",
-    "Basic Lightning Energy",
-    5526,
-    "My First Battle",
-    true
-   ]
-  ],
-  "normal +squirtle+pokeball": [
-   [
-    "mfb",
-    "25",
-    "742011",
-    "Squirtle [Tackle | Water Gun]",
-    5526,
-    "My First Battle",
-    true
-   ]
-  ],
-  "normal +bulbasaur": [
-   [
-    "mfb",
-    "33",
-    "741983",
-    "Potion",
-    5526,
-    "My First Battle",
-    true
-   ],
-   [
-    "mfb",
-    "34",
-    "741984",
-    "Switch",
-    5526,
-    "My First Battle",
-    true
-   ]
-  ],
-  "normal +charmander": [
-   [
-    "mfb",
-    "33",
-    "741995",
-    "Potion",
-    5526,
-    "My First Battle",
-    true
-   ],
-   [
-    "mfb",
-    "34",
-    "741996",
-    "Switch",
-    5526,
-    "My First Battle",
-    true
-   ]
-  ],
-  "normal +squirtle": [
-   [
-    "mfb",
-    "34",
-    "742020",
-    "Switch",
-    5526,
-    "My First Battle",
-    true
-   ]
-  ],
-  "normal +gym-challenge": [
-   [
-    "sv03",
-    "022",
-    "780004",
-    "Toedscruel ex [Protective Mycelium | Colony Rush]",
-    5834,
-    "Southeast Asia Promos",
-    true
-   ],
-   [
-    "sv03",
-    "189",
-    "780009",
-    "Letter of Encouragement",
-    5834,
-    "Southeast Asia Promos",
-    true
-   ]
-  ],
-  "reverse": [
-   [
-    "sv03",
-    "056",
-    "725136",
-    "Froakie [Try Bouncing]",
-    5385,
-    "Obsidian Flames",
-    true
-   ],
-   [
-    "sv02",
-    "098",
-    "715573",
-    "Ceruledge [Life Sucker | Fighting Sword]",
-    5318,
-    "Paldea Evolved",
-    true
-   ],
-   [
-    "sv04",
-    "028",
-    "740504",
-    "Iron Moth [Thermal Reactor | Heat Ray]",
-    5444,
-    "Paradox Rift",
-    true
-   ],
-   [
-    "sv04",
-    "123",
-    "740660",
-    "Brute Bonnet [Toxic Powder | Rampaging Hammer]",
-    5444,
-    "Paradox Rift",
-    true
-   ]
-  ],
-  "normal +pre-release": [
-   [
-    "sv03",
-    "062",
-    "727118",
-    "Palafin [Jet Punch | Justice Kick]",
-    5385,
-    "Obsidian Flames",
-    true
-   ],
-   [
-    "sv03",
-    "072",
-    "727119",
-    "Toxtricity [Leer | Loud Mix]",
-    5385,
-    "Obsidian Flames",
-    true
-   ],
-   [
-    "sv03",
-    "085",
-    "727120",
-    "Togekiss [Precious Gift | Power Cyclone]",
-    5385,
-    "Obsidian Flames",
-    true
-   ]
-  ],
-  "reverse +set-logo": [
-   [
-    "sv03",
-    "086",
-    "804328",
-    "Espeon [Psychic Assault | Psy Bolt]",
-    5385,
-    "Obsidian Flames",
-    true
-   ],
-   [
-    "sv03",
-    "130",
-    "742043",
-    "Umbreon [Feint Attack | Pitch-Black Blade]",
-    5385,
-    "Obsidian Flames",
-    true
-   ],
-   [
-    "sv04",
-    "028",
-    "749909",
-    "Iron Moth [Thermal Reactor | Heat Ray]",
-    5444,
-    "Paradox Rift",
-    true
-   ],
-   [
-    "sv04",
-    "107",
-    "743160",
-    "Slither Wing [Stomp Off | Burning Turbulence]",
-    5444,
-    "Paradox Rift",
-    true
-   ]
-  ],
-  "normal +eb-games": [
-   [
-    "sv03",
-    "130",
-    "727071",
-    "Umbreon [Feint Attack | Pitch-Black Blade]",
-    5385,
-    "Obsidian Flames",
-    true
-   ],
-   [
-    "sv05",
-    "119",
-    "762532",
-    "Koraidon [Primordial Beatdown | Shred]",
-    5589,
-    "Temporal Forces",
-    true
-   ]
-  ],
-  "holo +trick-or-trade": [
-   [
-    "sv03",
-    "136",
-    "785594",
-    "Darkrai [Dark Slumber | Night Cyclone]",
-    5796,
-    "Trick or Trade 2024",
-    true
-   ],
-   [
-    "sv02",
-    "097",
-    "785611",
-    "Mimikyu [Safeguard | Ghost Eye]",
-    5796,
-    "Trick or Trade 2024",
-    true
-   ]
-  ],
-  "normal/cosmos": [
-   [
-    "sv03",
-    "148",
-    "781859",
-    "Pawniard [Triple Cutter]",
-    5385,
-    "Obsidian Flames",
-    true
-   ]
-  ],
-  "holo +gym-challenge": [
-   [
-    "sv03",
-    "164",
-    "780007",
-    "Pidgeot ex [Quick Search | Blustery Wind]",
-    5834,
-    "Southeast Asia Promos",
-    true
-   ]
-  ],
-  "holo +asia-promo": [
-   [
-    "sv03",
-    "164",
-    "819255",
-    "Pidgeot ex [Quick Search | Blustery Wind]",
-    5834,
-    "Southeast Asia Promos",
-    true
-   ],
-   [
-    "sv02",
-    "172",
-    "872163",
-    "Boss's Orders - Ghetsis",
-    5318,
-    "Paldea Evolved",
-    true
-   ]
-  ],
-  "reverse +regional-championships": [
-   [
-    "sv03",
-    "188",
-    "742991",
-    "Geeta",
-    2107,
-    "Promos",
-    true
-   ]
-  ],
-  "normal +worlds-2024": [
-   [
-    "sv03",
-    "196",
-    "815478",
-    "Town Store",
-    5992,
-    "WCD 2024",
-    true
-   ],
-   [
-    "svp",
-    "190",
-    "780209",
-    "Pikachu [Scrappy Spark]",
-    5241,
-    "SV Black Star Promos",
-    true
-   ]
-  ],
-  "normal +horizons": [
-   [
-    "sv02",
-    "012",
-    "794945",
-    "Sprigatito [Gather Sunlight | Seed Bomb]",
-    5318,
-    "Paldea Evolved",
-    true
-   ],
-   [
-    "sv08",
-    "029",
-    "794286",
-    "Fuecoco [Heat Burn]",
-    5879,
-    "Surging Sparks",
-    true
-   ],
-   [
-    "sv08",
-    "050",
-    "794316",
-    "Quaxly [Aerial Ace]",
-    5879,
-    "Surging Sparks",
-    true
-   ]
-  ],
-  "holo/cosmos +snowflake": [
-   [
-    "sv02",
-    "053",
-    "785460",
-    "Cetoddle [Avalanche]",
-    5318,
-    "Paldea Evolved",
-    true
-   ],
-   [
-    "sv02",
-    "058",
-    "785461",
-    "Frigibax [Chilly | Bite]",
-    5318,
-    "Paldea Evolved",
-    true
-   ],
-   [
-    "sv04",
-    "037",
-    "785465",
-    "Snorunt [Ice Shard]",
-    5444,
-    "Paradox Rift",
-    true
-   ],
-   [
-    "sv04",
-    "045",
-    "785466",
-    "Vanilluxe [Frigid Room | Icicle Missile]",
-    5444,
-    "Paradox Rift",
-    true
-   ]
-  ],
-  "normal/jumbo +rain-city": [
-   [
-    "sv02",
-    "062",
-    "793388",
-    "Pikachu [Growl | Pika Bolt]",
-    5318,
-    "Paldea Evolved",
-    true
-   ]
-  ],
-  "holo +pokemon-day": [
-   [
-    "sv04.5",
-    "040",
-    "756335",
-    "Ceruledge [Life Sucker | Fighting Sword]",
-    5546,
-    "Paldean Fates",
-    true
-   ],
-   [
-    "sv05",
-    "051",
-    "870424",
-    "Pikachu [Random Spark]",
-    5589,
-    "Temporal Forces",
-    true
-   ]
-  ],
-  "reverse +gamestop": [
-   [
-    "sv04",
-    "028",
-    "743159",
-    "Iron Moth [Thermal Reactor | Heat Ray]",
-    5444,
-    "Paradox Rift",
-    true
-   ]
-  ],
-  "holo +30th-pokeday": [
-   [
-    "sv08.5",
-    "040",
-    "810420",
-    "Sylveon [Safeguard | Magical Shot]",
-    6009,
-    "Prismatic Evolutions: Additionals",
-    true
-   ]
-  ],
-  "normal/jumbo +set-logo": [
-   [
-    "sv08.5",
-    "082",
-    "841281",
-    "Lugia ex [Hyper Whirlpool]",
-    6009,
-    "Prismatic Evolutions: Additionals",
-    true
-   ]
-  ],
-  "normal +worlds-2023+staff": [
-   [
-    "svp",
-    "045",
-    "727542",
-    "Paradise Resort",
-    5241,
-    "SV Black Star Promos",
-    true
-   ]
-  ],
-  "normal +asia-2023-24": [
-   [
-    "svp",
-    "101",
-    "726923",
-    "Pikachu [Scrappy Spark]",
-    5241,
-    "SV Black Star Promos",
-    true
-   ]
-  ],
-  "normal +worlds-2024+staff": [
-   [
-    "svp",
-    "150",
-    "783446",
-    "Paradise Resort",
-    5241,
-    "SV Black Star Promos",
-    true
-   ]
-  ],
-  "normal +professor-program": [
-   [
-    "svp",
-    "221",
-    "878015",
-    "Professor's Research - Professor Birch",
-    3108,
-    "Professor Program",
-    true
-   ],
-   [
-    "svp",
-    "222",
-    "878016",
-    "Professor's Research - Professor Kukui",
-    3108,
-    "Professor Program",
-    true
-   ],
-   [
-    "svp",
-    "223",
-    "878017",
-    "Professor's Research - Professor Magnolia",
-    3108,
-    "Professor Program",
-    true
-   ]
-  ],
-  "normal +worlds-2025+staff": [
-   [
-    "svp",
-    "224",
-    "845339",
-    "Paradise Resort",
-    5241,
-    "SV Black Star Promos",
-    true
-   ]
-  ],
-  "reverse/league +winner": [
-   [
-    "svp",
-    "225",
-    "838393",
-    "Pikachu [Scrappy Spark]",
-    5241,
-    "SV Black Star Promos",
-    true
-   ]
-  ],
-  "reverse/cracked-ice": [
-   [
-    "sve",
-    "009",
-    "809704",
-    "Basic Grass Energy",
-    5224,
-    "Scarlet & Violet Energies",
-    true
-   ],
-   [
-    "sve",
-    "010",
-    "809705",
-    "Basic Fire Energy",
-    5224,
-    "Scarlet & Violet Energies",
-    true
-   ],
-   [
-    "sve",
-    "011",
-    "809706",
-    "Basic Water Energy",
-    5224,
-    "Scarlet & Violet Energies",
-    true
-   ],
-   [
-    "sve",
-    "012",
-    "809707",
-    "Basic Lightning Energy",
-    5224,
-    "Scarlet & Violet Energies",
-    true
-   ]
-  ],
-  "reverse/tinsel": [
-   [
-    "sve",
-    "017",
-    "836972",
-    "Basic Grass Energy",
-    5224,
-    "Scarlet & Violet Energies",
-    true
-   ],
-   [
-    "sve",
-    "018",
-    "836973",
-    "Basic Fire Energy",
-    5224,
-    "Scarlet & Violet Energies",
-    true
-   ],
-   [
-    "sve",
-    "019",
-    "836974",
-    "Basic Water Energy",
-    5224,
-    "Scarlet & Violet Energies",
-    true
-   ],
-   [
-    "sve",
-    "020",
-    "836975",
-    "Basic Lightning Energy",
-    5224,
-    "Scarlet & Violet Energies",
-    true
-   ]
-  ],
-  "normal/league": [
-   [
-    "sv07",
-    "096",
-    "883667",
-    "Grimmsnarl [Goad 'n' Grab | Knuckle Sandwich]",
-    5802,
-    "Stellar Crown",
-    true
-   ],
-   [
-    "sv07",
-    "107",
-    "883682",
-    "Archaludon [Metal Bridge | Iron Blaster]",
-    5802,
-    "Stellar Crown",
-    true
-   ],
-   [
-    "sv05",
-    "129",
-    "883689",
-    "Dudunsparce [Run-Away Draw | Land Crush]",
-    5589,
-    "Temporal Forces",
-    true
-   ]
-  ],
-  "holo +horizons": [
-   [
-    "sv08",
-    "161",
-    "794534",
-    "Terapagos [Prism Charge | Hard Tackle]",
-    5879,
-    "Surging Sparks",
-    true
-   ]
-  ],
-  "reverse/galaxy +gamestop": [
-   [
-    "sv05",
-    "119",
-    "761962",
-    "Koraidon [Primordial Beatdown | Shred]",
-    5589,
-    "Temporal Forces",
-    true
-   ]
-  ],
-  "holo/galaxy +set-logo": [
-   [
-    "sv05",
-    "119",
-    "762531",
-    "Koraidon [Primordial Beatdown | Shred]",
-    5589,
-    "Temporal Forces",
-    true
-   ]
-  ],
-  "metal": [
-   [
-    "sv06",
-    "106",
-    "804205",
-    "Greninja ex [Shinobi Blade | Mirage Barrage]",
-    5691,
-    "Twilight Masquerade",
-    true
-   ]
-  ],
-  "holo +fossil-museum": [
-   [
-    "sv10.5w",
-    "051",
-    "889383",
-    "Archeops [Ancient Wing | Rock Throw]",
-    6198,
-    "White Flare: Additionals",
-    true
-   ]
-  ]
- },
- "varianti_senza_prodotto": [
-  [
-   "524029",
-   "mfb",
-   "33",
-   "normal +squirtle"
-  ]
- ],
- "varianti_con_prezzo": 1353,
- "varianti_totali": 1354,
- "oddish": [
+  },
   {
+   "lang": "it",
+   "id": "me06-002",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918811,
+   "updated": "2026-12-01T16:33:31.804Z",
+   "low": 0.02,
+   "trend": 0.02,
+   "avg1": 0.04,
+   "avg7": 0.03,
+   "low_holo": 0.02,
+   "trend_holo": 0.07,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "id": "me06-003",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918812,
+   "updated": "2026-12-01T16:33:31.920Z",
+   "low": 0.02,
+   "trend": 0.03,
+   "avg1": 0.04,
+   "avg7": 0.03,
+   "low_holo": 0.02,
+   "trend_holo": 0.07,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "id": "me06-010",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918819,
+   "updated": "2026-12-01T16:33:31.832Z",
+   "low": 0.02,
+   "trend": 0.03,
+   "avg1": 0.04,
+   "avg7": 0.03,
+   "low_holo": 0.02,
+   "trend_holo": 0.06,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "id": "me06-034",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918850,
+   "updated": "2026-12-01T16:33:31.915Z",
+   "low": 0.02,
+   "trend": 0.02,
+   "avg1": 0.04,
+   "avg7": 0.02,
+   "low_holo": 0.02,
+   "trend_holo": 0.06,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "id": "me06-096",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918926,
+   "updated": "2026-12-01T16:33:31.832Z",
+   "low": 0.02,
+   "trend": 0.05,
+   "avg1": 0.08,
+   "avg7": 0.1,
+   "low_holo": null,
+   "trend_holo": 2.99,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "id": "me06-097",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918926,
+   "updated": "2026-12-01T16:33:31.832Z",
+   "low": 0.02,
+   "trend": 0.05,
+   "avg1": 0.08,
+   "avg7": 0.1,
+   "low_holo": null,
+   "trend_holo": 2.99,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "id": "sv08-029",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 794946,
+   "updated": "2026-12-01T16:33:31.915Z",
+   "low": 0.2,
+   "trend": 9.19,
+   "avg1": 14,
+   "avg7": 6.94,
+   "low_holo": 0.2,
+   "trend_holo": 0.37,
+   "variants": [
+    {
+     "p": 794946,
+     "type": "Normale",
+     "upd": "2026-12-01T16:33:31.915Z",
+     "low": 0.2,
+     "trend": 9.19
+    },
+    {
+     "p": 794946,
+     "type": "Reverse",
+     "upd": "2026-12-01T16:33:31.915Z",
+     "low": 0.2,
+     "trend": 9.19
+    },
+    {
+     "p": 794286,
+     "type": "Normale",
+     "upd": "2026-12-01T16:33:31.915Z",
+     "low": 0.02,
+     "trend": 0.03
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "id": "sv08-031",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 833332,
+   "updated": "2026-12-01T16:33:31.832Z",
+   "low": 0.02,
+   "trend": 0.32,
+   "avg1": 0.8,
+   "avg7": 0.34,
+   "low_holo": null,
+   "trend_holo": 0,
+   "variants": [
+    {
+     "p": 833332,
+     "type": "Olografica",
+     "upd": "2026-12-01T16:33:31.832Z",
+     "low": 0.02,
+     "trend": 0.32
+    },
+    {
+     "p": 833332,
+     "type": "Reverse",
+     "upd": "2026-12-01T16:33:31.832Z",
+     "low": 0.02,
+     "trend": 0.32
+    },
+    {
+     "p": 794290,
+     "type": "Olografica",
+     "upd": "2026-12-01T16:33:31.832Z",
+     "low": 0.02,
+     "trend": 0.07
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "id": "sv08-161",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 794948,
+   "updated": "2026-12-01T16:33:31.832Z",
+   "low": 0.03,
+   "trend": 7.25,
+   "avg1": 11.73,
+   "avg7": 6,
+   "low_holo": null,
+   "trend_holo": 0,
+   "variants": [
+    {
+     "p": 794948,
+     "type": "Olografica",
+     "upd": "2026-12-01T16:33:31.832Z",
+     "low": 0.03,
+     "trend": 7.25
+    },
+    {
+     "p": 794948,
+     "type": "Reverse",
+     "upd": "2026-12-01T16:33:31.832Z",
+     "low": 0.03,
+     "trend": 7.25
+    },
+    {
+     "p": 794534,
+     "type": "Olografica",
+     "upd": "2026-12-01T16:33:31.832Z",
+     "low": 0.02,
+     "trend": 0.06
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "id": "me02.5-001",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
    "idProduct": 869612,
-   "name": "Erika's Oddish [Reckless Charge]",
-   "idCategory": 51,
-   "categoryName": "Pokémon Single",
-   "idExpansion": 6395,
-   "idMetacard": 457531,
-   "dateAdded": "2026-01-28 18:47:59"
+   "updated": "2026-12-01T16:33:31.915Z",
+   "low": 0.02,
+   "trend": 0.05,
+   "avg1": 0.09,
+   "avg7": 0.05,
+   "low_holo": null,
+   "trend_holo": 0,
+   "variants": [
+    {
+     "p": 869612,
+     "type": "Normale",
+     "upd": "2026-12-01T16:33:31.915Z",
+     "low": 0.02,
+     "trend": 0.05
+    },
+    {
+     "p": 870136,
+     "type": "Reverse",
+     "upd": "2026-12-01T16:33:31.915Z",
+     "low": 0.02,
+     "trend": 0.13
+    },
+    {
+     "p": 870135,
+     "type": "Reverse",
+     "upd": "2026-12-01T16:33:31.915Z",
+     "low": 0.02,
+     "trend": 0.16
+    }
+   ]
   },
   {
-   "idProduct": 870135,
-   "name": "Erika's Oddish [Reckless Charge]",
-   "idCategory": 51,
-   "categoryName": "Pokémon Single",
-   "idExpansion": 6455,
-   "idMetacard": 457531,
-   "dateAdded": "2026-01-30 09:29:54"
+   "lang": "it",
+   "id": "me02.5-011",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 869622,
+   "updated": "2026-12-01T16:33:31.915Z",
+   "low": 0.02,
+   "trend": 0.03,
+   "avg1": 0.04,
+   "avg7": 0.03,
+   "low_holo": null,
+   "trend_holo": 0,
+   "variants": [
+    {
+     "p": 869622,
+     "type": "Normale",
+     "upd": "2026-12-01T16:33:31.915Z",
+     "low": 0.02,
+     "trend": 0.03
+    },
+    {
+     "p": 870152,
+     "type": "Reverse",
+     "upd": "2026-12-01T16:33:31.915Z",
+     "low": 0.02,
+     "trend": 0.16
+    },
+    {
+     "p": 870151,
+     "type": "Reverse",
+     "upd": "2026-12-01T16:33:31.915Z",
+     "low": 0.02,
+     "trend": 0.11
+    }
+   ]
   },
   {
-   "idProduct": 870136,
-   "name": "Erika's Oddish [Reckless Charge]",
-   "idCategory": 51,
-   "categoryName": "Pokémon Single",
-   "idExpansion": 6455,
-   "idMetacard": 457531,
-   "dateAdded": "2026-01-30 09:30:06"
+   "lang": "it",
+   "id": "me01-001",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 851072,
+   "updated": "2026-12-01T16:33:31.832Z",
+   "low": 0.02,
+   "trend": 0.06,
+   "avg1": 0.02,
+   "avg7": 0.07,
+   "low_holo": 0.02,
+   "trend_holo": 0.15,
+   "variants": [
+    {
+     "p": 851072,
+     "type": "Normale",
+     "upd": "2026-12-01T16:33:31.832Z",
+     "low": 0.02,
+     "trend": 0.06
+    },
+    {
+     "p": 851072,
+     "type": "Reverse",
+     "upd": "2026-12-01T16:33:31.832Z",
+     "low": 0.02,
+     "trend": 0.06
+    },
+    {
+     "p": 871308,
+     "type": "Reverse",
+     "upd": "2026-12-01T16:33:31.832Z",
+     "low": 3,
+     "trend": 5.49
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "id": "me01-050",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 851121,
+   "updated": "2026-12-01T16:33:31.838Z",
+   "low": 0.04,
+   "trend": 0.56,
+   "avg1": 0.6,
+   "avg7": 0.59,
+   "low_holo": null,
+   "trend_holo": 0,
+   "variants": [
+    {
+     "p": 851121,
+     "type": "Olografica",
+     "upd": "2026-12-01T16:33:31.838Z",
+     "low": 0.04,
+     "trend": 0.56
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "me06-001",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918810,
+   "updated": "2026-12-01T16:33:32.056Z",
+   "low": 0.02,
+   "trend": 0.03,
+   "avg1": 0.05,
+   "avg7": 0.03,
+   "low_holo": 0.02,
+   "trend_holo": 0.05,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "me06-002",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918811,
+   "updated": "2026-12-01T16:33:31.804Z",
+   "low": 0.02,
+   "trend": 0.02,
+   "avg1": 0.04,
+   "avg7": 0.03,
+   "low_holo": 0.02,
+   "trend_holo": 0.07,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "me06-003",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918812,
+   "updated": "2026-12-01T16:33:31.804Z",
+   "low": 0.02,
+   "trend": 0.03,
+   "avg1": 0.04,
+   "avg7": 0.03,
+   "low_holo": 0.02,
+   "trend_holo": 0.07,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "me06-010",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918819,
+   "updated": "2026-12-01T16:33:31.804Z",
+   "low": 0.02,
+   "trend": 0.03,
+   "avg1": 0.04,
+   "avg7": 0.03,
+   "low_holo": 0.02,
+   "trend_holo": 0.06,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "me06-034",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918850,
+   "updated": "2026-12-01T16:33:31.832Z",
+   "low": 0.02,
+   "trend": 0.02,
+   "avg1": 0.04,
+   "avg7": 0.02,
+   "low_holo": 0.02,
+   "trend_holo": 0.06,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "me06-096",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918926,
+   "updated": "2026-12-01T16:33:32.056Z",
+   "low": 0.02,
+   "trend": 0.05,
+   "avg1": 0.08,
+   "avg7": 0.1,
+   "low_holo": null,
+   "trend_holo": 2.99,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "me06-097",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 918926,
+   "updated": "2026-12-01T16:33:31.804Z",
+   "low": 0.02,
+   "trend": 0.05,
+   "avg1": 0.08,
+   "avg7": 0.1,
+   "low_holo": null,
+   "trend_holo": 2.99,
+   "variants": [
+    {
+     "p": null,
+     "type": "normal",
+     "upd": null,
+     "low": null,
+     "trend": null
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "sv08-029",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 794946,
+   "updated": "2026-12-01T16:33:31.804Z",
+   "low": 0.2,
+   "trend": 9.19,
+   "avg1": 14,
+   "avg7": 6.94,
+   "low_holo": 0.2,
+   "trend_holo": 0.37,
+   "variants": [
+    {
+     "p": 794946,
+     "type": "normal",
+     "upd": "2026-12-01T16:33:31.804Z",
+     "low": 0.2,
+     "trend": 9.19
+    },
+    {
+     "p": 794946,
+     "type": "reverse",
+     "upd": "2026-12-01T16:33:31.804Z",
+     "low": 0.2,
+     "trend": 9.19
+    },
+    {
+     "p": 794286,
+     "type": "normal",
+     "upd": "2026-12-01T16:33:31.804Z",
+     "low": 0.02,
+     "trend": 0.03
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "sv08-031",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 833332,
+   "updated": "2026-12-01T16:33:31.804Z",
+   "low": 0.02,
+   "trend": 0.32,
+   "avg1": 0.8,
+   "avg7": 0.34,
+   "low_holo": null,
+   "trend_holo": 0,
+   "variants": [
+    {
+     "p": 833332,
+     "type": "holo",
+     "upd": "2026-12-01T16:33:31.804Z",
+     "low": 0.02,
+     "trend": 0.32
+    },
+    {
+     "p": 833332,
+     "type": "reverse",
+     "upd": "2026-12-01T16:33:31.804Z",
+     "low": 0.02,
+     "trend": 0.32
+    },
+    {
+     "p": 794290,
+     "type": "holo",
+     "upd": "2026-12-01T16:33:31.804Z",
+     "low": 0.02,
+     "trend": 0.07
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "sv08-161",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 794948,
+   "updated": "2026-12-01T16:33:32.056Z",
+   "low": 0.03,
+   "trend": 7.25,
+   "avg1": 11.73,
+   "avg7": 6,
+   "low_holo": null,
+   "trend_holo": 0,
+   "variants": [
+    {
+     "p": 794948,
+     "type": "holo",
+     "upd": "2026-12-01T16:33:32.056Z",
+     "low": 0.03,
+     "trend": 7.25
+    },
+    {
+     "p": 794948,
+     "type": "reverse",
+     "upd": "2026-12-01T16:33:32.056Z",
+     "low": 0.03,
+     "trend": 7.25
+    },
+    {
+     "p": 794534,
+     "type": "holo",
+     "upd": "2026-12-01T16:33:32.056Z",
+     "low": 0.02,
+     "trend": 0.06
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "me02.5-001",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 869612,
+   "updated": "2026-12-01T16:33:31.832Z",
+   "low": 0.02,
+   "trend": 0.05,
+   "avg1": 0.09,
+   "avg7": 0.05,
+   "low_holo": null,
+   "trend_holo": 0,
+   "variants": [
+    {
+     "p": 869612,
+     "type": "normal",
+     "upd": "2026-12-01T16:33:31.832Z",
+     "low": 0.02,
+     "trend": 0.05
+    },
+    {
+     "p": 870136,
+     "type": "reverse",
+     "upd": "2026-12-01T16:33:31.832Z",
+     "low": 0.02,
+     "trend": 0.13
+    },
+    {
+     "p": 870135,
+     "type": "reverse",
+     "upd": "2026-12-01T16:33:31.832Z",
+     "low": 0.02,
+     "trend": 0.16
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "me02.5-011",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 869622,
+   "updated": "2026-12-01T16:33:32.056Z",
+   "low": 0.02,
+   "trend": 0.03,
+   "avg1": 0.04,
+   "avg7": 0.03,
+   "low_holo": null,
+   "trend_holo": 0,
+   "variants": [
+    {
+     "p": 869622,
+     "type": "normal",
+     "upd": "2026-12-01T16:33:32.056Z",
+     "low": 0.02,
+     "trend": 0.03
+    },
+    {
+     "p": 870152,
+     "type": "reverse",
+     "upd": "2026-12-01T16:33:32.056Z",
+     "low": 0.02,
+     "trend": 0.16
+    },
+    {
+     "p": 870151,
+     "type": "reverse",
+     "upd": "2026-12-01T16:33:32.056Z",
+     "low": 0.02,
+     "trend": 0.11
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "me01-001",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 851072,
+   "updated": "2026-12-01T16:33:31.804Z",
+   "low": 0.02,
+   "trend": 0.06,
+   "avg1": 0.02,
+   "avg7": 0.07,
+   "low_holo": 0.02,
+   "trend_holo": 0.15,
+   "variants": [
+    {
+     "p": 851072,
+     "type": "normal",
+     "upd": "2026-12-01T16:33:31.804Z",
+     "low": 0.02,
+     "trend": 0.06
+    },
+    {
+     "p": 851072,
+     "type": "reverse",
+     "upd": "2026-12-01T16:33:31.804Z",
+     "low": 0.02,
+     "trend": 0.06
+    },
+    {
+     "p": 871308,
+     "type": "reverse",
+     "upd": "2026-12-01T16:33:31.804Z",
+     "low": 3,
+     "trend": 5.49
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "id": "me01-050",
+   "status": 200,
+   "cache": "no-cache, no-store, must-revalidate",
+   "age": null,
+   "etag": null,
+   "lastmod": null,
+   "cf": null,
+   "idProduct": 851121,
+   "updated": "2026-12-01T16:33:31.804Z",
+   "low": 0.04,
+   "trend": 0.56,
+   "avg1": 0.6,
+   "avg7": 0.59,
+   "low_holo": null,
+   "trend_holo": 0,
+   "variants": [
+    {
+     "p": 851121,
+     "type": "holo",
+     "upd": "2026-12-01T16:33:31.804Z",
+     "low": 0.04,
+     "trend": 0.56
+    }
+   ]
   }
  ],
- "scarlatto_violetto_base": {
-  "prodotti": 316,
-  "con_prezzo": 316,
-  "esempi": [
-   {
-    "idProduct": 689763,
-    "name": "Sprigatito [Scratch | Leafage]",
-    "idCategory": 51,
-    "categoryName": "Pokémon Single",
-    "idExpansion": 5223,
-    "idMetacard": 415179,
-    "dateAdded": "2022-12-14 11:43:12"
+ "pg": {
+  "createdAt": "2026-12-01T02:41:16+0100",
+  "n": 81191,
+  "righe": {
+   "794286": {
+    "low": 0.02,
+    "trend": 0.03,
+    "avg1": 0.02,
+    "avg7": 0.02,
+    "low-holo": 0.02,
+    "trend-holo": 0.13
    },
-   {
-    "idProduct": 689764,
-    "name": "Fuecoco [Gnaw | Combustion]",
-    "idCategory": 51,
-    "categoryName": "Pokémon Single",
-    "idExpansion": 5223,
-    "idMetacard": 415180,
-    "dateAdded": "2022-12-14 11:44:15"
+   "794290": {
+    "low": 0.02,
+    "trend": 0.07,
+    "avg1": 0.05,
+    "avg7": 0.05,
+    "low-holo": 0.02,
+    "trend-holo": 0.13
    },
-   {
-    "idProduct": 689765,
-    "name": "Quaxly [Pound | Kick]",
-    "idCategory": 51,
-    "categoryName": "Pokémon Single",
-    "idExpansion": 5223,
-    "idMetacard": 415181,
-    "dateAdded": "2022-12-14 11:44:57"
+   "794534": {
+    "low": 0.02,
+    "trend": 0.06,
+    "avg1": 0.04,
+    "avg7": 0.06,
+    "low-holo": 0.02,
+    "trend-holo": 0.17
    },
-   {
-    "idProduct": 689766,
-    "name": "Miraidon ex [Tandem Unit | Photon Blaster]",
-    "idCategory": 51,
-    "categoryName": "Pokémon Single",
-    "idExpansion": 5223,
-    "idMetacard": 415182,
-    "dateAdded": "2022-12-14 11:46:24"
+   "794946": {
+    "low": 0.2,
+    "trend": 9.19,
+    "avg1": 14,
+    "avg7": 6.94,
+    "low-holo": 0.2,
+    "trend-holo": 0.37
    },
-   {
-    "idProduct": 689767,
-    "name": "Koraidon ex [Dino Cry | Wild Impact]",
-    "idCategory": 51,
-    "categoryName": "Pokémon Single",
-    "idExpansion": 5223,
-    "idMetacard": 415183,
-    "dateAdded": "2022-12-14 11:47:00"
+   "794948": {
+    "low": 0.03,
+    "trend": 7.25,
+    "avg1": 11.73,
+    "avg7": 6,
+    "low-holo": null,
+    "trend-holo": 0
+   },
+   "833332": {
+    "low": 0.02,
+    "trend": 0.32,
+    "avg1": 0.8,
+    "avg7": 0.34,
+    "low-holo": null,
+    "trend-holo": 0
+   },
+   "851072": {
+    "low": 0.02,
+    "trend": 0.06,
+    "avg1": 0.02,
+    "avg7": 0.07,
+    "low-holo": 0.02,
+    "trend-holo": 0.15
+   },
+   "851121": {
+    "low": 0.04,
+    "trend": 0.56,
+    "avg1": 0.6,
+    "avg7": 0.59,
+    "low-holo": null,
+    "trend-holo": 0
+   },
+   "869612": {
+    "low": 0.02,
+    "trend": 0.05,
+    "avg1": 0.09,
+    "avg7": 0.05,
+    "low-holo": null,
+    "trend-holo": 0
+   },
+   "869622": {
+    "low": 0.02,
+    "trend": 0.03,
+    "avg1": 0.04,
+    "avg7": 0.03,
+    "low-holo": null,
+    "trend-holo": 0
+   },
+   "870135": {
+    "low": 0.02,
+    "trend": 0.16,
+    "avg1": 0.15,
+    "avg7": 0.14,
+    "low-holo": 0.02,
+    "trend-holo": 0.14
+   },
+   "870136": {
+    "low": 0.02,
+    "trend": 0.13,
+    "avg1": 0.1,
+    "avg7": 0.23,
+    "low-holo": 0.02,
+    "trend-holo": 0.14
+   },
+   "870151": {
+    "low": 0.02,
+    "trend": 0.11,
+    "avg1": 0.1,
+    "avg7": 0.12,
+    "low-holo": 0.02,
+    "trend-holo": 0.08
+   },
+   "870152": {
+    "low": 0.02,
+    "trend": 0.16,
+    "avg1": 0.17,
+    "avg7": 0.16,
+    "low-holo": 0.02,
+    "trend-holo": 0.07
+   },
+   "871308": {
+    "low": 3,
+    "trend": 5.49,
+    "avg1": 4.98,
+    "avg7": 8.23,
+    "low-holo": 3,
+    "trend-holo": 8.68
+   },
+   "918810": {
+    "low": 0.02,
+    "trend": 0.03,
+    "avg1": 0.05,
+    "avg7": 0.03,
+    "low-holo": 0.02,
+    "trend-holo": 0.05
+   },
+   "918811": {
+    "low": 0.02,
+    "trend": 0.02,
+    "avg1": 0.04,
+    "avg7": 0.03,
+    "low-holo": 0.02,
+    "trend-holo": 0.07
+   },
+   "918812": {
+    "low": 0.02,
+    "trend": 0.03,
+    "avg1": 0.04,
+    "avg7": 0.03,
+    "low-holo": 0.02,
+    "trend-holo": 0.07
+   },
+   "918819": {
+    "low": 0.02,
+    "trend": 0.03,
+    "avg1": 0.04,
+    "avg7": 0.03,
+    "low-holo": 0.02,
+    "trend-holo": 0.06
+   },
+   "918850": {
+    "low": 0.02,
+    "trend": 0.02,
+    "avg1": 0.04,
+    "avg7": 0.02,
+    "low-holo": 0.02,
+    "trend-holo": 0.06
+   },
+   "918926": {
+    "low": 0.02,
+    "trend": 0.05,
+    "avg1": 0.08,
+    "avg7": 0.1,
+    "low-holo": null,
+    "trend-holo": 2.99
    }
-  ]
+  }
  }
 }

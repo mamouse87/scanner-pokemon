@@ -871,7 +871,7 @@ function renderSettings() {
       <p class="small">I sei valori di Cardmarket (Da, Tendenza, Media, Media 1/7/30 giorni) e il Consigliato, letti da TCGdex per tutte le carte in vendita e in Standby. Si aggiornano da soli all'apertura se hanno più di ${AUTO_H} ore, poi ogni ora.</p>
       <dl class="kv"><dt>Ultimo aggiornamento</dt><dd>${state.revAt ? fmtDT(state.revAt) : 'mai'}</dd>
         ${state.lastUpd ? `<dt>Risultato</dt><dd>${state.lastUpd.fetched} carte rilette · <b>${state.lastUpd.changed}</b> con valori cambiati${state.lastUpd.last ? ` · prezzi Cardmarket del ${fmtDT(state.lastUpd.last)}` : ''}${state.lastUpd.src?.pg ? ` · ${state.lastUpd.src.pg} dalla Price Guide` : ''} · ${state.lastUpd.varNow ? `${state.lastUpd.varNow} variazioni oltre la soglia` : 'nessuna variazione oltre la soglia'}</dd>` : ''}
-        <dt>Price Guide di Cardmarket</dt><dd>${state.pg ? `caricata il ${fmtDT(state.pg.at)}${Date.now() - new Date(state.pg.at) < PG_H * 3600e3 ? ' (in uso fino a ' + fmtDT(new Date(new Date(state.pg.at).getTime() + PG_H * 3600e3)) + ', poi di nuovo TCGdex)' : ' (vecchia: uso TCGdex)'}` : 'non caricata (facoltativa)'}</dd></dl>
+        <dt>Price Guide di Cardmarket</dt><dd>${state.pg ? `${state.pg.src === 'github' ? 'del' : 'caricata il'} ${fmtDT(state.pg.at)}${state.pg.src === 'github' ? ' (arriva da sola ogni notte da GitHub)' : ''}${Date.now() - new Date(state.pg.at) < PG_H * 3600e3 ? ' (in uso fino a ' + fmtDT(new Date(new Date(state.pg.at).getTime() + PG_H * 3600e3)) + ', poi di nuovo TCGdex)' : ' (vecchia: uso TCGdex)'}` : 'non caricata (facoltativa)'}</dd></dl>
       <div class="row"><button class="pri" id="sUpd">🔄 Aggiorna adesso</button><button id="sPg">📂 Carica Price Guide…</button><a class="small" href="${PG_PAGE}" target="cardscanner" referrerpolicy="no-referrer">dove si scarica</a></div>
     </section>
     <section class="sc">
@@ -3040,7 +3040,7 @@ function sell(k, q, source, file, price, date, meta) {
 const r2 = v => Math.round(v * 100) / 100;
 const PG_PAGE = 'https://www.cardmarket.com/it/Pokemon/Data/Price-Guide';
 const AUTO_H = 12;  // ogni quante ore aggiorno da solo
-const PG_H = 20;    // per quante ore vale una Price Guide caricata a mano
+const PG_H = 30;    // per quante ore vale una Price Guide (quella notturna da GitHub arriva ogni giorno verso le 4)
 const BASEN = { low: 'Da', trend: 'Tendenza', cons: 'Consigliato' };
 const mOf = k => { const M = (state.market || {})[k]; return M && M.v === 2 ? M : null; };
 const sbmOf = k => { const M = (state.sbMarket || {})[k]; return M && M.v === 2 ? M : null; };
@@ -3207,8 +3207,8 @@ function sbPid(S) {
   return c ? c.p : null;
 }
 async function readMarket(l, pid) {
-  // La Price Guide caricata a mano è la foto di un giorno: la uso solo finché è di oggi (20 ore). Prima valeva 3 giorni e
-  // in quei giorni copriva TCGdex, che invece si aggiorna ogni giorno: i valori restavano fermi e non c'erano variazioni
+  // La Price Guide è la foto di un giorno: la uso finché ha meno di PG_H ore (arriva ogni notte da GitHub, o caricata a mano).
+  // Prima valeva 3 giorni anche se caricata a mano una volta sola: copriva TCGdex e i valori restavano fermi
   const pgFresh = state.pg && state.pg.v === 2 && Date.now() - new Date(state.pg.at) < PG_H * 3600e3;
   if (l.vp) {
     // varianti speciali: Cardmarket le tratta come "Reverse Holo" (casella fissa): uso i valori holo, se mancano quelli normali
@@ -3231,10 +3231,31 @@ async function readMarket(l, pid) {
   return null;
 }
 let upd = null, updForce = false; // aggiornamento in corso (e se è quello completo chiesto col pulsante)
+/**
+ * Price Guide di Cardmarket preparata ogni notte da GitHub Actions nel repository privato del backup (ramo "prezzi",
+ * file prezzi-cardmarket.json, solo i prodotti del gestionale). Prezzi esatti per numero prodotto: risolve le carte che
+ * TCGdex abbina per nome (es. Dominio Delta, dove 62 carte hanno i prezzi di un'altra). Restituisce true se è più nuova.
+ */
+let pgGhAt = 0;
+async function pgFromGh() {
+  if (!gh || !gh.repo || !gh.token || Date.now() - pgGhAt < 3600e3) return false;
+  pgGhAt = Date.now();
+  try {
+    const d = JSON.parse(await ghApi('/contents/prezzi-cardmarket.json?ref=prezzi', {}, 'application/vnd.github.raw+json'));
+    if (!d || d.v !== 2 || !d.p || !d.at) return false;
+    if (state.pg && state.pg.at && new Date(state.pg.at) >= new Date(d.at)) return false;
+    state.pg = { v: 2, at: d.at, src: 'github', p: d.p };
+    logOp('mercato', '', `Price Guide di Cardmarket del ${fmtDT(d.at)} scaricata da GitHub: ${Object.keys(d.p).length} prodotti`, null);
+    return true;
+  } catch (e) { return false; }   // ramo non ancora creato, niente internet: resta TCGdex
+}
 async function updatePrices(force) {
   // "Aggiorna adesso" mentre gira l'aggiornamento automatico (che salta le carte lette nelle ultime 12 ore):
   // aspetto che finisca e poi rileggo davvero tutto, invece di restituire quello automatico
   if (upd) { if (!force || updForce) return upd; try { await upd; } catch (e) {} if (upd) return upd; }
+  // Price Guide nuova da GitHub: rileggo tutte le carte con quei prezzi
+  if (await pgFromGh()) force = true;
+  if (upd) return upd;
   updForce = !!force;
   state.standby = state.standby || {};
   const jobs = [

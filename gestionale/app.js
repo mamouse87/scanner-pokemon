@@ -445,11 +445,11 @@ function importFromHash() {
     }
   }
   chkAfterListing(newly);
-  if (n) logOp('vendita', last?.name, `Messe in vendita su Cardmarket (script Card Scanner)${fromSb ? `, ${fromSb} copie tolte dallo Standby` : ''}: ` + addedTxt.join(', '), n,
+  if (n) logOp('vendita', last?.name, `Messe in vendita su Cardmarket (script Card Scanner)${fromSb ? `, ${pl(fromSb, 'copia tolta dallo Standby', 'copie tolte dallo Standby')}` : ''}: ` + addedTxt.join(', '), n,
     { sid: tcgIdFor(last?.name) || undefined, d: addedTxt });
   save();
   if (n) setTimeout(() => updatePrices(false), 1500);
-  setTimeout(() => toast(n ? `Aggiornato: ${n} carte in vendita su Cardmarket` + (fromSb ? ` (${fromSb} tolte dallo Standby)` : '') : `Dati del set "${last?.name || ''}" aggiornati (immagini e prezzi attuali)`), 300);
+  setTimeout(() => toast(n ? `Aggiornato: ${pl(n, 'carta', 'carte')} in vendita su Cardmarket` + (fromSb ? ` (${fromSb} tolte dallo Standby)` : '') : `Dati del set "${last?.name || ''}" aggiornati (immagini e prezzi attuali)`), 300);
   return last ? last.name : null;
 }
 
@@ -493,7 +493,7 @@ function renderSets() {
   Object.keys(bySet).filter(id => id.startsWith('cm:')).forEach(id => all.push({ id, name: state.cm[id.slice(3)]?.name || bySet[id][0][1].expName || id }));
   const items = all.filter(s => (!q || simp(s.name).includes(q)) && (!only || cnt(s.id)));
   const mine = items.filter(s => cnt(s.id)), rest = items.filter(s => !cnt(s.id));
-  const link = s => `<a href="#" data-id="${esc(s.id)}" class="${s.id === selected || (selected === '__log' && s.id === logF.sid) ? 'sel' : ''}"><span class="nmw"><span class="nm">${esc(s.name)}</span>${bars(s.id)}</span>${vBy[s.id] ? `<span class="n v" title="${vBy[s.id]} carte con variazione di prezzo">⚠ ${vBy[s.id]}</span>` : ''}${sbBy[s.id] ? `<span class="n sb" title="copie in Standby (non ancora su Cardmarket)">SB ${sbBy[s.id]}</span>` : ''}${cnt0(s.id) ? `<span class="n" title="copie in vendita">${cnt0(s.id)}</span>` : ''}</a>`;
+  const link = s => `<a href="#" data-id="${esc(s.id)}" class="${s.id === selected || (selected === '__log' && s.id === logF.sid) ? 'sel' : ''}"><span class="nmw"><span class="nm">${esc(s.name)}</span>${bars(s.id)}</span>${vBy[s.id] ? `<span class="n v" title="${pl(vBy[s.id], 'carta', 'carte')} con variazione di prezzo">⚠ ${vBy[s.id]}</span>` : ''}${sbBy[s.id] ? `<span class="n sb" title="copie in Standby (non ancora su Cardmarket)">SB ${sbBy[s.id]}</span>` : ''}${cnt0(s.id) ? `<span class="n" title="copie in vendita">${cnt0(s.id)}</span>` : ''}</a>`;
   renderTabs();
   $('sets').innerHTML = ((mine.length ? `<div class="grp">I tuoi set (in vendita / Standby)<span class="dleg"><span><i class="ln ln-n"></i>Normali</span><span><i class="ln ln-r"></i>Reverse</span>${anyX ? '<span><i class="ln ln-x"></i>Speciali</span>' : ''}<span><i class="ln ln-s"></i>in Standby</span></span></div>${mine.map(link).join('')}` : '') +
     (rest.length ? `<div class="grp">${mine.length ? 'Tutti gli altri set' : 'Tutti i set'} · dal più recente (${rest.length})</div>${rest.map(link).join('')}` : '')) ||
@@ -663,7 +663,7 @@ async function renderSet() {
   // riga di informazioni sotto il titolo (una sola riga: i pulsanti sotto non si spostano); scheda completa col clic sul logo
   const SI = setInfoOf(S, selected, setName, cards.length, official);
   const infoLine = [SI.sig ? `<b>${esc(SI.sig)}</b>` : '', SI.date ? `uscito il ${SI.date.toLocaleDateString('it-IT')}` : '', SI.serie ? esc(SI.serie) : '',
-    `${cards.length} carte${extra ? `: ${official} + ${extra} fuoriserie` : ''}`, SI.std != null ? (SI.std ? '<span class="ok">Standard ✓</span>' : 'non in Standard') : ''].filter(Boolean).join(' · ');
+    `${pl(cards.length, 'carta', 'carte')}${extra ? `: ${official} + ${extra} fuoriserie` : ''}`, SI.std != null ? (SI.std ? '<span class="ok">Standard ✓</span>' : 'non in Standard') : ''].filter(Boolean).join(' · ');
   let h = `<div class="sethead shset"><div class="row" style="gap:16px">${logo ? `<a href="#" class="lgw" id="bInfo" title="Informazioni sul set"><img class="logo" src="${esc(logo)}.png" alt="" data-logo="1"><i>i</i></a>` : ''}
       <div><h2>${esc(setName)}${logo ? '' : ' <a href="#" class="ib" id="bInfo" title="Informazioni sul set">ℹ</a>'}</h2><div class="sub sinfo">${infoLine}</div></div></div>
     <div class="row">
@@ -674,7 +674,7 @@ async function renderSet() {
       ${sbQ ? `<button class="pri" id="bOpenCM" title="Scegli il prezzo e prepara le carte in Standby per lo script Card Scanner">Metti in vendita (${sbQ} in Standby)</button>` : cmCat ? `<a href="${CMBULK}${encodeURIComponent(cmCat.id)}" target="cardscanner" referrerpolicy="no-referrer" class="pribtn" title="Pagina &quot;Inserisci carte bulk&quot; di questo set su Cardmarket">Apri su Cardmarket ↗</a>` : ''}
     </div></div>
     <div class="figs">
-      <div class="fig f-ok"><b>${copies}</b><span>copie in vendita · ${Object.keys(byNum).length} carte</span></div>
+      <div class="fig f-ok"><b>${copies}</b><span>copie in vendita · ${pl(Object.keys(byNum).length, 'carta', 'carte')}</span></div>
       <div class="fig"><b>${eur(value) || '0,00 €'}</b><span>valore ai tuoi prezzi</span></div>
       ${sbQ ? `<div class="fig f-sb"><b>${sbQ}</b><span>in Standby · stima ${eur(sbEst('low'))}–${eur(sbEst('trend'))}</span></div>` : ''}
       ${vars.length ? `<button class="fig f-var figbtn" id="bVarBox" title="Mostra o nascondi il riquadro dei prezzi cambiati"><b>${vars.length}</b><span>prezzi di mercato cambiati · <u>${varOpen ? 'nascondi' : 'rivedi'}</u></span></button>` : ''}
@@ -772,7 +772,7 @@ async function renderSet() {
   $('bInfo').onclick = e => { e.preventDefault(); setInfoDlg(SI, mine, sbList); };
   $('bLog').onclick = () => { Object.assign(logF, { sid: selected, name: setName, t: '', q: '', open: {} }); goTab('__log'); };
   if (selMode) {
-    const upd = () => { $('selN').textContent = `${sel.size} carte selezionate`; document.querySelectorAll('.card').forEach(el => el.classList.toggle('sel', sel.has(el.dataset.n))); };
+    const upd = () => { $('selN').textContent = `${pl(sel.size, 'carta selezionata', 'carte selezionate')}`; document.querySelectorAll('.card').forEach(el => el.classList.toggle('sel', sel.has(el.dataset.n))); };
     $('sAll').onclick = () => { document.querySelectorAll('.card:not(.hide)').forEach(el => { if (!el.classList.contains('no')) sel.add(el.dataset.n); }); upd(); };
     $('sNone').onclick = () => { sel.clear(); upd(); };
     $('sDone').onclick = () => { selMode = false; sel.clear(); renderSet(); };
@@ -805,7 +805,7 @@ function renderTabs() {
   const sold = state.sold.reduce((a, x) => a + x.q, 0), nOut = outAll().length;
   // Controllo: numero di differenze dell'ultimo controllo; "!" se è passato più di un giorno (o non l'hai mai fatto) e hai carte in vendita
   const nChk = chkDiffs().length + (state.cmTodo || []).length, chkOld = Object.keys(state.listings).length && (!state.chkAt || daysAgo(state.chkAt) >= 1);
-  const chkBadge = nChk ? `<i class="o" title="differenze con Cardmarket o ordini a mano da sistemare">${nChk}</i>` : chkOld ? `<i class="w" title="${state.chkAt ? 'Ultimo controllo con Cardmarket: ' + daysAgo(state.chkAt) + ' giorni fa' : 'Controllo con Cardmarket mai fatto'}">!</i>` : '';
+  const chkBadge = nChk ? `<i class="o" title="differenze con Cardmarket o ordini a mano da sistemare">${nChk}</i>` : chkOld ? `<i class="w" title="${state.chkAt ? 'Ultimo controllo con Cardmarket: ' + ({ 0: 'oggi', 1: 'ieri' }[daysAgo(state.chkAt)] || daysAgo(state.chkAt) + ' giorni fa') : 'Controllo con Cardmarket mai fatto'}">!</i>` : '';
   $('tabs').innerHTML = TABS.map(([id, l]) => `<button class="tb ${cur === id ? 'on' : ''}" data-tab="${id}" style="--tc:${TABC[id]}">${l}${id === '__sales' && sold ? `<i>${sold}</i>` : ''}${id === '__chk' ? chkBadge : ''}${id === '__out' && nOut ? `<i class="o" title="carte con il prezzo lontano dal Consigliato">${nOut}</i>` : ''}${id === '__set' && (!bkOk() || (gh && ghState === 'err')) ? '<i class="w" title="Backup non attivo o in errore">!</i>' : ''}</button>`).join('');
   document.querySelector('.wrap').classList.toggle('nosets', cur !== 'cards');
   document.querySelector('.wrap').style.setProperty('--tabc', TABC[cur] || TABC.cards);
@@ -870,7 +870,7 @@ function renderSettings() {
       <h3>📈 Prezzi di mercato</h3>
       <p class="small">I sei valori di Cardmarket (Da, Tendenza, Media, Media 1/7/30 giorni) e il Consigliato, letti da TCGdex per tutte le carte in vendita e in Standby. Si aggiornano da soli all'apertura se hanno più di ${AUTO_H} ore, poi ogni ora.</p>
       <dl class="kv"><dt>Ultimo aggiornamento</dt><dd>${state.revAt ? fmtDT(state.revAt) : 'mai'}</dd>
-        ${state.lastUpd ? `<dt>Risultato</dt><dd>${state.lastUpd.fetched} carte rilette · <b>${state.lastUpd.changed}</b> con valori cambiati${state.lastUpd.last ? ` · prezzi Cardmarket del ${fmtDT(state.lastUpd.last)}` : ''}${state.lastUpd.src?.pg ? ` · ${state.lastUpd.src.pg} dalla Price Guide` : ''} · ${state.lastUpd.varNow ? `${state.lastUpd.varNow} variazioni oltre la soglia` : 'nessuna variazione oltre la soglia'}</dd>` : ''}
+        ${state.lastUpd ? `<dt>Risultato</dt><dd>${pl(state.lastUpd.fetched, 'carta riletta', 'carte rilette')} · <b>${state.lastUpd.changed}</b> con valori cambiati${state.lastUpd.last ? ` · prezzi Cardmarket del ${fmtDT(state.lastUpd.last)}` : ''}${state.lastUpd.src?.pg ? ` · ${state.lastUpd.src.pg} dalla Price Guide` : ''} · ${state.lastUpd.varNow ? `${pl(state.lastUpd.varNow, 'variazione', 'variazioni')} oltre la soglia` : 'nessuna variazione oltre la soglia'}</dd>` : ''}
         <dt>Price Guide di Cardmarket</dt><dd>${state.pg ? `${state.pg.src === 'github' ? 'del' : 'caricata il'} ${fmtDT(state.pg.at)}${state.pg.src === 'github' ? ' (arriva da sola ogni notte da GitHub)' : ''}${Date.now() - new Date(state.pg.at) < PG_H * 3600e3 ? ' (in uso fino a ' + fmtDT(new Date(new Date(state.pg.at).getTime() + PG_H * 3600e3)) + ', poi di nuovo TCGdex)' : ' (vecchia: uso TCGdex)'}` : 'non caricata (facoltativa)'}</dd></dl>
       <div class="row"><button class="pri" id="sUpd">🔄 Aggiorna adesso</button><button id="sPg">📂 Carica Price Guide…</button><a class="small" href="${PG_PAGE}" target="cardscanner" referrerpolicy="no-referrer">dove si scarica</a></div>
     </section>
@@ -904,9 +904,9 @@ function renderSettings() {
     </section>
     <section class="sc">
       <h3>🗂 Dati salvati</h3>
-      <dl class="kv"><dt>In vendita</dt><dd>${Object.keys(state.listings).length} righe · ${Object.values(state.listings).reduce((a, l) => a + l.q, 0)} copie</dd>
+      <dl class="kv"><dt>In vendita</dt><dd>${pl(Object.keys(state.listings).length, 'riga', 'righe')} · ${pl(Object.values(state.listings).reduce((a, l) => a + l.q, 0), 'copia', 'copie')}</dd>
         <dt>Standby</dt><dd>${Object.values(state.standby || {}).reduce((a, x) => a + x.q, 0)} copie</dd>
-        <dt>Vendite</dt><dd>${state.sold.length} righe</dd><dt>Registro</dt><dd>${(state.log || []).length} operazioni</dd>
+        <dt>Vendite</dt><dd>${pl(state.sold.length, 'riga', 'righe')}</dd><dt>Registro</dt><dd>${(state.log || []).length} operazioni</dd>
         <dt>Carte di Cardmarket conosciute</dt><dd>${nCards} (${Object.keys(state.cm).length} set) · ${tcgSets.length} set da TCGdex</dd>
         <dt>Spazio usato</dt><dd id="stSpace">${(size / 1024).toFixed(0)} KB${DBOK() ? '' : ' di circa 5.000 KB'}</dd></dl>
       <div class="row"><button class="pri" id="sExpCat" title="Tutte le carte che hai, in vendita e in Standby: una riga per carta, variante, lingua e posto">⬇ Esporta tutto il catalogo (Excel)</button></div>
@@ -948,7 +948,7 @@ function renderSettings() {
         // leggo prima il backup, così ti mostro cosa c'è da una parte e dall'altra
         const remote = await ghLoad();
         const sum = st => { const ls = Object.values(st.listings || {}), sb = Object.values(st.standby || {});
-          return `${ls.reduce((a, l) => a + (l.q || 0), 0)} in vendita, ${sb.reduce((a, x) => a + (x.q || 0), 0)} in Standby, ${(st.sold || []).reduce((a, x) => a + (x.q || 0), 0)} vendute`; };
+          return `${ls.reduce((a, l) => a + (l.q || 0), 0)} in vendita, ${sb.reduce((a, x) => a + (x.q || 0), 0)} in Standby, ${pl((st.sold || []).reduce((a, x) => a + (x.q || 0), 0), 'venduta', 'vendute')}`; };
         const lastLog = st => (st.log || []).slice(-1)[0]?.at;
         const useRemote = empty || confirm(`Su GitHub c'è già un backup.\n\n• GitHub: ${sum(remote)}${lastLog(remote) ? ' (ultima operazione ' + fmtDT(lastLog(remote)) + ')' : ''}\n• Questo browser: ${sum(state)}${lastLog(state) ? ' (ultima operazione ' + fmtDT(lastLog(state)) + ')' : ''}\n\nOK = usa i dati di GitHub (consigliato se arrivi da un altro PC).\nAnnulla = tieni i dati di questo browser e salvali su GitHub (la versione di GitHub resta comunque nella cronologia).`);
         if (useRemote) ghRestore(remote, '(ultima versione)'); else await ghWrite(true);
@@ -976,12 +976,12 @@ function renderSettings() {
     try {
       const s = JSON.parse(await (await (await bkDir.getFileHandle(BK_FILE)).getFile()).text());
       if (!s.listings) throw new Error('file non valido');
-      if (confirm(`Sostituire i dati attuali con il backup della cartella (${Object.keys(s.listings).length} righe in vendita, ${(s.sold || []).length} vendite)?`)) { state = Object.assign({ cm: {}, sold: [], standby: {} }, s); logOp('dati', '', 'Ripristinato l\'ultimo backup della cartella'); save(); refresh(); }
+      if (confirm(`Sostituire i dati attuali con il backup della cartella (${pl(Object.keys(s.listings).length, 'riga', 'righe')} in vendita, ${(s.sold || []).length} vendite)?`)) { state = Object.assign({ cm: {}, sold: [], standby: {} }, s); logOp('dati', '', 'Ripristinato l\'ultimo backup della cartella'); save(); refresh(); }
     } catch (e) { alert('Non riesco a leggere il backup: ' + e.message); }
   };
   $('sBkDl').onclick = downloadBackup;
   $('sBkUp').onclick = () => $('fRestore').click();
-  $('sUpd').onclick = async () => { $('sUpd').disabled = true; $('sUpd').textContent = 'Aggiorno…'; const r = await updatePrices(true); if (r) { const t = thrCfg(); toast(`Prezzi riletti: ${r.fetched} carte · ${r.changed} con valori di mercato cambiati${r.last ? ` (prezzi Cardmarket del ${fmtDT(r.last)})` : ''} · ${r.varNow ? `${r.varNow} variazioni oltre la soglia (${t.c} cent. e ${t.pct}%)` : `nessuna variazione oltre la soglia (${t.c} cent. e ${t.pct}%)`}`, 9000); } if (selected === '__set') renderSettings(); };
+  $('sUpd').onclick = async () => { $('sUpd').disabled = true; $('sUpd').textContent = 'Aggiorno…'; const r = await updatePrices(true); if (r) { const t = thrCfg(); toast(`Prezzi riletti: ${pl(r.fetched, 'carta', 'carte')} · ${r.changed} con valori di mercato cambiati${r.last ? ` (prezzi Cardmarket del ${fmtDT(r.last)})` : ''} · ${r.varNow ? `${pl(r.varNow, 'variazione', 'variazioni')} oltre la soglia (${t.c} cent. e ${t.pct}%)` : `nessuna variazione oltre la soglia (${t.c} cent. e ${t.pct}%)`}`, 9000); } if (selected === '__set') renderSettings(); };
   $('sPg').onclick = () => $('fPg').click();
   const bindRule = (id, cfg) => ['B', 'S', 'P'].forEach(x => $(id + x).onchange = () => {
     cfg.base = $(id + 'B').value; cfg.plus = (+$(id + 'S').value || 1) * Math.abs(parseInt($(id + 'P').value || '0', 10) || 0); save(); toast('Regola salvata');
@@ -1050,7 +1050,7 @@ function importCheckFromHash() {
   if ((d.fixed || []).length) {
     const by = {};
     d.fixed.forEach(r => { const L = state.listings[r.k]; const set = L ? (L.expName || state.cm[L.exp]?.name || '') : '';
-      (by[set] = by[set] || []).push(`${L ? cardTxt(L) : r.k} ${r.from} → ${r.qt} copie${r.zero ? ' (offerta da togliere a mano)' : ''}`); });
+      (by[set] = by[set] || []).push(`${L ? cardTxt(L) : r.k} ${r.from} → ${pl(r.qt, 'copia', 'copie')}${r.zero ? ' (offerta da togliere a mano)' : ''}`); });
     Object.entries(by).forEach(([set, a]) => logOp('quantita', set, `Controllo: copie corrette su Cardmarket (vale il gestionale): ${a.join(', ')}`, null));
     setTimeout(() => toast(`Copie corrette su Cardmarket durante il controllo: ${d.fixed.filter(r => !r.zero).length}`), 1500);
   }
@@ -1239,7 +1239,7 @@ function renderChk() {
     const card = l ? `<b>${esc(setCode(l))}${esc(l.u)}</b> ${esc(info(l).name || o?.name || '')}<small>${esc(l.expName || '')}</small>` : `<b>${esc(o.code)}${esc(o.num)}</b> ${esc(o.name)}<small>${esc(d.E?.name || o.exp)}</small>`;
     const rev = (l ? l.rev : o.rev) ? '<b style="color:var(--rev)">Reverse</b>' : 'Normale';
     const g = l ? `${l.q} × ${eur(l.price) || '—'}` : '—', c = d.os.length ? offs(d.os) : '—';
-    const act = d.type === 'qty' ? `<button class="sm" data-a="${i}" title="Il giusto è Cardmarket: correggo il gestionale">Usa ${d.q} copie</button> <button class="sm pri" data-cm="${i}" title="Il giusto è il gestionale: lo script corregge Cardmarket">Correggi su Cardmarket (${d.l.q})</button>`
+    const act = d.type === 'qty' ? `<button class="sm" data-a="${i}" title="Il giusto è Cardmarket: correggo il gestionale">Usa ${pl(d.q, 'copia', 'copie')}</button> <button class="sm pri" data-cm="${i}" title="Il giusto è il gestionale: lo script corregge Cardmarket">Correggi su Cardmarket (${d.l.q})</button>`
       : d.type === 'price' ? `<button class="sm" data-a="${i}">Usa ${eur(d.price)}</button>`
       : d.type === 'miss' ? `<button class="sm" data-a="${i}">Togli dal gestionale</button>`
       : d.type === 'extra' ? (d.E && d.card ? `<button class="sm" data-a="${i}">Aggiungi al gestionale</button>` : '<span class="small" title="Sulla pagina Inserisci carte bulk del set premi Card Scanner e poi Aggiorna i dati del set nel gestionale">carta non ancora nel catalogo del gestionale</span>')
@@ -1262,8 +1262,8 @@ function renderChk() {
     <button class="pri" id="kNew">🔎 ${chk ? 'Nuovo controllo' : 'Controlla adesso'}</button></div>
     ${todoBox}
     ${chk ? `<div class="figs"><div class="fig ${all.length ? 'f-hi' : 'f-ok'}"><b>${all.length}</b><span>${all.length === 1 ? 'differenza' : 'differenze'}</span></div>
-      <div class="fig"><b>${chk.list.length}</b><span>offerte su Cardmarket · ${chk.list.reduce((a, o) => a + o.q, 0)} copie</span></div>
-      <div class="fig"><b>${nL}</b><span>righe nel gestionale · ${qL} copie</span></div>
+      <div class="fig"><b>${chk.list.length}</b><span>offerte su Cardmarket · ${pl(chk.list.reduce((a, o) => a + o.q, 0), 'copia', 'copie')}</span></div>
+      <div class="fig"><b>${nL}</b><span>righe nel gestionale · ${pl(qL, 'copia', 'copie')}</span></div>
       <div class="fig"><b>${old === 0 ? 'oggi' : old === 1 ? 'ieri' : old + ' gg fa'}</b><span>ultimo controllo · ${fmtDT(chk.at)}</span></div></div>
     ${(chk.warn || []).length ? `<div class="notice var"><span>⚠ ${esc(chk.warn.join(' · '))}</span></div>` : ''}
     ${chk.rx ? `<div class="notice" style="background:#eef4ff;border:1px solid #cddcf5"><span>Su Cardmarket avevi più di 300 offerte: lo script le ha lette set per set (${chk.rx.length} set). Le carte "Solo nel gestionale" sono controllate solo per quei set.</span></div>` : ''}
@@ -1284,10 +1284,10 @@ function renderChk() {
   $('main').querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { const d = list[+b.dataset.cm]; openQtyEdit([{ k: d.k, qt: d.l.q }], 'controllo con Cardmarket', d.l.expName); });
   $('main').querySelectorAll('[data-pm]').forEach(b => b.onclick = () => { const d = list[+b.dataset.pm]; openPriceFix([d], 'controllo: più offerte a prezzi diversi'); });
   if ($('kAllPm')) $('kAllPm').onclick = () => { const sel = list.filter(d => d.type === 'multi' && d.l?.price != null);
-    if (!confirm(`Lo script porterà su Cardmarket tutte le offerte di ${sel.length} carte al prezzo del gestionale (una sola cifra per carta). Confermi?`)) return;
+    if (!confirm(`Lo script porterà su Cardmarket tutte le offerte di ${pl(sel.length, 'carta', 'carte')} al prezzo del gestionale (una sola cifra per carta). Confermi?`)) return;
     openPriceFix(sel, 'controllo: più offerte a prezzi diversi'); };
   if ($('kAllCm')) $('kAllCm').onclick = () => { const sel = list.filter(d => d.type === 'qty');
-    if (!confirm(`Lo script porterà su Cardmarket le copie di ${sel.length} carte a quelle del gestionale. Confermi?`)) return;
+    if (!confirm(`Lo script porterà su Cardmarket le copie di ${pl(sel.length, 'carta', 'carte')} a quelle del gestionale. Confermi?`)) return;
     openQtyEdit(sel.map(d => ({ k: d.k, qt: d.l.q })), 'controllo con Cardmarket'); };
   if ($('kAll')) $('kAll').onclick = () => { const t = $('kAll').dataset.t, sel = list.filter(d => d.type === t);
     if (!confirm(`${$('kAll').textContent}?\n\nCambia solo il gestionale. Puoi tornare indietro con ↶ Annulla.`)) return;
@@ -1352,7 +1352,7 @@ function cartBar() {
   b.hidden = false;
   b.innerHTML = `<span>🧾 <b>Ordine a mano</b> · ${q ? `${sets} ${sets === 1 ? 'set' : 'set'} · <b>${q} ${q === 1 ? 'copia' : 'copie'}</b>${v ? ` · ai tuoi prezzi ${eur(r2(v))}` : ''}` : 'premi ＋ sulle carte dei set (o nella ricerca in alto) per aggiungerle'}</span>
     <span class="row"><button id="cbX" class="ghost" title="Chiudi l'ordine senza registrarlo">Annulla ordine</button><button id="cbGo" class="pri" ${q ? '' : 'disabled'}>Rivedi e registra</button></span>`;
-  $('cbX').onclick = () => { if (q && !confirm(`Annullare l'ordine in preparazione (${q} copie)?\n\nNon cambia niente nel magazzino.`)) return; cart = null; cartSave(); cartBar(); refresh(); };
+  $('cbX').onclick = () => { if (q && !confirm(`Annullare l'ordine in preparazione (${pl(q, 'copia', 'copie')})?\n\nNon cambia niente nel magazzino.`)) return; cart = null; cartSave(); cartBar(); refresh(); };
   $('cbGo').onclick = cartDialog;
 }
 function cartStart() {
@@ -1524,7 +1524,7 @@ async function pdfClients() {
     doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(...mut);
     doc.text(pdfT(`Lista ${clHex(id)} · pagina ${p + 1}/${pages}`), 105, 286, { align: 'center' });
   }
-  logOp('dati', current.setName, `Creata la lista PDF per i clienti (codice ${clHex(id)}, ${rows.length} righe, ${rows.reduce((a, r) => a + r.avail, 0)} copie)`, null);
+  logOp('dati', current.setName, `Creata la lista PDF per i clienti (codice ${clHex(id)}, ${pl(rows.length, 'riga', 'righe')}, ${pl(rows.reduce((a, r) => a + r.avail, 0), 'copia', 'copie')})`, null);
   softSave();
   doc.save(`${SavedListsName(current.setName)}_Lista-clienti_${clHex(id)}.pdf`);
 }
@@ -1673,7 +1673,7 @@ function clSaleDialog(res, errs) {
     const s = sel(), q = s.reduce((a, x) => a + x.q, 0), tot = parseFloat(String($('clTot').value).replace(',', '.'));
     const sw = $('clSw').checked;
     $('clTot').disabled = sw;
-    $('clSum').innerHTML = `${s.length} carte · <b>${q}</b> copie` + (sw ? ' · scambio alla pari (0 €)' : !isNaN(tot) && q ? ` · <b>${eur(tot / q)}</b> a carta` : '') +
+    $('clSum').innerHTML = `${pl(s.length, 'carta', 'carte')} · <b>${q}</b> ${q == 1 ? 'copia' : 'copie'}` + (sw ? ' · scambio alla pari (0 €)' : !isNaN(tot) && q ? ` · <b>${eur(tot / q)}</b> a carta` : '') +
       (s.some(x => !x.q) ? ' · <b style="color:var(--var)">scrivi quante copie per ogni carta spuntata</b>' : '');
   };
   openDlg(`<h3>Vendita diretta · ${esc(L.setName)}</h3>
@@ -1727,7 +1727,7 @@ function clRegister(L, sel, tot, who, lowerCm) {
     items: sel.map(({ i, q }) => { const r = L.rows[i]; return { qty: q, name: r.n, num: r.u, lang: r.lang, cond: '', code: '', rar: r.rar, com: r.vp ? (r.vl || '') : r.rev ? 'Reverse Holo' : '', rev: r.rev, price }; }) };
   logOp('venduta', L.setName, `${ch === 'Scambio' ? 'Scambio alla pari' : 'Vendita diretta'}${who ? ' a ' + who : ''} (${L.name}): ${txt.join(', ')}${tot != null ? ` · totale ${eur(tot)} (${eur(price)} a carta)` : ''}`, nq);
   save(); closeDlg(); refresh();
-  toast(`${ch === 'Scambio' ? 'Scambio' : 'Vendita'} registrato: ${nq} copie`);
+  toast(`${ch === 'Scambio' ? 'Scambio' : 'Vendita'} registrato: ${pl(nq, 'copia', 'copie')}`);
   if (cm.length && lowerCm) setTimeout(() => {
     if (confirm(`${cm.length} ${cm.length === 1 ? 'carta era' : 'carte erano'} anche in vendita su Cardmarket.\n\nApro ora le tue offerte: con lo script (▶ Correggi le quantità) le copie scendono a quelle giuste. Procedo?`))
       openQtyEdit(cm, ch === 'Scambio' ? 'scambio alla pari' : 'vendita diretta', L.setName);
@@ -1760,8 +1760,8 @@ function renderOut() {
     <div class="sub">Le tue carte in vendita il cui prezzo si allontana dal <b>Consigliato</b> di almeno ${t.c} cent. e del ${t.pct}% (soglia in Impostazioni).
     Troppo alte rischiano di restare ferme; troppo basse le stai svendendo.</div></div>
     <div class="row">${nList ? '<button id="oAll" title="Una nuova regola di prezzo per tutte le carte in vendita, di tutti i set">Cambia i prezzi di tutte le carte…</button>' : ''}${list.length ? `<button class="pri" id="oGo">Cambia questi prezzi su Cardmarket (${list.length})</button>` : ''}</div></div>
-    <div class="figs"><div class="fig f-hi"><b>${hi.length}</b><span>troppo alte · ${cps(hi)} copie</span></div>
-      <div class="fig f-lo"><b>${lo.length}</b><span>troppo basse · ${cps(lo)} copie</span></div>
+    <div class="figs"><div class="fig f-hi"><b>${hi.length}</b><span>troppo alte · ${pl(cps(hi), 'copia', 'copie')}</span></div>
+      <div class="fig f-lo"><b>${lo.length}</b><span>troppo basse · ${pl(cps(lo), 'copia', 'copie')}</span></div>
       <div class="fig f-ok"><b>${nList - all.length - noMk}</b><span>in linea con il mercato</span></div>
       ${noMk ? `<button class="fig figbtn ${outF.dir === 'none' ? 'on' : ''}" id="oNone" title="Mostra quali carte"><b>${noMk}</b><span>senza Consigliato affidabile (manca il prezzo o è di un'altra carta) · ${outF.dir === 'none' ? 'nascondi' : 'mostra quali'}</span></button>` : ''}</div>
     ${outF.dir === 'none' && noMk ? `<table class="rtable" style="margin-bottom:18px"><thead><tr><th>Carta senza Consigliato</th><th>Variante</th><th class="n">Qtà</th><th class="n">Tuo prezzo</th><th>Perché manca</th></tr></thead><tbody>
@@ -1800,6 +1800,7 @@ function sbDetail(items) {
   items.forEach(x => { if (!x.q) return; c[x.vp ? 'x' : x.rev ? 'r' : 'n'] += x.q; d.push(`${x.u} ${x.n || ''}${vTag(x)} ×${x.q}`); });
   return { c, d };
 }
+const pl = (n, one, many) => `${n} ${n == 1 ? one : many}`;
 const cntTxt = c => [c.n ? `${c.n} ${c.n === 1 ? 'Normale' : 'Normali'}` : '', c.r ? `${c.r} Reverse` : '', c.x ? `${c.x} ${c.x === 1 ? 'speciale' : 'speciali'}` : ''].filter(Boolean).join(', ');
 const cardTxt = l => `${l.u} ${info(l).name || l.n || ''}${l.rev ? ' Reverse' : ''}`.trim();
 // Registro di un set (logF.sid) o di tutti i set (logF.sid vuoto): diario per giorno con riepilogo in cima.
@@ -1848,7 +1849,7 @@ function renderLog() {
     const tile = (v, l, cl = '') => `<span class="rgk"><b class="${cl}">${v}</b>${l}</span>`;
     sum = `<div class="rgsum">${tile(lists.length, lists.length === 1 ? 'lista caricata' : 'liste caricate')}${counted ? tile(c.n, 'Normali caricate', 'ln-n') + tile(c.r, 'Reverse caricate', 'ln-r') + (c.x ? tile(c.x, 'speciali caricate', 'ln-x') : '') : ''}
       ${tile(sq, sq === 1 ? 'copia venduta' : 'copie vendute')}${sv ? tile(eur(r2(sv)), 'incassati') : ''}</div>
-      ${lists.length ? `<p class="small" style="margin:-4px 0 10px">Liste: ${lists.map(([id, l]) => `<b>${esc(id)}</b> (${fmtD(l.at)}, ${l.q} copie${l.c ? ': ' + cntTxt(l.c) : ''})`).join(' · ')}</p>` : ''}
+      ${lists.length ? `<p class="small" style="margin:-4px 0 10px">Liste: ${lists.map(([id, l]) => `<b>${esc(id)}</b> (${fmtD(l.at)}, ${pl(l.q, 'copia', 'copie')}${l.c ? ': ' + cntTxt(l.c) : ''})`).join(' · ')}</p>` : ''}
       ${old ? `<p class="small" style="margin:-4px 0 10px">${counted ? 'I conteggi di Normali e Reverse partono dal 23/11/2026: per' : 'Per'} ${old === 1 ? 'la lista caricata' : `le ${old} liste caricate`} prima di quel giorno il registro non sa quante copie erano Normali o Reverse.</p>` : ''}`;
   }
   // diario per giorno
@@ -2141,8 +2142,8 @@ function bulkAction(kind, sid, setName) {
   const isV = (x, v) => v === 'all' || (v === 'X' ? !!x.vp : v === 'R' ? (!x.vp && !!x.rev) : (!x.vp && !x.rev));
   const count = v => src.filter(([, x]) => isV(x, v)).reduce((a, [, x]) => a + x.q, 0);
   openDlg(`<h3>${what} · ${esc(setName)}</h3>
-    <p>${sel.size} carte selezionate. Quali varianti?</p>
-    <p class="row"><label><input type="radio" name="bv" value="all" checked> ${count('X') ? 'Tutte le varianti' : 'Normali e Reverse'} (${count('all')} copie)</label>
+    <p>${pl(sel.size, 'carta selezionata', 'carte selezionate')}. Quali varianti?</p>
+    <p class="row"><label><input type="radio" name="bv" value="all" checked> ${count('X') ? 'Tutte le varianti' : 'Normali e Reverse'} (${pl(count('all'), 'copia', 'copie')})</label>
       <label><input type="radio" name="bv" value="N"> Solo Normali (${count('N')})</label>
       <label><input type="radio" name="bv" value="R"> Solo Reverse (${count('R')})</label>${count('X') ? `
       <label><input type="radio" name="bv" value="X"> Solo varianti speciali (${count('X')})</label>` : ''}</p>
@@ -2172,7 +2173,7 @@ function bulkAction(kind, sid, setName) {
       save(); closeDlg();
       sel.clear(); selMode = false;
       refresh();
-      showUndo(`${what}: ${n} copie di ${setName}`);
+      showUndo(`${what}: ${pl(n, 'copia', 'copie')} di ${setName}`);
       if (kind === 'toSb') updatePrices(false);
     };
   });
@@ -2219,7 +2220,7 @@ function applyCardFilter() {
   });
   const all = document.querySelectorAll('.grid .card'), vis = document.querySelectorAll('.grid .card:not(.hide)');
   const active = cf.rar || cf.pmin !== '' || cf.pmax !== '' || cf.q || cf.sort !== 'num';
-  if ($('cfInfo')) { $('cfInfo').textContent = vis.length < all.length ? `${vis.length} di ${all.length} carte` : ''; $('cfReset').style.display = active || filter !== 'all' || filterText ? '' : 'none'; }
+  if ($('cfInfo')) { $('cfInfo').textContent = vis.length < all.length ? `${vis.length} di ${pl(all.length, 'carta', 'carte')}` : ''; $('cfReset').style.display = active || filter !== 'all' || filterText ? '' : 'none'; }
 }
 // dettaglio carta
 $('main').addEventListener('click', e => {
@@ -2238,7 +2239,7 @@ $('main').addEventListener('click', e => {
     const n = el.dataset.n;
     if (sel.has(n)) sel.delete(n); else sel.add(n);
     el.classList.toggle('sel', sel.has(n));
-    if ($('selN')) $('selN').textContent = `${sel.size} carte selezionate`;
+    if ($('selN')) $('selN').textContent = `${pl(sel.size, 'carta selezionata', 'carte selezionate')}`;
     return;
   }
   const n0 = el.dataset.n;
@@ -2295,7 +2296,7 @@ $('main').addEventListener('click', e => {
         <div class="cd-sub">${[el.querySelector('.rar')?.textContent.trim(), current.setName].filter(Boolean).map(esc).join(' · ')}</div></div>
         <button id="dClose" class="cd-x" title="Chiudi">✕</button></div>
       <div class="cd-figs">${fig(qLs, 'in vendita', 'g')}${fig(qSb, 'in Standby', 's')}${fig(qSold, qSold === 1 ? 'venduta' : 'vendute', 'v')}${fig(eur(inc) || '0,00 €', 'incassato')}
-        ${fig(since ? daysAgo(since) : '—', since ? `giorni in vendita` : 'non in vendita')}</div>
+        ${fig(since ? daysAgo(since) : '—', since ? (daysAgo(since) === 1 ? 'giorno in vendita' : 'giorni in vendita') : 'non in vendita')}</div>
       ${vs.length ? `<div class="vbox"><b style="color:var(--var)">⚠ Il prezzo di mercato è cambiato</b>
         ${vs.map(({ l, v }) => `<div>${l.rev ? 'Reverse' : 'Normale'}: ${BASEN[l.rb || 'low']} ${eur(v.ref)} (${fmtD(l.refAt)}) → <b>${eur(v.cur)}</b> · con la tua regola <b>${eur(v.sugg)}</b> (tuo ${eur(l.price)})</div>`).join('')}
         <p class="row" style="margin:6px 0 0"><button class="sm pri" id="dVar">Conferma / tieni il prezzo…</button></p></div>` : ''}
@@ -2466,7 +2467,7 @@ function hofList() {
 }
 function hofVal(x) {
   return { exp: () => eur(x.price), cheap: () => eur(x.price), qty: () => `${x.q} ${x.q === 1 ? 'copia' : 'copie'}`, val: () => eur(r2(x.price * x.q)),
-    sold: () => `${x.q} ${x.q === 1 ? 'venduta' : 'vendute'}`, inc: () => eur(r2(x.inc)), old: () => `${daysAgo(x.date) ?? '?'} giorni` }[hof.m]();
+    sold: () => `${x.q} ${x.q === 1 ? 'venduta' : 'vendute'}`, inc: () => eur(r2(x.inc)), old: () => `${pl(daysAgo(x.date) ?? '?', 'giorno', 'giorni')}` }[hof.m]();
 }
 function hofImg(x) {
   const S = x.sid && !x.sid.startsWith('cm:') ? (tcgCached('/sets/' + encodeURIComponent(x.sid)) || tcgCached('@en/sets/' + encodeURIComponent(x.sid))) : null;
@@ -2478,7 +2479,7 @@ function hofHtml() {
   const sets = [...new Set([...ownedCards('all').map(x => x.set), ...(state.sold || []).map(s => s.expName || state.cm[s.exp]?.name || '')].filter(Boolean))].sort((a, b) => a.localeCompare(b));
   const L = hofList(), order = [3, 1, 0, 2, 4];   // podio: 4 · 2 · 1 · 3 · 5
   const sub = x => [x.set, x.vp ? x.vl || 'Speciale' : x.rev ? 'Reverse' : '', x.lang !== 'it' ? (LANGN[x.lang] || x.lang) : '', !sale && hof.sc === 'all' && x.where?.size === 1 && x.where.has('s') ? 'Standby' : ''].filter(Boolean).join(' · ');
-  const tip = x => `${x.u} ${x.name}${x.price != null ? ' · prezzo ' + eur(x.price) : ''}${x.q ? ' · ' + x.q + (sale ? ' vendute' : ' copie') : ''}${x.date ? ' · dal ' + fmtD(x.date) : ''}`;
+  const tip = x => `${x.u} ${x.name}${x.price != null ? ' · prezzo ' + eur(x.price) : ''}${x.q ? ' · ' + (sale ? pl(x.q, 'venduta', 'vendute') : pl(x.q, 'copia', 'copie')) : ''}${x.date ? ' · dal ' + fmtD(x.date) : ''}`;
   return `<div class="hofh"><h3>🏆 Hall of Fame</h3><span class="row">
       <select id="hofSet"><option value="">Tutti i set</option>${sets.map(n => `<option ${hof.set === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
       <select id="hofSc" ${sale ? 'disabled title="Le classifiche delle vendite contano le copie vendute"' : ''}><option value="all" ${hof.sc === 'all' ? 'selected' : ''}>In vendita + Standby</option><option value="v" ${hof.sc === 'v' ? 'selected' : ''}>Solo in vendita</option><option value="s" ${hof.sc === 's' ? 'selected' : ''}>Solo Standby</option></select></span></div>
@@ -2510,7 +2511,7 @@ function exportCatalog() {
   rows.sort((a, b) => String(a[0]).localeCompare(String(b[0])) || (parseInt(a[1], 10) || 0) - (parseInt(b[1], 10) || 0) || String(a[4]).localeCompare(String(b[4])) || String(a[6]).localeCompare(String(b[6])));
   downloadCsv(`catalogo-${new Date().toISOString().slice(0, 10)}.csv`,
     [['Set', 'Numero', 'Nome', 'Rarità', 'Variante', 'Lingua', 'Dove', 'Copie', 'Tuo prezzo', 'Consigliato', 'Da', 'Tendenza', 'Valore', 'Dal', 'Commento']].concat(rows));
-  toast(`Catalogo esportato: ${rows.length} righe, ${rows.reduce((a, r) => a + r[7], 0)} copie`);
+  toast(`Catalogo esportato: ${pl(rows.length, 'riga', 'righe')}, ${pl(rows.reduce((a, r) => a + r[7], 0), 'copia', 'copie')}`);
 }
 function renderDash() {
   const ls = Object.entries(state.listings).map(([k, l]) => Object.assign({ k }, l, info(l)));
@@ -2570,9 +2571,9 @@ function renderDash() {
   $('main').innerHTML = `<div class="sethead"><div><h2>📊 Statistiche</h2><div class="sub">Aggiornate al ${now.toLocaleDateString('it-IT')} · valori calcolati sui prezzi di listino</div></div>
     <div class="row"><button id="xSold">⬇ Vendite (Excel)</button></div></div>
   <div class="kpis">
-    <div class="kpi"><span>Copie in vendita</span><b>${copies}</b><span>${ls.length} righe · ${revQ} Reverse</span></div>
+    <div class="kpi"><span>Copie in vendita</span><b>${copies}</b><span>${pl(ls.length, 'riga', 'righe')} · ${revQ} Reverse</span></div>
     <div class="kpi"><span>Valore a listino</span><b>${eur(value)}</b><span>prezzo medio ${eur(avg)}</span></div>
-    <div class="kpi"><span>Set con carte in vendita</span><b>${new Set(ls.map(l => l.set)).size}</b><span>${noPrice.length} righe senza prezzo</span></div>
+    <div class="kpi"><span>Set con carte in vendita</span><b>${new Set(ls.map(l => l.set)).size}</b><span>${pl(noPrice.length, 'riga', 'righe')} senza prezzo</span></div>
     <div class="kpi"><span>Vendute in totale</span><b>${soldQ}</b><span>${eur(soldV)}</span></div>
     <div class="kpi"><span>Vendute questo mese</span><b>${monthSold.reduce((a, s) => a + s.q, 0)}</b><span>${eur(monthSold.reduce((a, s) => a + (s.price || 0) * s.q, 0))}</span></div>
     <div class="kpi"><span>Tempo medio di vendita</span><b>${avgDays == null ? '—' : avgDays + ' gg'}</b><span>dalla messa in vendita</span></div>
@@ -2582,11 +2583,11 @@ function renderDash() {
     <div class="panel"><h3>Vendite per mese (€)</h3><div class="cols">${months.map(m => `<div class="c"><b>${mQ[m] ? eur(mV[m] || 0).replace(' €', '') : ''}</b><i style="height:${(mV[m] || 0) / maxV * 100}%"></i>${MN[+m.slice(5) - 1]}</div>`).join('')}</div>
       <div class="small" style="margin-top:6px">Copie: ${months.map(m => mQ[m] || 0).join(' · ')}</div></div>
     <div class="panel"><h3>Valore in vendita per set</h3>${valBySet.length ? bars(valBySet, eur) : '<p class="small">Nessun dato.</p>'}</div>
-    <div class="panel"><h3>Copie per rarità</h3>${qByRar.length ? bars(qByRar, v => v + ' copie', 'a') : '<p class="small">Nessun dato.</p>'}</div>
-    <div class="panel"><h3>Copie per fascia di prezzo</h3>${bars(qByBand, v => v + ' copie')}
-      <h3 style="margin-top:14px">Copie per variante (in vendita)</h3>${bars(byV(ls), v => v + ' copie', 'r')}
-      ${sbAll.some(x => x.vp) ? `<h3 style="margin-top:14px">Copie per variante (in Standby)</h3>${bars(byV(sbAll), v => v + ' copie', 'r')}` : ''}</div>
-    <div class="panel"><h3>Da quanto sono in vendita</h3>${bars(qByAge, v => v + ' copie', 'a')}
+    <div class="panel"><h3>Copie per rarità</h3>${qByRar.length ? bars(qByRar, v => pl(v, 'copia', 'copie'), 'a') : '<p class="small">Nessun dato.</p>'}</div>
+    <div class="panel"><h3>Copie per fascia di prezzo</h3>${bars(qByBand, v => pl(v, 'copia', 'copie'))}
+      <h3 style="margin-top:14px">Copie per variante (in vendita)</h3>${bars(byV(ls), v => pl(v, 'copia', 'copie'), 'r')}
+      ${sbAll.some(x => x.vp) ? `<h3 style="margin-top:14px">Copie per variante (in Standby)</h3>${bars(byV(sbAll), v => pl(v, 'copia', 'copie'), 'r')}` : ''}</div>
+    <div class="panel"><h3>Da quanto sono in vendita</h3>${bars(qByAge, v => pl(v, 'copia', 'copie'), 'a')}
       ${old.length ? `<h3 style="margin-top:14px">Ferme da più di 60 giorni (da ribassare?)</h3><table><tr><th>Carta</th><th>Set</th><th>Prezzo</th><th>Giorni</th></tr>${old.map(l => row(l) + `<td>${eur(l.price)}</td><td>${daysAgo(l.date)}</td></tr>`).join('')}</table>` : ''}</div>
     <div class="panel"><h3>Per set</h3>${perSet.length ? `<table><tr><th>Set</th><th>In vendita</th><th>Valore</th><th>Vendute</th><th>Incasso</th><th>% vendute</th></tr>
       ${perSet.map(x => `<tr><td>${esc(x.n)}</td><td>${x.q}</td><td>${eur(x.v)}</td><td>${x.sq}</td><td>${eur(x.sv)}</td><td>${x.pct}%</td></tr>`).join('')}</table>` : '<p class="small">Nessun dato.</p>'}</div>
@@ -2785,12 +2786,12 @@ function renderSales() {
   ${!list.length ? `<div class="empty">Nessuna vendita in questo periodo${salesF.ch || salesF.set || salesF.q ? ' con questi filtri' : ''}.<br>Le vendite arrivano dal pulsante in alto <b>Registra una vendita</b>: PDF degli ordini di Cardmarket o foto della lista di un cliente.</div>` : `
   <div class="panels">
     <div class="panel wide"><h3>Andamento incasso (${daily ? 'per giorno' : 'per mese'})</h3>
-      <div class="cols" style="height:180px">${buckets.map(k => `<div class="c" title="${k}: ${eur(bv[k] || 0)} · ${bq[k] || 0} copie"><b>${bv[k] ? eur(bv[k]).replace(' €', '') : ''}</b><i style="height:${(bv[k] || 0) / maxB * 100}%"></i>${lab(k)}</div>`).join('')}</div></div>
+      <div class="cols" style="height:180px">${buckets.map(k => `<div class="c" title="${k}: ${eur(bv[k] || 0)} · ${pl(bq[k] || 0, 'copia', 'copie')}"><b>${bv[k] ? eur(bv[k]).replace(' €', '') : ''}</b><i style="height:${(bv[k] || 0) / maxB * 100}%"></i>${lab(k)}</div>`).join('')}</div></div>
     <div class="panel"><h3>Per canale</h3>${bars(byCh, eur)}
-      <h3 style="margin-top:14px">Copie per variante</h3>${bars(byVs, v => v + ' copie', 'r')}</div>
+      <h3 style="margin-top:14px">Copie per variante</h3>${bars(byVs, v => pl(v, 'copia', 'copie'), 'r')}</div>
     <div class="panel"><h3>Incasso per set</h3>${bars(bySet, eur)}</div>
-    <div class="panel"><h3>Copie per rarità</h3>${bars(byRar, v => v + ' copie', 'a')}</div>
-    <div class="panel"><h3>Carte più vendute</h3>${bars(byCard, v => v + ' copie')}</div>
+    <div class="panel"><h3>Copie per rarità</h3>${bars(byRar, v => pl(v, 'copia', 'copie'), 'a')}</div>
+    <div class="panel"><h3>Carte più vendute</h3>${bars(byCard, v => pl(v, 'copia', 'copie'))}</div>
     <div class="panel"><h3>Migliori acquirenti</h3>${byBuyer.length ? bars(byBuyer, eur) : '<p class="small">Gli acquirenti arrivano dagli ordini Cardmarket caricati.</p>'}</div>
     <div class="panel wide"><h3>Ordini (${olist.length})</h3>
       <table class="otable"><tr><th>Data</th><th>Ordine</th><th>Canale</th><th>Acquirente</th><th>Copie</th><th>Totale</th><th></th></tr>
@@ -2949,9 +2950,9 @@ function orderReview(o, file, pos) {
     });
   };
   openDlg(`<h3>Ordine Cardmarket ${o.id ? '#' + esc(o.id) : ''}${pos ? ` <span class="small">· ${pos}</span>` : ''}</h3>
-    <p class="small">Pagato il ${new Date(o.date).toLocaleDateString('it-IT')}${o.buyer ? ' · acquirente ' + esc(o.buyer) : ''} · ${n} carte · ${eur(tot)}${o.x?.ship != null ? ` + spedizione ${eur(o.x.ship)}` : ''} ·
+    <p class="small">Pagato il ${new Date(o.date).toLocaleDateString('it-IT')}${o.buyer ? ' · acquirente ' + esc(o.buyer) : ''} · ${pl(n, 'carta', 'carte')} · ${eur(tot)}${o.x?.ship != null ? ` + spedizione ${eur(o.x.ship)}` : ''} ·
       <b>${found}/${rows.length}</b> righe trovate tra le carte in vendita</p>
-    ${dup ? `<p style="color:#c8372d;font-weight:600">⚠ Questo ordine è già stato caricato il ${new Date(dup.at).toLocaleDateString('it-IT')}. ${miss ? (miss === 1 ? 'È spuntata solo la riga che manca nelle vendite del gestionale.' : `Sono spuntate solo le ${miss} righe che mancano nelle vendite del gestionale.`) : 'Tutte le righe sono già registrate: non serve fare nulla (aggiorno solo i dettagli dell\'ordine).'}</p>` : ''}
+    ${dup ? `<p style="color:#c8372d;font-weight:600">⚠ Questo ordine è già stato caricato il ${new Date(dup.at).toLocaleDateString('it-IT')}. ${miss ? (miss === 1 ? 'È spuntata solo la riga che manca nelle vendite del gestionale.' : `Sono spuntate solo le ${pl(miss, 'riga', 'righe')} che mancano nelle vendite del gestionale.`) : 'Tutte le righe sono già registrate: non serve fare nulla (aggiorno solo i dettagli dell\'ordine).'}</p>` : ''}
     <div style="max-height:55vh;overflow:auto"><table><tr><th></th><th>Riga dell'ordine</th><th>Carta in vendita</th><th>Q.tà</th><th>Prezzo</th></tr>
     ${rows.map((r, i) => `<tr style="${r.left ? '' : 'opacity:.55'}">
       <td><input type="checkbox" data-i="${i}" ${r.left > 0 && (!r.cands.length || r.cands[0].exact || dup) ? 'checked' : ''}></td>
@@ -2967,7 +2968,7 @@ function orderReview(o, file, pos) {
       rows.forEach((r, i) => { if (!B.querySelector(`[data-i="${i}"]`).checked) return; const n0 = Math.max(1, +B.querySelector(`[data-q="${i}"]`).value || 1); q += n0; v += n0 * r.price; });
       const leftQ = rows.reduce((a, r) => a + r.left, 0), leftV = rows.reduce((a, r) => a + r.left * r.price, 0);
       const okk = q === leftQ && Math.abs(v - leftV) < 0.005;
-      $('oSum').innerHTML = `Registro <b>${q}</b> carte per <b>${eur(v)}</b>` + (dup ? ` (mancavano ${leftQ} carte, ${eur(leftV)})` : ` su ${n} carte, ${eur(tot)} dell'ordine`) +
+      $('oSum').innerHTML = `Registro <b>${q}</b> ${q == 1 ? 'carta' : 'carte'} per <b>${eur(v)}</b>` + (dup ? ` (${leftQ == 1 ? 'mancava' : 'mancavano'} ${pl(leftQ, 'carta', 'carte')}, ${eur(leftV)})` : ` su ${pl(n, 'carta', 'carte')}, ${eur(tot)} dell'ordine`) +
         (okk ? ' ✔' : ` · <b style="color:var(--var)">⚠ non corrisponde: controlla le righe non spuntate</b>`);
     };
     $('dlgBody').querySelectorAll('[data-i],[data-q],[data-s]').forEach(x => x.onchange = () => { warnOf(); sumOf(); });
@@ -2991,7 +2992,7 @@ function orderReview(o, file, pos) {
       if (o.id) state.orders[o.id] = { at: dup?.at || today(), n: (dup?.n || 0) + q, date: o.date, buyer: o.buyer, seller: o.seller || '', file, x: o.x || {},
         items: o.items.map(it => ({ qty: it.qty, name: it.name, num: it.num, lang: it.lang, cond: it.cond, code: it.code, rar: it.rar || '', com: it.com || '', rev: it.rev, price: it.price })) };
       logOp('venduta', '', `Ordine ${o.id ? '#' + o.id : file}${o.buyer ? ' (' + o.buyer + ')' : ''}${dup ? ' (ricaricato)' : ''}: ${soldTxt.join(', ') || 'nessuna riga nuova, aggiornati i dettagli'}`, q);
-      save(); closeDlg(); refresh(); toast(`Ordine ${o.id ? '#' + o.id + ' ' : ''}registrato: ${q} carte`);
+      save(); closeDlg(); refresh(); toast(`Ordine ${o.id ? '#' + o.id + ' ' : ''}registrato: ${pl(q, 'carta', 'carte')}`);
     };
   });
 }
@@ -3098,7 +3099,7 @@ function pgImport(d) {
 async function pgFile(f) {
   try {
     const n = pgImport(JSON.parse(await f.text()));
-    save(); toast(`Price Guide caricata: ${n} carte tue trovate`);
+    save(); toast(`Price Guide caricata: ${pl(n, 'carta tua trovata', 'carte tue trovate')}`);
     updatePrices(true);
   } catch (e) { alert('File non valido: ' + (e.message || e) + '.\nScarica il file "Pokémon" dalla pagina Price Guide di Cardmarket.'); }
 }
@@ -3245,7 +3246,7 @@ async function pgFromGh() {
     if (!d || d.v !== 2 || !d.p || !d.at) return false;
     if (state.pg && state.pg.at && new Date(state.pg.at) >= new Date(d.at)) return false;
     state.pg = { v: 2, at: d.at, src: 'github', p: d.p };
-    logOp('mercato', '', `Price Guide di Cardmarket del ${fmtDT(d.at)} scaricata da GitHub: ${Object.keys(d.p).length} prodotti`, null);
+    logOp('mercato', '', `Price Guide di Cardmarket del ${fmtDT(d.at)} scaricata da GitHub: ${pl(Object.keys(d.p).length, 'prodotto', 'prodotti')}`, null);
     return true;
   } catch (e) { return false; }   // ramo non ancora creato, niente internet: resta TCGdex
 }
@@ -3255,7 +3256,8 @@ async function updatePrices(force) {
   if (upd) { if (!force || updForce) return upd; try { await upd; } catch (e) {} if (upd) return upd; }
   // Price Guide nuova da GitHub: rileggo tutte le carte con quei prezzi
   if (await pgFromGh()) force = true;
-  if (upd) return upd;
+  // nel frattempo può essere partito un altro aggiornamento: se serve rileggere tutto e quello non lo fa, aspetto e poi riparto
+  while (upd) { if (!force || updForce) return upd; try { await upd; } catch (e) {} }
   updForce = !!force;
   state.standby = state.standby || {};
   const jobs = [
@@ -3301,9 +3303,9 @@ async function updatePrices(force) {
     if (failed < fetched) state.revAt = today();
     const varNow = variations().length;
     state.lastUpd = { at: today(), fetched, changed, failed, src, last, nNew, varNow };
-    if (fetched >= 20) logOp('mercato', '', `Prezzi di mercato riletti: ${fetched} carte, ${changed} con valori cambiati` +
+    if (fetched >= 20) logOp('mercato', '', `Prezzi di mercato riletti: ${pl(fetched, 'carta', 'carte')}, ${changed} con valori cambiati` +
       ` (${[src.tcgdex ? `TCGdex ${src.tcgdex}` : '', src.pg ? `Price Guide ${src.pg}` : ''].filter(Boolean).join(', ')}${last ? `, prezzi del ${fmtDT(last)}` : ''})` +
-      ` · ${varNow ? `${varNow} variazioni oltre la soglia da confermare` : 'nessuna variazione oltre la soglia'}${failed ? ` · ${failed} non lette` : ''}`, null);
+      ` · ${varNow ? `${pl(varNow, 'variazione', 'variazioni')} oltre la soglia da confermare` : 'nessuna variazione oltre la soglia'}${failed ? ` · ${failed} non lette` : ''}`, null);
     const fresh = variations().filter(x => !before.has(x.k));
     const bySetV = {};
     fresh.forEach(({ l, v }) => { const sn = l.expName || state.cm[l.exp]?.name || ''; (bySetV[sn] = bySetV[sn] || []).push(`${cardTxt(l)} ${BASEN[l.rb || 'low']} ${eur(v.ref)} → ${eur(v.cur)}`); });
@@ -3311,7 +3313,7 @@ async function updatePrices(force) {
     softSave();
     showProg(null);
     refresh();
-    if (failed && force) toast(`${failed} carte non lette (TCGdex non risponde o manca internet): ho tenuto i prezzi di prima`);
+    if (failed && force) toast(`${pl(failed, 'carta non letta', 'carte non lette')} (TCGdex non risponde o manca internet): ho tenuto i prezzi di prima`);
     return { nNew, tot: jobs.length, copies: prog.copies, bySet, failed, fetched, changed, src, last, varNow };
   })();
   try { return await upd; } finally { upd = null; }
@@ -3366,13 +3368,13 @@ function varDialog(rows, title) {
     $('dlgBody').querySelectorAll('[data-keep]').forEach(b => b.onclick = () => { const tr = b.closest('tr'); confirmVar(tr.dataset.k, null); done(tr); });
     $('vAll').onclick = () => {
       const trs = [...$('dlgBody').querySelectorAll('tbody tr')].filter(tr => !tr.querySelector('[data-ok]').disabled);
-      if (!trs.length || !confirm(`Confermi di aver messo su Cardmarket il prezzo consigliato a tutte le ${trs.length} carte rimaste?`)) return;
+      if (!trs.length || !confirm(`Confermi di aver messo su Cardmarket il prezzo consigliato ${trs.length === 1 ? 'alla carta rimasta' : `a tutte le ${trs.length} carte rimaste`}?`)) return;
       trs.forEach(tr => { const k = tr.dataset.k; confirmVar(k, varOf(k, state.listings[k])?.sugg); tr.style.opacity = '.35'; tr.querySelectorAll('button,input').forEach(x => x.disabled = true); });
       save(); refresh();
     };
     $('vKeepAll').onclick = () => {
       const trs = [...$('dlgBody').querySelectorAll('tbody tr')].filter(tr => !tr.querySelector('[data-ok]').disabled);
-      if (!trs.length || !confirm(`Tenere il tuo prezzo attuale per tutte le ${trs.length} carte rimaste? La variazione sparisce e il controllo riparte dal mercato di oggi.`)) return;
+      if (!trs.length || !confirm(`Tenere il tuo prezzo attuale ${trs.length === 1 ? 'per la carta rimasta' : `per tutte le ${trs.length} carte rimaste`}? La variazione sparisce e il controllo riparte dal mercato di oggi.`)) return;
       trs.forEach(tr => { confirmVar(tr.dataset.k, null); tr.style.opacity = '.35'; tr.querySelectorAll('button,input').forEach(x => x.disabled = true); });
       save(); refresh();
     };
@@ -3409,7 +3411,7 @@ async function pdfVariations(rows, setName) {
   const upds = rows.map(r => r.v.M.upd).filter(Boolean).sort();
   const nUp = rows.filter(r => r.v.d > 0).length, nDown = rows.length - nUp;
   const dVal = rows.reduce((a, r) => a + (r.v.diff || 0) * r.l.q, 0);
-  doc.text(pdfT(`Creato il ${new Date().toLocaleString('it-IT')} · prezzi di mercato Cardmarket del ${upds.length ? fmtD(upds[upds.length - 1]) : '—'} · ${rows.length} righe con variazione (${nUp} in aumento, ${nDown} in calo) · effetto sul valore se applichi i consigliati: ${dVal >= 0 ? '+' : '-'}${eurP(Math.abs(dVal))}`), 12, 21);
+  doc.text(pdfT(`Creato il ${new Date().toLocaleString('it-IT')} · prezzi di mercato Cardmarket del ${upds.length ? fmtD(upds[upds.length - 1]) : '—'} · ${pl(rows.length, 'riga', 'righe')} con variazione (${nUp} in aumento, ${nDown} in calo) · effetto sul valore se applichi i consigliati: ${dVal >= 0 ? '+' : '-'}${eurP(Math.abs(dVal))}`), 12, 21);
   doc.text(pdfT('Mercato = "Da" (prezzo minimo), Tendenza o Consigliato, secondo la regola scelta al caricamento. Consigliato = mercato di oggi con la stessa regola. Dopo aver cambiato il prezzo su Cardmarket, conferma nel gestionale.'), 12, 26, { maxWidth: W - 24 });
   doc.autoTable({
     startY: 35, margin: { left: 8, right: 8 }, theme: 'grid',
@@ -3491,7 +3493,7 @@ async function openOnCardmarket(setId, setName, cmCat) {
         <td class="n"><input type="number" min="0.02" step="0.01" class="upP" value="${r.p != null ? r.p.toFixed(2) : ''}" placeholder="scrivilo" style="${r.m ? 'border-color:var(--acc);font-weight:700' : ''}">
           <small>${r.m ? 'scritto da te' : r.sale ? `già in vendita (${saleOf[k].q})` : r.p == null ? (M && M.x ? 'prezzo di un\'altra carta: lo prende lo script da Cardmarket' : x.rev && M && !M.rv ? 'manca il prezzo Reverse' : 'manca il prezzo') : r.alt ? `da ${BASEN[r.used]}` : ''}</small></td></tr>`;
     }).join('');
-    $('upInfo').innerHTML = `${list.length} righe · ${list.reduce((a, [, x]) => a + x.q, 0)} copie · valore ${eur(tot)}` +
+    $('upInfo').innerHTML = `${pl(list.length, 'riga', 'righe')} · ${pl(list.reduce((a, [, x]) => a + x.q, 0), 'copia', 'copie')} · valore ${eur(tot)}` +
       (miss ? ` · <b style="color:#e5484d">${miss} senza prezzo: scrivilo qui o lo scrivi tu su Cardmarket</b>` : '');
     $('upBody').querySelectorAll('.upP').forEach(inp => inp.onchange = () => {
       const k = inp.closest('tr').dataset.k, val = parseFloat(String(inp.value).replace(',', '.'));
@@ -3500,7 +3502,7 @@ async function openOnCardmarket(setId, setName, cmCat) {
     });
   };
   openDlg(`<h3>Metti in vendita su Cardmarket · ${esc(setName)}</h3>
-    ${xq ? `<p class="small" style="color:#7a4f00">Le <b>${xq} copie di varianti speciali</b> su Cardmarket stanno di solito nella pagina <b>${esc(setName)}: Supplementi</b>, alcune nella pagina del set: lo script le riconosce dal numero del prodotto e, finite le altre, ti porta ai Supplementi${list.length > list.filter(([, x]) => x.vp).length ? '' : ' (li apre subito)'}.</p>` : ''}
+    ${xq ? `<p class="small" style="color:#7a4f00">${xq === 1 ? 'La <b>copia' : `Le <b>${xq} copie`} di varianti speciali</b> su Cardmarket stanno di solito nella pagina <b>${esc(setName)}: Supplementi</b>, alcune nella pagina del set: lo script le riconosce dal numero del prodotto e, finite le altre, ti porta ai Supplementi${list.length > list.filter(([, x]) => x.vp).length ? '' : ' (li apre subito)'}.</p>` : ''}
     <p class="small">Scegli il prezzo: lo script Card Scanner lo userà così com'è, con i valori giusti per le <b>Normali</b> e per le <b>Reverse</b>.
     Se serve puoi cambiare il prezzo di una singola carta nella tabella.</p>
     ${Object.keys(saleOf).length ? `<p class="small">Le carte <b>già in vendita</b> (${Object.keys(saleOf).length}) usano il prezzo che hanno già: così su Cardmarket le copie nuove si aggiungono alla stessa offerta. Se è fuori mercato te lo segnala il gestionale come sempre.</p>` : ''}
@@ -3576,7 +3578,7 @@ async function openPriceEdit(scopeSet, opt = {}) {
     const ch = cur.filter(r => r.c.p != null && r2(r.c.p) !== r2(l0(r.l.price)));
     function l0(v) { return v == null ? -1 : v; }
     const show = onlyCh ? ch.concat(cur.filter(r => r.c.p == null)) : cur;
-    $('peInfo').innerHTML = `<b>${ch.length}</b> offerte da cambiare su ${cur.length}` + (cur.some(r => r.c.p == null) ? ` · <span style="color:#e5484d">${cur.filter(r => r.c.p == null).length} senza prezzo di mercato (restano come sono)</span>` : '');
+    $('peInfo').innerHTML = `<b>${ch.length}</b> ${ch.length == 1 ? 'offerta' : 'offerte'} da cambiare su ${cur.length}` + (cur.some(r => r.c.p == null) ? ` · <span style="color:#e5484d">${cur.filter(r => r.c.p == null).length} senza prezzo di mercato (restano come sono)</span>` : '');
     $('peBody').innerHTML = show.map(({ k, l, c }) => {
       const M = mOf(k) || {}, same = c.p != null && r2(c.p) === r2(l.price ?? -1);
       const code = state.cm[l.exp]?.cards?.[l.p]?.c || '';
@@ -3634,7 +3636,7 @@ async function openPriceEdit(scopeSet, opt = {}) {
       try { navigator.clipboard.writeText(enc); } catch (e) {}
       const win = openCm(OFFERS_URL, enc);
       if (!win) { alert('Il browser ha bloccato l\'apertura di Cardmarket: consenti i popup per questa pagina e riprova.'); return; }
-      logOp('prezzo', scope, `Preparato "${name}": ${ch.length} offerte da cambiare (${BASEN[b]}${plusC ? ` ${plusC > 0 ? '+' : '−'} ${eur(Math.abs(plusC) / 100)}` : ''})`, ch.reduce((a, r) => a + r.l.q, 0));
+      logOp('prezzo', scope, `Preparato "${name}": ${pl(ch.length, 'offerta', 'offerte')} da cambiare (${BASEN[b]}${plusC ? ` ${plusC > 0 ? '+' : '−'} ${eur(Math.abs(plusC) / 100)}` : ''})`, ch.reduce((a, r) => a + r.l.q, 0));
       save(); closeDlg();
       toast(csExt() ? `Elenco ${name} pronto: su Cardmarket il riquadro di Card Scanner si apre da solo` : `Elenco ${name} pronto: premi Card Scanner sulla pagina delle tue offerte`);
     };
@@ -3653,7 +3655,7 @@ function importEditFromHash() {
     // quantità corrette su Cardmarket: il gestionale aveva già quelle giuste, registro e basta
     const txtQ = {}, zero = [];
     (d.res || []).forEach(r => { const L = state.listings[r.k]; const set = L ? (L.expName || state.cm[L.exp]?.name || '') : '';
-      (txtQ[set] = txtQ[set] || []).push(`${L ? cardTxt(L) : r.k} → ${r.qt} copie${r.zero ? ' (offerta da togliere a mano)' : ''}`); if (r.zero) zero.push(L ? cardTxt(L) : r.k); });
+      (txtQ[set] = txtQ[set] || []).push(`${L ? cardTxt(L) : r.k} → ${pl(r.qt, 'copia', 'copie')}${r.zero ? ' (offerta da togliere a mano)' : ''}`); if (r.zero) zero.push(L ? cardTxt(L) : r.k); });
     Object.entries(txtQ).forEach(([set, a]) => logOp('quantita', set, `Quantità corrette su Cardmarket (script, ${d.name || ''}): ${a.join(', ')}`, null));
     chkAfterFix(d.res || []);
     (state.cmTodo || []).filter(td => td.name && td.name === d.name).forEach(td => {
@@ -3684,7 +3686,7 @@ function importEditFromHash() {
   Object.entries(txt).forEach(([set, a]) => logOp('prezzo', set, `Prezzi cambiati su Cardmarket (script, ${d.name || ''}): ${a.join(', ')}`, null));
   chkAfterFix((d.res || []).filter(r => state.listings[r.k]));
   save();
-  setTimeout(() => toast(n ? `Prezzi aggiornati: ${n} offerte (${copies} copie) cambiate su Cardmarket` : 'Nessun prezzo da aggiornare'), 300);
+  setTimeout(() => toast(n ? `Prezzi aggiornati: ${pl(n, 'offerta', 'offerte')} (${pl(copies, 'copia', 'copie')}) cambiate su Cardmarket` : 'Nessun prezzo da aggiornare'), 300);
   return true;
 }
 
@@ -3788,7 +3790,7 @@ async function openAddCards() {
     const draw = () => {
       $('adList').innerHTML = rows.length ? `<table class="adt"><tbody>${rows.map((r, i) => `<tr><td><b>${esc(r.u)}</b> ${esc(r.n)}<small>${esc(r.sn)}</small></td><td>${vHtml(r)}</td><td>${LANGN[r.lang] || r.lang}</td><td class="n">×${r.q}</td><td><button class="sm" data-x="${i}" title="Togli">✕</button></td></tr>`).join('')}</tbody></table>` : '';
       $('adGo').disabled = !rows.length;
-      $('adGo').textContent = rows.length ? `Metti in Standby (${rows.reduce((a, r) => a + r.q, 0)} copie)` : 'Metti in Standby';
+      $('adGo').textContent = rows.length ? `Metti in Standby (${pl(rows.reduce((a, r) => a + r.q, 0), 'copia', 'copie')})` : 'Metti in Standby';
     };
     $('adList').onclick = e => { const b = e.target.closest('[data-x]'); if (b) { rows.splice(+b.dataset.x, 1); draw(); } };
     $('adSet').onchange = async () => {
@@ -3802,7 +3804,7 @@ async function openAddCards() {
       if (!cards.length) { msg('Non riesco a leggere le carte di questo set (serve internet).', true); return; }
       $('adCards').innerHTML = cards.map(c => `<option value="${esc(c.localId)} · ${esc(c.name)}"></option>`).join('');
       $('adCard').disabled = false; $('adCard').value = ''; $('adCard').focus();
-      msg(`${cards.length} carte in ${S.name}: scrivi il numero o il nome.`);
+      msg(`${pl(cards.length, 'carta', 'carte')} in ${S.name}: scrivi il numero o il nome.`);
     };
     // varianti della carta scelta (da TCGdex): Normale, Reverse se esiste, e le varianti speciali
     let vOf = null;
@@ -3856,7 +3858,7 @@ async function openAddCards() {
       save(); closeDlg();
       selected = rows[rows.length - 1].sid; filter = 'all';
       refresh();
-      toast(`${rows.reduce((a, r) => a + r.q, 0)} copie in Standby: per metterle in vendita apri il set e premi "Metti in vendita su Cardmarket"`);
+      toast(`${pl(rows.reduce((a, r) => a + r.q, 0), 'copia', 'copie')} in Standby: per metterle in vendita apri il set e premi "Metti in vendita su Cardmarket"`);
       updatePrices(false);
     };
     draw();
@@ -3891,7 +3893,7 @@ async function importCatalog(files) {
           tot += it.q;
         });
         state.lists[listId] = { at: today(), set: sn, sid, q: tot, c: det.c };
-        const m = `${listId}: +${tot} copie nello Standby di ${sn}` + (cntTxt(det.c) ? ` (${cntTxt(det.c)})` : '');
+        const m = `${listId}: +${pl(tot, 'copia', 'copie')} nello Standby di ${sn}` + (cntTxt(det.c) ? ` (${cntTxt(det.c)})` : '');
         msg.push(m); more.set(m, { sid, d: det.d, c: det.c });
         last = sid;
         continue;
@@ -3900,7 +3902,7 @@ async function importCatalog(files) {
       if (!sid) { msg.push(`${S.name}: set non riconosciuto, saltato`); continue; }
       const sn = tcgSets.find(x => x.id === sid)?.name || S.name;
       const old = Object.keys(state.standby).filter(k => state.standby[k].s === sid && !state.standby[k].vp);
-      if (old.length && !confirm(`Il set "${sn}" ha già ${old.reduce((a, k) => a + state.standby[k].q, 0)} copie in Standby.\n\nSostituirle con il contenuto di "${f.name}"?`)) continue;
+      if (old.length && !confirm(`Il set "${sn}" ha già ${pl(old.reduce((a, k) => a + state.standby[k].q, 0), 'copia', 'copie')} in Standby.\n\nSostituirle con il contenuto di "${f.name}"?`)) continue;
       old.forEach(k => delete state.standby[k]);
       const agg = {};
       (await resolveListVariants(sid, S)).forEach(b => msg.push(`${sn}: riga saltata, ${b}`));
@@ -3918,7 +3920,7 @@ async function importCatalog(files) {
         if (q > 0) { x.q = q; state.standby[k] = x; tot += q; }
       });
       const det = sbDetail(Object.keys(agg).map(k => state.standby[k] === agg[k] ? agg[k] : null).filter(Boolean));
-      const m = `${sn}: ${tot} copie in Standby` + (cntTxt(det.c) ? ` (${cntTxt(det.c)})` : '') + (already ? ` (${already} già in vendita, non aggiunte)` : '');
+      const m = `${sn}: ${pl(tot, 'copia', 'copie')} in Standby` + (cntTxt(det.c) ? ` (${cntTxt(det.c)})` : '') + (already ? ` (${already} già in vendita, non aggiunte)` : '');
       msg.push(m); more.set(m, { sid, d: det.d, c: det.c });
       last = sid;
     }
@@ -4112,7 +4114,7 @@ async function ghVersionsDlg() {
   let v;
   try { v = await ghVersions(); } catch (e) { openDlg(`<h3>Versioni salvate su GitHub</h3><p>Non riesco a leggerle: ${esc(e.message)}</p><p style="text-align:right"><button id="dClose">Chiudi</button></p>`, () => $('dClose').onclick = closeDlg); return; }
   openDlg(`<h3>Versioni salvate su GitHub</h3>
-    <p class="small">Le ultime ${v.length} copie di <b>${esc(gh.repo)}</b>, dalla più recente. Ripristinando, i dati di questo browser vengono sostituiti (la versione attuale resta comunque nella cronologia di GitHub).</p>
+    <p class="small">Le ultime ${pl(v.length, 'copia', 'copie')} di <b>${esc(gh.repo)}</b>, dalla più recente. Ripristinando, i dati di questo browser vengono sostituiti (la versione attuale resta comunque nella cronologia di GitHub).</p>
     <div style="max-height:56vh;overflow:auto"><table class="rtable"><thead><tr><th>Data e ora</th><th>Contenuto</th><th></th></tr></thead><tbody>
     ${v.map((x, i) => `<tr><td style="white-space:nowrap">${fmtDT(x.at)}${i === 0 ? ' <span class="small">(ultima)</span>' : ''}</td><td class="small">${esc(x.msg.replace(/^Backup [^·]*·\s*/, ''))}</td>
       <td style="text-align:right"><button class="sm" data-ref="${esc(x.sha)}" data-at="${esc(x.at)}">Ripristina</button></td></tr>`).join('') || '<tr><td colspan="3" class="small">Nessuna versione: premi "Salva adesso".</td></tr>'}
@@ -4123,7 +4125,7 @@ async function ghVersionsDlg() {
       b.disabled = true; b.textContent = 'Leggo…';
       try {
         const s = await ghLoad(b.dataset.ref);
-        if (!confirm(`Sostituire i dati di questo browser con la versione del ${fmtDT(b.dataset.at)} (${Object.keys(s.listings).length} righe in vendita, ${(s.sold || []).length} vendite)?`)) { b.disabled = false; b.textContent = 'Ripristina'; return; }
+        if (!confirm(`Sostituire i dati di questo browser con la versione del ${fmtDT(b.dataset.at)} (${pl(Object.keys(s.listings).length, 'riga', 'righe')} in vendita, ${(s.sold || []).length} vendite)?`)) { b.disabled = false; b.textContent = 'Ripristina'; return; }
         try { gh.sha = await ghSha(); ghStore(); ghConflict = false; ghState = 'ok'; ghErr = ''; } catch (er) {}
         closeDlg(); ghRestore(s, 'del ' + fmtDT(b.dataset.at));
       } catch (e) { alert('Non riesco a leggere quella versione: ' + e.message); b.disabled = false; b.textContent = 'Ripristina'; }

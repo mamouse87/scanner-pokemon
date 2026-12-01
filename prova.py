@@ -11,7 +11,7 @@ def get(u):
 files = {}
 for lang in ['it', 'en']:
     b = get(f'https://api.tcgdex.net/v2/{lang}/sets'); files[f'{lang}/sets'] = b
-ids = [s['id'] for s in json.loads(files['it/sets']) if re.match(r'^(sv\d|me\d)', s['id'])]
+ids = [s['id'] for s in json.loads(files['it/sets']) if (re.match(r'^(sv\d|me)', s['id']) or s['id'] in ('30th','30th-c','swsh12.5','swsh12.5gg','swsh10','swsh10.5','svp'))]
 cards = []
 for lang in ['it', 'en']:
     for i in ids:

@@ -267,7 +267,7 @@ async function cardVariants(cardId, fresh) {
 // preferenze dell'interfaccia (nei dati: valgono su tutti i PC collegati al backup)
 const UI_DEF = { undoS: 15, toastS: 4 };
 function uiCfg() { let u = {}; try { u = (state && state.ui) || {}; } catch (e) {} return Object.assign({}, UI_DEF, u); }   // try: durante il caricamento state non esiste ancora
-function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), uiCfg().toastS * 1000); }
+function toast(t, ms) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), Math.max(ms || 0, uiCfg().toastS * 1000)); }
 
 // ---------- TCGdex: set e carte in italiano (con cache nel browser) ----------
 const mem = {};
@@ -870,7 +870,8 @@ function renderSettings() {
       <h3>📈 Prezzi di mercato</h3>
       <p class="small">I sei valori di Cardmarket (Da, Tendenza, Media, Media 1/7/30 giorni) e il Consigliato, letti da TCGdex per tutte le carte in vendita e in Standby. Si aggiornano da soli all'apertura se hanno più di ${AUTO_H} ore, poi ogni ora.</p>
       <dl class="kv"><dt>Ultimo aggiornamento</dt><dd>${state.revAt ? fmtDT(state.revAt) : 'mai'}</dd>
-        <dt>Price Guide di Cardmarket</dt><dd>${state.pg ? `caricata il ${fmtDT(state.pg.at)}` : 'non caricata (facoltativa)'}</dd></dl>
+        ${state.lastUpd ? `<dt>Risultato</dt><dd>${state.lastUpd.fetched} carte rilette · <b>${state.lastUpd.changed}</b> con valori cambiati${state.lastUpd.last ? ` · prezzi Cardmarket del ${fmtDT(state.lastUpd.last)}` : ''}${state.lastUpd.src?.pg ? ` · ${state.lastUpd.src.pg} dalla Price Guide` : ''} · ${state.lastUpd.varNow ? `${state.lastUpd.varNow} variazioni oltre la soglia` : 'nessuna variazione oltre la soglia'}</dd>` : ''}
+        <dt>Price Guide di Cardmarket</dt><dd>${state.pg ? `caricata il ${fmtDT(state.pg.at)}${Date.now() - new Date(state.pg.at) < PG_H * 3600e3 ? ' (in uso fino a ' + fmtDT(new Date(new Date(state.pg.at).getTime() + PG_H * 3600e3)) + ', poi di nuovo TCGdex)' : ' (vecchia: uso TCGdex)'}` : 'non caricata (facoltativa)'}</dd></dl>
       <div class="row"><button class="pri" id="sUpd">🔄 Aggiorna adesso</button><button id="sPg">📂 Carica Price Guide…</button><a class="small" href="${PG_PAGE}" target="cardscanner" referrerpolicy="no-referrer">dove si scarica</a></div>
     </section>
     <section class="sc">
@@ -980,7 +981,7 @@ function renderSettings() {
   };
   $('sBkDl').onclick = downloadBackup;
   $('sBkUp').onclick = () => $('fRestore').click();
-  $('sUpd').onclick = async () => { $('sUpd').disabled = true; $('sUpd').textContent = 'Aggiorno…'; const r = await updatePrices(true); if (r) toast(`Prezzi aggiornati: ${r.tot} carte · ${r.nNew ? r.nNew + ' con variazione' : 'nessuna variazione'}`); if (selected === '__set') renderSettings(); };
+  $('sUpd').onclick = async () => { $('sUpd').disabled = true; $('sUpd').textContent = 'Aggiorno…'; const r = await updatePrices(true); if (r) { const t = thrCfg(); toast(`Prezzi riletti: ${r.fetched} carte · ${r.changed} con valori di mercato cambiati${r.last ? ` (prezzi Cardmarket del ${fmtDT(r.last)})` : ''} · ${r.varNow ? `${r.varNow} variazioni oltre la soglia (${t.c} cent. e ${t.pct}%)` : `nessuna variazione oltre la soglia (${t.c} cent. e ${t.pct}%)`}`, 9000); } if (selected === '__set') renderSettings(); };
   $('sPg').onclick = () => $('fPg').click();
   const bindRule = (id, cfg) => ['B', 'S', 'P'].forEach(x => $(id + x).onchange = () => {
     cfg.base = $(id + 'B').value; cfg.plus = (+$(id + 'S').value || 1) * Math.abs(parseInt($(id + 'P').value || '0', 10) || 0); save(); toast('Regola salvata');
@@ -3039,6 +3040,7 @@ function sell(k, q, source, file, price, date, meta) {
 const r2 = v => Math.round(v * 100) / 100;
 const PG_PAGE = 'https://www.cardmarket.com/it/Pokemon/Data/Price-Guide';
 const AUTO_H = 12;  // ogni quante ore aggiorno da solo
+const PG_H = 20;    // per quante ore vale una Price Guide caricata a mano
 const BASEN = { low: 'Da', trend: 'Tendenza', cons: 'Consigliato' };
 const mOf = k => { const M = (state.market || {})[k]; return M && M.v === 2 ? M : null; };
 const sbmOf = k => { const M = (state.sbMarket || {})[k]; return M && M.v === 2 ? M : null; };
@@ -3192,7 +3194,9 @@ function sbPid(S) {
   return c ? c.p : null;
 }
 async function readMarket(l, pid) {
-  const pgFresh = state.pg && state.pg.v === 2 && Date.now() - new Date(state.pg.at) < 3 * 86400e3;
+  // La Price Guide caricata a mano è la foto di un giorno: la uso solo finché è di oggi (20 ore). Prima valeva 3 giorni e
+  // in quei giorni copriva TCGdex, che invece si aggiorna ogni giorno: i valori restavano fermi e non c'erano variazioni
+  const pgFresh = state.pg && state.pg.v === 2 && Date.now() - new Date(state.pg.at) < PG_H * 3600e3;
   if (l.vp) {
     // varianti speciali: Cardmarket le tratta come "Reverse Holo" (casella fissa): uso i valori holo, se mancano quelli normali
     const mk = (src, upd, arr) => Object.assign({ v: 2, src, upd }, fromVals({ rev: true }, arr), { rn: 0, vx: 1 });
@@ -3229,7 +3233,9 @@ async function updatePrices(force) {
     const prog = { done: 0, tot: jobs.length, copies: jobs.reduce((a, j) => a + (j.l.q || 0), 0) };
     showProg(prog);
     state.market = state.market || {}; state.sbMarket = state.sbMarket || {};
-    let i = 0, nNew = 0, fetched = 0, failed = 0;
+    let i = 0, nNew = 0, fetched = 0, failed = 0, changed = 0, last = null;
+    const src = { pg: 0, tcgdex: 0 };
+    const diffM = (a, b) => !a || ['lo', 't', 'a7', 'a30'].some(f => (a[f] == null) !== (b[f] == null) || (a[f] != null && Math.abs(a[f] - b[f]) >= 0.005));
     const before = new Set(variations().map(x => x.k));
     const worker = async () => {
       while (i < jobs.length) {
@@ -3243,6 +3249,7 @@ async function updatePrices(force) {
         const st2 = sb ? state.sbMarket : state.market;   // (lo stato può essere stato sostituito da un Annulla nel frattempo)
         if (!M && old && old.v === 2 && (old.lo != null || old.t != null)) { failed++; prog.done++; showProg(prog); continue; }
         st2[k] = Object.assign(M || { v: 2, src: '', lo: null, t: null }, { at: today() });
+        if (M) { if (src[M.src] != null) src[M.src]++; if (diffM(old, M)) changed++; if (M.upd && (!last || new Date(M.upd) > new Date(last))) last = M.upd; }
         if (!sb) {
           // carte messe in vendita prima di questa versione: il primo valore letto diventa il riferimento
           const cur = baseOf(M, l.rb || 'low');
@@ -3256,8 +3263,13 @@ async function updatePrices(force) {
     await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
     const bySet = {};
     jobs.forEach(({ l, sb }) => { const n = sb ? (l.sn || l.s) : (l.expName || state.cm[l.exp]?.name || '?'); bySet[n] = (bySet[n] || 0) + 1; });
-    if (!fetched) { showProg(null); return { nNew, tot: jobs.length, copies: prog.copies, bySet, failed }; }   // erano già tutti aggiornati
+    if (!fetched) { showProg(null); return { nNew, tot: jobs.length, copies: prog.copies, bySet, failed, fetched, changed, src, last }; }   // erano già tutti aggiornati
     if (failed < fetched) state.revAt = today();
+    const varNow = variations().length;
+    state.lastUpd = { at: today(), fetched, changed, failed, src, last, nNew, varNow };
+    if (fetched >= 20) logOp('mercato', '', `Prezzi di mercato riletti: ${fetched} carte, ${changed} con valori cambiati` +
+      ` (${[src.tcgdex ? `TCGdex ${src.tcgdex}` : '', src.pg ? `Price Guide ${src.pg}` : ''].filter(Boolean).join(', ')}${last ? `, prezzi del ${fmtDT(last)}` : ''})` +
+      ` · ${varNow ? `${varNow} variazioni oltre la soglia da confermare` : 'nessuna variazione oltre la soglia'}${failed ? ` · ${failed} non lette` : ''}`, null);
     const fresh = variations().filter(x => !before.has(x.k));
     const bySetV = {};
     fresh.forEach(({ l, v }) => { const sn = l.expName || state.cm[l.exp]?.name || ''; (bySetV[sn] = bySetV[sn] || []).push(`${cardTxt(l)} ${BASEN[l.rb || 'low']} ${eur(v.ref)} → ${eur(v.cur)}`); });
@@ -3266,7 +3278,7 @@ async function updatePrices(force) {
     showProg(null);
     refresh();
     if (failed && force) toast(`${failed} carte non lette (TCGdex non risponde o manca internet): ho tenuto i prezzi di prima`);
-    return { nNew, tot: jobs.length, copies: prog.copies, bySet, failed };
+    return { nNew, tot: jobs.length, copies: prog.copies, bySet, failed, fetched, changed, src, last, varNow };
   })();
   try { return await upd; } finally { upd = null; }
 }

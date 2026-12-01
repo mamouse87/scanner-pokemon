@@ -1749,7 +1749,7 @@ function renderOut() {
   const hi = all.filter(x => x.o.dir === 'hi'), lo = all.filter(x => x.o.dir === 'lo');
   const nList = Object.keys(state.listings).length;
   const noMkL = Object.entries(state.listings).map(([k, l]) => { const M = mOf(k);
-    const why = !M ? 'prezzi di mercato non ancora letti: premi ⚙ → Prezzi di mercato → Aggiorna adesso' : (l.rev && !M.rv) ? 'TCGdex non ha i prezzi di mercato della Reverse (quelli della Normale non li uso)' : !consOf(M) ? 'TCGdex non ha prezzi di mercato per questa carta' : '';
+    const why = !M ? 'prezzi di mercato non ancora letti: premi ⚙ → Prezzi di mercato → Aggiorna adesso' : (l.rev && !M.rv) ? 'TCGdex non ha i prezzi di mercato della Reverse (quelli della Normale non li uso)' : M.x ? 'TCGdex dà i prezzi di un\'altra carta con lo stesso nome (es. la versione comune): non li uso' : !consOf(M) ? 'TCGdex non ha prezzi di mercato per questa carta' : '';
     return { k, l, why }; }).filter(x => x.why), noMk = noMkL.length;
   const sets = [...new Set(all.map(x => setOf(x.l)))].sort((a, b) => a.localeCompare(b));
   if (outF.set && !sets.includes(outF.set)) outF.set = '';
@@ -1763,7 +1763,7 @@ function renderOut() {
     <div class="figs"><div class="fig f-hi"><b>${hi.length}</b><span>troppo alte · ${cps(hi)} copie</span></div>
       <div class="fig f-lo"><b>${lo.length}</b><span>troppo basse · ${cps(lo)} copie</span></div>
       <div class="fig f-ok"><b>${nList - all.length - noMk}</b><span>in linea con il mercato</span></div>
-      ${noMk ? `<button class="fig figbtn ${outF.dir === 'none' ? 'on' : ''}" id="oNone" title="Mostra quali carte"><b>${noMk}</b><span>senza Consigliato (manca il prezzo di mercato) · ${outF.dir === 'none' ? 'nascondi' : 'mostra quali'}</span></button>` : ''}</div>
+      ${noMk ? `<button class="fig figbtn ${outF.dir === 'none' ? 'on' : ''}" id="oNone" title="Mostra quali carte"><b>${noMk}</b><span>senza Consigliato affidabile (manca il prezzo o è di un'altra carta) · ${outF.dir === 'none' ? 'nascondi' : 'mostra quali'}</span></button>` : ''}</div>
     ${outF.dir === 'none' && noMk ? `<table class="rtable" style="margin-bottom:18px"><thead><tr><th>Carta senza Consigliato</th><th>Variante</th><th class="n">Qtà</th><th class="n">Tuo prezzo</th><th>Perché manca</th></tr></thead><tbody>
       ${noMkL.map(({ l, why }) => `<tr><td><b>${esc(setCode(l))}${esc(l.u)}</b> ${esc(info(l).name)}<small>${esc(setOf(l))}</small></td><td>${l.rev ? '<b style="color:var(--rev)">Reverse</b>' : 'Normale'}</td>
         <td class="n">${l.q}</td><td class="n">${eur(l.price) || '—'}</td><td class="small">${esc(why)}${tcgLinks(l)}</td></tr>`).join('')}</tbody></table>` : ''}
@@ -3055,6 +3055,7 @@ function varOf(k, L) {
   if (!L) return null;
   const M = mOf(k);
   if (M && L.rev && !M.rv) return null; // per una Reverse confronto solo con valori Reverse
+  if (M && M.x) return null;            // valori di un'altra carta (TCGdex abbina per nome): non li confronto
   const cur = baseOf(M, L.rb || 'low');
   if (cur == null || L.ref == null || r2(cur) === r2(L.ref) || !bigDiff(cur, L.ref)) return null;
   const sugg = r2(Math.max(0.02, cur + (L.ro || 0) / 100));
@@ -3067,7 +3068,7 @@ function bigDiff(a, b) { const d = Math.abs(a - b), t = thrCfg(); return d >= t.
 function outOf(k, L) {
   if (!L || L.price == null) return null;
   const M = mOf(k);
-  if (!M || (L.rev && !M.rv)) return null;
+  if (!M || (L.rev && !M.rv) || M.x) return null;
   const C = consOf(M);
   if (!C || !bigDiff(L.price, C.v)) return null;
   return { dir: L.price > C.v ? 'hi' : 'lo', cons: C.v, d: r2(L.price - C.v), pct: Math.round((L.price - C.v) / C.v * 100), M };
@@ -3180,9 +3181,21 @@ function tcgBaseOf(setId, u) {
     if (!S) { try { S = (JSON.parse(localStorage.getItem('tcg:' + p)) || {}).d; } catch (e) {} }
     const c = (S?.cards || []).find(x => norm(x.localId) === norm(u));
     // solo varianti lette con le regole attuali (VAR_VER): quelle vecchie potevano avere la base sbagliata
-    if (c) { const V = varCache(c.id); return V && V.vv === VAR_VER && V.base ? String(V.base) : null; }
+    if (c) { const V = varCache(c.id); const b = V && V.vv === VAR_VER && V.base ? String(V.base) : null; return cmCheckNum(setId, u, b); }
   }
   return null;
+}
+/**
+ * TCGdex abbina i prezzi per nome: con due carte uguali nello stesso set (Growlithe 106 illustrazione rara e Growlithe comune,
+ * Cima Leggendaria 096/097) il prodotto "base" può essere quello dell'altra carta. Il catalogo Cardmarket del set (arriva dallo
+ * script, con il numero di ogni prodotto) lo smentisce: in quel caso uso il prodotto con il numero giusto.
+ */
+function cmCheckNum(setId, u, b) {
+  const E = cmCatalogFor(tcgSets.find(x => x.id === setId)?.name || '');
+  if (!E || !E.cards) return b;
+  if (b && E.cards[b] && (!E.cards[b].u || norm(E.cards[b].u) === norm(u))) return b;
+  const same = Object.values(E.cards).filter(c => c.u && norm(c.u) === norm(u) && !/promo/i.test(c.r || '')).sort((a, b) => +a.p - +b.p);
+  return same.length ? String(same[0].p) : b;
 }
 function sbPid(S) {
   if (S.vp) return S.vp;
@@ -3415,7 +3428,7 @@ function upCfg() { return state.upCfg || (state.upCfg = { base: 'trend', plus: 0
 /** riga dell'elenco per lo script: Da e Tendenza della variante giusta. Per una Reverse senza valori Reverse → niente (mai quelli della normale) */
 function jobVals(k) {
   const M = sbmOf(k), X = state.standby[k];
-  if (!M || (X.rev && !M.rv)) return { lo: null, t: null };
+  if (!M || (X.rev && !M.rv) || M.x) return { lo: null, t: null };
   return { lo: M.lo ?? null, t: M.t ?? null, c: consOf(M)?.v ?? null };
 }
 async function openOnCardmarket(setId, setName, cmCat) {
@@ -3455,7 +3468,7 @@ async function openOnCardmarket(setId, setName, cmCat) {
         <td>${vHtml(x)}</td><td class="n">${x.q}</td>
         <td class="n">${eur(v.lo) || '—'}</td><td class="n">${eur(v.t) || '—'}</td><td class="n">${eur(v.c) || '—'}</td>
         <td class="n"><input type="number" min="0.02" step="0.01" class="upP" value="${r.p != null ? r.p.toFixed(2) : ''}" placeholder="scrivilo" style="${r.m ? 'border-color:var(--acc);font-weight:700' : ''}">
-          <small>${r.m ? 'scritto da te' : r.sale ? `già in vendita (${saleOf[k].q})` : r.p == null ? (x.rev && M && !M.rv ? 'manca il prezzo Reverse' : 'manca il prezzo') : r.alt ? `da ${BASEN[r.used]}` : ''}</small></td></tr>`;
+          <small>${r.m ? 'scritto da te' : r.sale ? `già in vendita (${saleOf[k].q})` : r.p == null ? (M && M.x ? 'prezzo di un\'altra carta: lo prende lo script da Cardmarket' : x.rev && M && !M.rv ? 'manca il prezzo Reverse' : 'manca il prezzo') : r.alt ? `da ${BASEN[r.used]}` : ''}</small></td></tr>`;
     }).join('');
     $('upInfo').innerHTML = `${list.length} righe · ${list.reduce((a, [, x]) => a + x.q, 0)} copie · valore ${eur(tot)}` +
       (miss ? ` · <b style="color:#e5484d">${miss} senza prezzo: scrivilo qui o lo scrivi tu su Cardmarket</b>` : '');

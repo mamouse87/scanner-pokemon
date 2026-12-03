@@ -679,7 +679,7 @@ async function renderSet() {
       ${sbQ ? `<div class="fig f-sb"><b>${sbQ}</b><span>in Standby · stima ${eur(sbEst('low'))}–${eur(sbEst('trend'))}</span></div>` : ''}
       ${vars.length ? `<button class="fig f-var figbtn" id="bVarBox" title="Mostra o nascondi il riquadro dei prezzi cambiati"><b>${vars.length}</b><span>prezzi di mercato cambiati · <u>${varOpen ? 'nascondi' : 'rivedi'}</u></span></button>` : ''}
     </div>
-    ${pgWarn()}
+    ${pgWarn('set')}
     ${vars.length && varOpen ? `<div class="notice var"><span><b>${vars.length} ${vars.length === 1 ? 'carta ha' : 'carte hanno'} il prezzo di mercato cambiato</b> rispetto a quando l'hai messa in vendita.</span>
       <span class="row"><button id="bPdf">📄 PDF revisione</button><button id="bConf">✔ Conferma prezzi</button></span></div>` : ''}
     ${wrong.length ? `<div class="notice var"><span><b>⚠ ${wrong.length} ${wrong.length === 1 ? 'carta è segnata' : 'carte sono segnate'} Reverse, ma in questo set ${wrong.length === 1 ? 'non ha' : 'non hanno'} la Reverse semplice.</b>
@@ -808,7 +808,7 @@ function renderTabs() {
   // Controllo: numero di differenze dell'ultimo controllo; "!" se è passato più di un giorno (o non l'hai mai fatto) e hai carte in vendita
   const nChk = chkDiffs().length + (state.cmTodo || []).length, chkOld = Object.keys(state.listings).length && (!state.chkAt || daysAgo(state.chkAt) >= 1);
   const chkBadge = nChk ? `<i class="o" title="differenze con Cardmarket o ordini a mano da sistemare">${nChk}</i>` : chkOld ? `<i class="w" title="${state.chkAt ? 'Ultimo controllo con Cardmarket: ' + ({ 0: 'oggi', 1: 'ieri' }[daysAgo(state.chkAt)] || daysAgo(state.chkAt) + ' giorni fa') : 'Controllo con Cardmarket mai fatto'}">!</i>` : '';
-  $('tabs').innerHTML = TABS.map(([id, l]) => `<button class="tb ${cur === id ? 'on' : ''}" data-tab="${id}" style="--tc:${TABC[id]}">${l}${id === '__sales' && sold ? `<i>${sold}</i>` : ''}${id === '__chk' ? chkBadge : ''}${id === '__out' && nOut ? `<i class="o" title="carte con il prezzo lontano dal Consigliato">${nOut}</i>` : ''}${id === '__out' && !pgIsFresh() && Object.keys(state.listings).length ? '<i class="w" title="Price Guide di Cardmarket non aggiornata: i prezzi di mercato arrivano da TCGdex">⚠</i>' : ''}${id === '__set' && (!bkOk() || (gh && ghState === 'err')) ? '<i class="w" title="Backup non attivo o in errore">!</i>' : ''}</button>`).join('');
+  $('tabs').innerHTML = TABS.map(([id, l]) => `<button class="tb ${cur === id ? 'on' : ''}" data-tab="${id}" style="--tc:${TABC[id]}">${l}${id === '__sales' && sold ? `<i>${sold}</i>` : ''}${id === '__chk' ? chkBadge : ''}${id === '__out' && nOut ? `<i class="o" title="carte con il prezzo lontano dal Consigliato">${nOut}</i>` : ''}${id === '__out' && !pgIsFresh() && Object.keys(state.listings).length ? '<i class="w" title="Price Guide di Cardmarket troppo vecchia: i prezzi di mercato arrivano da TCGdex">⚠</i>' : ''}${id === '__set' && (!bkOk() || (gh && ghState === 'err')) ? '<i class="w" title="Backup non attivo o in errore">!</i>' : ''}</button>`).join('');
   document.querySelector('.wrap').classList.toggle('nosets', cur !== 'cards');
   document.querySelector('.wrap').style.setProperty('--tabc', TABC[cur] || TABC.cards);
 }
@@ -873,7 +873,7 @@ function renderSettings() {
       <p class="small">I sei valori di Cardmarket (Da, Tendenza, Media, Media 1/7/30 giorni) e il Consigliato, letti da TCGdex per tutte le carte in vendita e in Standby. Si aggiornano da soli all'apertura se hanno più di ${AUTO_H} ore, poi ogni ora.</p>
       <dl class="kv"><dt>Ultimo aggiornamento</dt><dd>${state.revAt ? fmtDT(state.revAt) : 'mai'}</dd>
         ${state.lastUpd ? `<dt>Risultato</dt><dd>${pl(state.lastUpd.fetched, 'carta riletta', 'carte rilette')} · <b>${state.lastUpd.changed}</b> con valori cambiati${state.lastUpd.last ? ` · prezzi Cardmarket del ${fmtDT(state.lastUpd.last)}` : ''}${state.lastUpd.src?.pg ? ` · ${state.lastUpd.src.pg} dalla Price Guide` : ''} · ${state.lastUpd.varNow ? `${pl(state.lastUpd.varNow, 'variazione', 'variazioni')} oltre la soglia` : 'nessuna variazione oltre la soglia'}</dd>` : ''}
-        <dt>Price Guide di Cardmarket</dt><dd>${state.pg ? `${state.pg.src === 'github' ? 'del' : 'caricata il'} ${fmtDT(state.pg.at)}${state.pg.src === 'github' ? ' (arriva da sola ogni notte da GitHub)' : ''}${Date.now() - new Date(state.pg.at) < PG_H * 3600e3 ? ' (in uso fino a ' + fmtDT(new Date(new Date(state.pg.at).getTime() + PG_H * 3600e3)) + ', poi di nuovo TCGdex)' : ' (vecchia: uso TCGdex)'}` : 'non caricata (facoltativa)'}</dd></dl>
+        <dt>Price Guide di Cardmarket</dt><dd>${state.pg ? `${state.pg.src === 'github' ? 'del' : 'caricata il'} ${fmtDT(state.pg.at)}${state.pg.src === 'github' ? ' (arriva da sola ogni notte da GitHub)' : ''}${Date.now() - new Date(state.pg.at) < PG_H * 3600e3 ? ' (in uso fino a ' + fmtDT(new Date(new Date(state.pg.at).getTime() + PG_H * 3600e3)) + ', poi di nuovo TCGdex)' : ' (troppo vecchia: uso TCGdex)'}` : 'non caricata (facoltativa)'}${state.pgChk ? ` · ultimo controllo del lavoro notturno: ${fmtDT(state.pgChk)}` : ''}</dd></dl>
       <div class="row"><button class="pri" id="sUpd">🔄 Aggiorna adesso</button><button id="sPg">📂 Carica Price Guide…</button><a class="small" href="${PG_PAGE}" target="cardscanner" referrerpolicy="no-referrer">dove si scarica</a></div>
     </section>
     <section class="sc">
@@ -3057,16 +3057,34 @@ function sell(k, q, source, file, price, date, meta) {
 const r2 = v => Math.round(v * 100) / 100;
 const PG_PAGE = 'https://www.cardmarket.com/it/Pokemon/Data/Price-Guide';
 const AUTO_H = 12;  // ogni quante ore aggiorno da solo
-const PG_H = 30;    // per quante ore vale una Price Guide (quella notturna da GitHub arriva ogni giorno verso le 4)
-const pgIsFresh = () => !!(state.pg && state.pg.v === 2 && Date.now() - new Date(state.pg.at) < PG_H * 3600e3);
-/** avviso quando la Price Guide di Cardmarket è vecchia o manca: i prezzi di mercato arrivano da TCGdex, che per alcune carte sbaglia */
-function pgWarn() {
-  if (pgIsFresh() || !Object.keys(state.listings).length) return '';
+const PG_H = 72;    // per quante ore vale una Price Guide: se Cardmarket salta un giorno restano i suoi prezzi di ieri, meglio di TCGdex
+const PG_OK = 30;   // entro queste ore è quella di oggi (la notturna da GitHub arriva ogni giorno verso le 4-6)
+const pgAge = () => state.pg && state.pg.v === 2 ? (Date.now() - new Date(state.pg.at)) / 3600e3 : Infinity;
+const pgIsFresh = () => pgAge() < PG_H;
+/**
+ * Avviso sulla Price Guide. Oltre PG_OK ore: avviso leggero con la causa (Cardmarket non l'ha ancora pubblicata, oppure il
+ * lavoro notturno non ha girato); oltre PG_H ore o se manca: avviso arancione, i prezzi arrivano da TCGdex.
+ * where = 'set': nella pagina del set solo quello arancione.
+ */
+function pgWarn(where) {
+  if (!Object.keys(state.listings).length) return '';
+  const age = pgAge();
+  if (age < PG_OK) return '';
+  const chkOk = state.pgChk && Date.now() - new Date(state.pgChk) < 26 * 3600e3;   // il lavoro notturno ha controllato nelle ultime 26 ore
+  const ghLink = gh && gh.repo ? `<a class="btn sm" href="https://github.com/${esc(gh.repo)}/actions" target="_blank" rel="noopener" title="Serve aver fatto l'accesso a GitHub in questo browser: il repository è privato">Lavoro notturno su GitHub ↗</a>` : '';
+  const why = !gh ? 'Il backup su GitHub non è collegato, quindi la Price Guide non arriva da sola: caricala a mano.'
+    : chkOk ? `Il lavoro notturno ha controllato il ${fmtDT(state.pgChk)}: <b>Cardmarket non ha ancora pubblicato quella nuova</b>. Non devi fare niente, arriva da sola appena c'è.`
+    : `<b>Il lavoro notturno su GitHub non ha girato</b>${state.pgChk ? ` (ultimo controllo il ${fmtDT(state.pgChk)})` : ''}: apri la pagina e guarda se c'è un errore.`;
+  if (age < PG_H) {
+    if (where === 'set') return '';
+    return `<div class="notice pgl"><span>ℹ Prezzi di mercato dalla Price Guide di Cardmarket del <b>${fmtDT(state.pg.at)}</b>, ancora valida fino al ${fmtDT(new Date(new Date(state.pg.at).getTime() + PG_H * 3600e3))}. ${why}</span>
+      ${!chkOk ? `<span class="row">${ghLink}${!gh ? '<button class="sm" data-pgw="1">📂 Carica Price Guide…</button>' : ''}</span>` : ''}</div>`;
+  }
   const nT = Object.values(state.market || {}).filter(M => M && M.src === 'tcgdex').length;
-  return `<div class="notice pgw"><span><b>⚠ Price Guide di Cardmarket ${state.pg ? 'non aggiornata: l\'ultima è del ' + fmtDT(state.pg.at) : 'mai arrivata'}.</b>
+  return `<div class="notice pgw"><span><b>⚠ Price Guide di Cardmarket ${state.pg ? 'troppo vecchia: l\'ultima è del ' + fmtDT(state.pg.at) : 'mai arrivata'}.</b>
     ${nT ? `I prezzi di mercato di ${pl(nT, 'carta arrivano', 'carte arrivano')}` : 'I prezzi di mercato arrivano'} da TCGdex, che per alcune carte dà i valori di un'altra carta
-    (per esempio 62 carte di Dominio Delta): prima di cambiare i prezzi su Cardmarket ${gh ? 'controlla il lavoro notturno su GitHub o ' : ''}carica la Price Guide a mano.</span>
-    <span class="row">${gh && gh.repo ? `<a class="btn sm" href="https://github.com/${esc(gh.repo)}/actions" target="_blank" rel="noopener">Lavoro notturno su GitHub ↗</a>` : ''}<button class="sm" data-pgw="1">📂 Carica Price Guide…</button></span></div>`;
+    (per esempio 62 carte di Dominio Delta): non cambiare i prezzi su Cardmarket finché non torna. ${why}</span>
+    <span class="row">${ghLink}<button class="sm" data-pgw="1">📂 Carica Price Guide…</button></span></div>`;
 }
 const BASEN = { low: 'Da', trend: 'Tendenza', cons: 'Consigliato' };
 const mOf = k => { const M = (state.market || {})[k]; return M && M.v === 2 ? M : null; };
@@ -3235,7 +3253,7 @@ function sbPid(S) {
 }
 async function readMarket(l, pid) {
   // La Price Guide è la foto di un giorno: la uso finché ha meno di PG_H ore (arriva ogni notte da GitHub, o caricata a mano).
-  // Prima valeva 3 giorni anche se caricata a mano una volta sola: copriva TCGdex e i valori restavano fermi
+  // Se Cardmarket salta un giorno restano i suoi prezzi di ieri; oltre PG_H ore torno a TCGdex (e l'avviso lo dice)
   const pgFresh = pgIsFresh();
   if (l.vp) {
     // varianti speciali: Cardmarket le tratta come "Reverse Holo" (casella fissa): uso i valori holo, se mancano quelli normali
@@ -3270,6 +3288,7 @@ async function pgFromGh() {
   try {
     const d = JSON.parse(await ghApi('/contents/prezzi-cardmarket.json?ref=prezzi', {}, 'application/vnd.github.raw+json'));
     if (!d || d.v !== 2 || !d.p || !d.at) return false;
+    if (d.chk) state.pgChk = d.chk;   // quando il lavoro notturno ha cercato la Price Guide su Cardmarket
     if (state.pg && state.pg.at && new Date(state.pg.at) >= new Date(d.at)) return false;
     state.pg = { v: 2, at: d.at, src: 'github', p: d.p };
     logOp('mercato', '', `Price Guide di Cardmarket del ${fmtDT(d.at)} scaricata da GitHub: ${pl(Object.keys(d.p).length, 'prodotto', 'prodotti')}`, null);
@@ -3305,7 +3324,9 @@ async function updatePrices(force) {
         const store = sb ? state.sbMarket : state.market;
         const old = store[k];
         // valori di un altro prodotto (x: TCGdex non aveva quello giusto): li rileggo sempre
-        if (!force && old && old.v === 2 && !old.x && Date.now() - new Date(old.at) < AUTO_H * 3600e3) { prog.done++; continue; }
+        // (e se ora c'è una Price Guide valida con questa carta ma il valore viene da TCGdex, lo rileggo dalla Price Guide)
+        const pidJ = sb ? sbPid(l) : l.p, toPg = old && old.src !== 'pg' && pgIsFresh() && pidJ && state.pg.p[pidJ];
+        if (!force && old && old.v === 2 && !old.x && !toPg && Date.now() - new Date(old.at) < AUTO_H * 3600e3) { prog.done++; continue; }
         const M = await readMarket(l, sb ? sbPid(l) : l.p);
         fetched++;
         const st2 = sb ? state.sbMarket : state.market;   // (lo stato può essere stato sostituito da un Annulla nel frattempo)

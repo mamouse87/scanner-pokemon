@@ -11,7 +11,7 @@ window.__csMain = async (csExt) => {
   // nuovo modello (dati di TCGdex): ogni variante speciale è un prodotto Cardmarket a parte → lettera S + numero prodotto (p),
   // con il nome (vl, es. "Reverse Poké Ball") e la sigla (vb, es. "PB") mandati dal gestionale
   const isVx = v => v === 'S';
-  const VER = '30/11 b';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
+  const VER = '4/12';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
   const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;   // "1 copia", "3 copie"
   // ---------- grafica comune dei riquadri (isolata dalla grafica di Cardmarket con lo Shadow DOM) ----------
   const CS_CSS = `
@@ -225,6 +225,8 @@ window.__csMain = async (csExt) => {
     let job = ls.get(EKEY, null);
     let done = ls.get(DKEY, {});
     if (job && done.__job !== job.name) { done = { __job: job.name }; ls.set(DKEY, done); }
+    // versioni prima del 4/12: le offerte da portare a 0 restavano "da togliere a mano"; ora le toglie lo script
+    Object.keys(done).forEach(k => { if (done[k] && typeof done[k] === 'object' && done[k].st === 'zero') delete done[k]; });
     let offers = ls.get(OKEY, null);           // {at, list:[…]} ultima lettura delle offerte
     // elenco nuovo dal gestionale: rileggo le offerte, quelle salvate possono essere vecchie
     if (job && !done.__read) { offers = null; done.__read = 1; ls.set(DKEY, done); }
@@ -327,7 +329,7 @@ window.__csMain = async (csExt) => {
         ${job && offers ? `
           <div><div class="stat"><span>Cambiate <b>${fatte.length}</b> di ${found.length}</span><span class="mut">${miss.length ? `${miss.length} non trovate su Cardmarket` : 'tutte trovate'}</span></div>
             <div class="bar"><i style="width:${pct}%"></i></div></div>
-          ${todo.length ? `<label class="sw"><input type="checkbox" id="oAuto" ${auto ? 'checked' : ''}><span><b>Conferma automatica</b><br><span class="mut">${isQ ? 'Lo script preme da solo il pulsante − o + della riga' : 'Lo script preme da solo "MODIFICA ARTICOLO"'}, una carta ogni 3 secondi. Senza spunta lo premi tu, carta per carta.</span></span></label>` : ''}
+          ${todo.length ? `<label class="sw"><input type="checkbox" id="oAuto" ${auto ? 'checked' : ''}><span><b>Conferma automatica</b><br><span class="mut">${isQ ? 'Lo script preme da solo il pulsante − o + della riga (le offerte che arrivano a 0 te le elenca prima di toglierle)' : 'Lo script preme da solo "MODIFICA ARTICOLO"'}, una carta ogni 3 secondi. Senza spunta lo premi tu, carta per carta.</span></span></label>` : ''}
           <div><div class="tabs"><button class="tab ${tab === 'todo' ? 'on' : ''}" data-t="todo">Da fare (${todo.length})</button><button class="tab ${tab === 'done' ? 'on' : ''}" data-t="done">Fatte (${fatte.length})</button><button class="tab ${tab === 'miss' ? 'on' : ''}" data-t="miss">Non trovate (${miss.length})</button></div>
             <div class="list">${listOf.length ? listOf.map(x => `<div class="li"><span class="c">${escH((x.it.code || '') + ' ' + x.it.u)}${isVx(x.it.v) ? ' <span class="rv" style="background:#d99a00">' + escH(x.it.vb || 'SP') + '</span>' : x.it.rev ? ' <span class="rv">R</span>' : ''}</span>
               <span class="n">${escH(x.it.n || x.o?.name || '')}</span>
@@ -564,10 +566,16 @@ window.__csMain = async (csExt) => {
     }
     async function qtyStep(x, auto) {
       const fr = await frameRow(x, !auto);
+      // da portare a 0 e la riga non c'è più in nessuna pagina della sua Edizione: l'offerta è già stata tolta
+      if (fr.err && x.tq === 0 && fr.err.startsWith('⚠ Non trovo la riga')) return 'ok';
       if (fr.err) return fail(fr.err);
       const { f, doc, row } = fr;
       const W = doc.defaultView;
-      const cnt = () => { const c = doc.querySelector(`#stockRow${x.o.id} .item-count`); return c ? +c.textContent.trim() : null; };
+      // (rileggo il documento ogni volta: dopo il − Cardmarket può ricaricare la pagina nel riquadro)
+      const D = () => { try { return f.contentDocument || doc; } catch (e) { return doc; } };
+      const cnt = () => { const c = D().querySelector(`#stockRow${x.o.id} .item-count`); return c ? +c.textContent.trim() : null; };
+      // a 0 copie l'offerta sparisce: pagina delle offerte caricata e la riga non c'è più
+      const gone = () => { const d2 = D(); try { return d2.readyState === 'complete' && /\/Stock\/Offers/.test(d2.location.href) && d2.body && d2.body.textContent.length > 2000 && !d2.getElementById('stockRow' + x.o.id); } catch (e) { return false; } };
       const cur = cnt();
       if (cur === x.tq) { f.remove(); return 'ok'; }
       if (cur == null) { f.remove(); return fail(`⚠ Non leggo le copie di ${x.o.name} nella riga. Mi fermo.`); }
@@ -581,12 +589,13 @@ window.__csMain = async (csExt) => {
       d.set.call(amt, String(Math.abs(diff)));
       amt.dispatchEvent(new W.Event('input', { bubbles: true })); amt.dispatchEvent(new W.Event('change', { bubbles: true }));
       amt.style.outline = '3px solid #ffcb05'; btn.style.outline = '3px solid #ffcb05';
-      const what = `${x.o.name}${isVx(x.it.v) ? ' ' + (x.it.vl || 'variante speciale') : x.it.rev ? ' Reverse' : ''}: copie ${cur} → ${x.tq} (${diff < 0 ? 'tolgo ' + -diff : 'aggiungo ' + diff})`;
+      const what = `${x.o.name}${isVx(x.it.v) ? ' ' + (x.it.vl || 'variante speciale') : x.it.rev ? ' Reverse' : ''}: copie ${cur} → ${x.tq} (${x.tq === 0 ? "tolgo l'offerta da Cardmarket" : diff < 0 ? 'tolgo ' + -diff : 'aggiungo ' + diff})`;
       if (auto) { prog(`${what} · confermo…`); await sleep(700); btn.click(); }
-      else prog(`👉 ${what} — nel riquadro con il bordo giallo premi il pulsante ${diff < 0 ? 'rosso −' : 'verde +'} evidenziato (premi ⏸ per saltarla).`);
+      else prog(`👉 ${what} — nel riquadro con il bordo giallo premi il pulsante ${diff < 0 ? 'rosso −' : 'verde +'} evidenziato${x.tq === 0 ? " (l'offerta sparisce da Cardmarket)" : ''} (premi ⏸ per saltarla).`);
       let res = null;
       for (let t = 0; t < (auto ? 20000 : 30 * 60 * 1000); t += 300) {
         await sleep(300);
+        if (x.tq === 0 && gone()) { res = 'ok'; break; }
         const n = cnt();
         if (n === x.tq) { res = 'ok'; break; }
         if (n != null && n !== cur) { res = fail(`⚠ ${x.o.name}: ora le copie sono ${n}, non ${x.tq}. Controlla la riga. Mi fermo.`); break; }
@@ -688,11 +697,19 @@ window.__csMain = async (csExt) => {
       if (offers.list.some(o => !o.fx)) { await readAll(); if (!offers) return; }
       running = true; stopReq = false; stopHard = false; render();
       const auto = !!$o('oAuto')?.checked;
+      // offerte che arrivano a 0 copie: spariscono da Cardmarket. Con la conferma automatica le elenco e chiedo prima di cominciare
+      const zs = matchAll().filter(x => x.o && x.tq === 0 && x.st !== 'ok' && x.st !== 'same');
+      let zOk = true;
+      if (auto && zs.length) {
+        const nm = zs.map(x => `• ${x.it.code || ''} ${x.it.u}${x.it.rev ? ' R' : ''} ${x.o.name}`);
+        zOk = confirm(`Con "Conferma automatica" ${zs.length === 1 ? "questa offerta arriva a 0 copie e SPARISCE" : `queste ${zs.length} offerte arrivano a 0 copie e SPARISCONO`} da Cardmarket:\n\n` +
+          nm.slice(0, 40).join('\n') + (nm.length > 40 ? `\n… e altre ${nm.length - 40}` : '') + `\n\nOK = le tolgo · Annulla = cambio solo le altre quantità`);
+      }
       for (const x of matchAll()) {
         if (stopReq) break;
         if (!x.o || x.st === 'ok' || x.st === 'same' || x.st === 'zero') continue;
         const key = x.it.k + '#' + x.o.id;
-        if (x.tq === 0) { done[key] = { st: 'zero', tq: 0 }; ls.set(DKEY, done); render(); continue; }   // a 0 copie: la togli tu
+        if (x.tq === 0 && !zOk) continue;
         // copie: il riquadro "Modifica" non le cambia (la sua Quantità dice a quante copie applicare le modifiche);
         // si usano i pulsanti − / + della riga ("Rimuovi/Aggiungi articolo/i") con il numero di copie accanto
         if (x.tq != null && x.it.price == null) {
@@ -718,7 +735,7 @@ window.__csMain = async (csExt) => {
       running = false; render();
       const left = matchAll().filter(x => x.o && x.st !== 'ok' && x.st !== 'same' && x.st !== 'zero').length;
       const zero = matchAll().filter(x => x.st === 'zero');
-      prog(left ? (lastErr ? `⚠ ${lastErr}` : `Fermo. Mancano ${pl(left, 'offerta', 'offerte')}: premi ▶ per continuare.`) : `Finito ✓${zero.length ? ` Togli tu da Cardmarket ${zero.length === 1 ? "l'offerta che va" : 'le ' + zero.length + ' offerte che vanno'} a 0 copie (${zero.map(x => x.o.name).join(', ')}).` : ''} Ogni carta è stata ricontrollata su Cardmarket: premi "📤 Invia al gestionale".`);
+      prog(left ? (lastErr ? `⚠ ${lastErr}` : `Fermo. ${left === 1 ? 'Manca' : 'Mancano'} ${pl(left, 'offerta', 'offerte')}: premi ▶ per continuare.`) : `Finito ✓${zero.length ? ` Togli tu da Cardmarket ${zero.length === 1 ? "l'offerta che va" : 'le ' + zero.length + ' offerte che vanno'} a 0 copie (${zero.map(x => x.o.name).join(', ')}).` : ''} Ogni carta è stata ricontrollata su Cardmarket: premi "📤 Invia al gestionale".`);
     }
 
     // ---- verifica: rilegge le offerte e controlla i prezzi ----
@@ -748,13 +765,14 @@ window.__csMain = async (csExt) => {
       matchAll().forEach(x => {
         if (!x.o || (x.st !== 'ok' && x.st !== 'same' && x.st !== 'zero') || seen.has(x.it.k)) return;
         seen.add(x.it.k);
-        res.push({ k: x.it.k, qt: x.it.qt ?? null, zero: matchAll().some(y => y.it.k === x.it.k && y.st === 'zero') ? 1 : 0, price: x.it.price, b: x.it.b, o: x.it.o, ref: x.it.ref, at: (done[x.it.k + '#' + x.o.id] || {}).at || new Date().toISOString() });
+        const zo = x.it.qt === 0 ? matchAll().filter(y => y.it.k === x.it.k && y.o && y.st === 'ok').map(y => ({ code: y.o.code, num: y.o.num, rev: y.o.rev, lang: y.o.lang })) : null;
+        res.push({ k: x.it.k, qt: x.it.qt ?? null, zo, zero: matchAll().some(y => y.it.k === x.it.k && y.st === 'zero') ? 1 : 0, price: x.it.price, b: x.it.b, o: x.it.o, ref: x.it.ref, at: (done[x.it.k + '#' + x.o.id] || {}).at || new Date().toISOString() });
       });
       if (job.fromCheck) {
         // controllo + correzione: mando il controllo (offerte già con le copie corrette) e l'elenco delle correzioni
         ls.set(OKEY, offers);
         check = job.fromCheck;
-        const fixed = res.filter(r => r.qt != null).map(r => ({ k: r.k, qt: r.qt, from: (job.items.find(i => i.k === r.k) || {}).from, zero: r.zero }));
+        const fixed = res.filter(r => r.qt != null).map(r => ({ k: r.k, qt: r.qt, from: (job.items.find(i => i.k === r.k) || {}).from, zero: r.zero, zo: r.zo }));
         sendCheck(fixed);
         done.__sent = 1; ls.set(DKEY, done);
         job.done = 1; ls.set(EKEY, null); job = null;

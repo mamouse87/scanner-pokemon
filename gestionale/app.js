@@ -1121,7 +1121,10 @@ function chkAfterFix(res) {
   const diffs = chkDiffs();
   res.forEach(r => {
     if (r.price != null) diffs.filter(x => x.k === r.k && (x.type === 'price' || x.type === 'multi')).forEach(d => d.os.forEach(o => { o.price = r2(r.price); }));
-    if (r.zero || r.qt == null) return;              // offerte da togliere a mano: restano finché non rifai il controllo
+    // offerte tolte da Cardmarket dallo script (arrivate a 0): via dall'elenco letto, così spariscono da "Solo su Cardmarket"
+    if (r.qt === 0 && Array.isArray(r.zo)) r.zo.forEach(z => chk.list.forEach(o => {
+      if ((o.code || '') === (z.code || '') && norm(o.num) === norm(z.num) && !!o.rev === !!z.rev && (o.lang || 'it') === (z.lang || 'it')) o.q = 0; }));
+    if (r.zero || r.qt == null) return;              // (versioni vecchie dello script: offerte da togliere a mano)
     const d = diffs.find(x => x.type === 'qty' && x.k === r.k);
     if (!d) return;
     let rem = Math.max(0, r.qt);
@@ -1257,8 +1260,8 @@ function renderChk() {
   const todoBox = todo.length ? `<div class="todo"><h3>🧾 Da sistemare su Cardmarket (${todo.length})</h3>
     <p class="small" style="margin:0 0 8px">Ordini a mano: nel gestionale le copie sono già uscite, su Cardmarket vanno abbassate. Il riquadro sparisce quando lo script rimanda le quantità corrette.</p>
     ${todo.map((td, i) => `<div class="tdr"><span><b>${fmtDT(td.at)}</b> · ${esc(td.why)}<br><span class="small">${td.rows.map(r => `${esc(setCode(r.l))}${esc(r.l.u)}${r.l.rev ? ' R' : ''} ${esc(info(r.l).name || '')} ${r.l.q} → ${r.qt}`).join(' · ')}</span>
-      ${td.manual ? '<br><span class="small" style="color:var(--var)"><b>Offerte da portare a 0: toglile a mano su Cardmarket</b>, poi premi Fatto.</span>' : td.sent ? `<br><span class="small">Elenco preparato ${esc(td.name)}: se lo script non l'ha ancora eseguito, aprilo di nuovo.</span>` : ''}</span>
-      <span class="row">${td.manual ? '' : `<button class="sm pri" data-tr="${i}">Apri su Cardmarket</button>`}<button class="sm" data-td="${i}" title="Tolgo il promemoria: le copie su Cardmarket le hai già sistemate">✔ Fatto</button></span></div>`).join('')}</div>` : '';
+      ${td.sent ? `<br><span class="small">Elenco preparato ${esc(td.name)}: se lo script non l'ha ancora eseguito, aprilo di nuovo.</span>` : ''}</span>
+      <span class="row"><button class="sm pri" data-tr="${i}">Apri su Cardmarket</button><button class="sm" data-td="${i}" title="Tolgo il promemoria: le copie su Cardmarket le hai già sistemate">✔ Fatto</button></span></div>`).join('')}</div>` : '';
   $('main').innerHTML = `<div class="sethead"><div><h2>Controllo con Cardmarket</h2>
     <div class="sub">Confronta le carte in vendita nel gestionale con le offerte lette sul tuo negozio. "Usa…" corregge il gestionale; "Correggi su Cardmarket" fa cambiare le copie su Cardmarket dallo script.</div></div>
     <button class="pri" id="kNew">🔎 ${chk ? 'Nuovo controllo' : 'Controlla adesso'}</button></div>
@@ -3701,8 +3704,10 @@ function importEditFromHash() {
   if (d.type === 'qty') {
     // quantità corrette su Cardmarket: il gestionale aveva già quelle giuste, registro e basta
     const txtQ = {}, zero = [];
-    (d.res || []).forEach(r => { const L = state.listings[r.k]; const set = L ? (L.expName || state.cm[L.exp]?.name || '') : '';
-      (txtQ[set] = txtQ[set] || []).push(`${L ? cardTxt(L) : r.k} → ${pl(r.qt, 'copia', 'copie')}${r.zero ? ' (offerta da togliere a mano)' : ''}`); if (r.zero) zero.push(L ? cardTxt(L) : r.k); });
+    // (carte arrivate a 0: non sono più in vendita, i dati li prendo dal promemoria dell'ordine a mano)
+    const todoL = k => ((state.cmTodo || []).flatMap(t => t.rows).find(r => r.k === k) || {}).l;
+    (d.res || []).forEach(r => { const L = state.listings[r.k] || todoL(r.k); const set = L ? (L.expName || state.cm[L.exp]?.name || '') : '';
+      (txtQ[set] = txtQ[set] || []).push(`${L ? cardTxt(L) : r.k} → ${pl(r.qt, 'copia', 'copie')}${r.zero ? ' (offerta da togliere a mano)' : r.qt === 0 ? ' (offerta tolta da Cardmarket)' : ''}`); if (r.zero) zero.push(L ? cardTxt(L) : r.k); });
     Object.entries(txtQ).forEach(([set, a]) => logOp('quantita', set, `Quantità corrette su Cardmarket (script, ${d.name || ''}): ${a.join(', ')}`, null));
     chkAfterFix(d.res || []);
     (state.cmTodo || []).filter(td => td.name && td.name === d.name).forEach(td => {

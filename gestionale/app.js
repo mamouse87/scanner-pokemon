@@ -813,6 +813,7 @@ function renderTabs() {
   document.querySelector('.wrap').style.setProperty('--tabc', TABC[cur] || TABC.cards);
 }
 function goTab(id) {
+  if (typeof tipHide === 'function') tipHide();
   // piccolo effetto "pagina che cambia"
   const m = $('main'); m.classList.remove('pgin'); void m.offsetWidth; m.classList.add('pgin');
   if (id === 'cards') selected = lastSet && !lastSet.startsWith('__') ? lastSet : (Object.keys(listingsBySet())[0] || Object.values(state.standby || {})[0]?.s || null);
@@ -2751,12 +2752,38 @@ async function pdfOrder(o) {
   }
   doc.save(`Spedizione_${o.id || dayKey(o.date)}_copia.pdf`);
 }
+/** anteprima della foto di una carta venduta (Vendite → ordini): TCGdex, poi l'immagine di Cardmarket, poi Limitless */
+let tipTok = 0;
+async function soldTip(el, ev) {
+  const s = state.sold[+el.dataset.si]; if (!s) return;
+  let tip = $('imgTip'); if (!tip) { tip = document.createElement('div'); tip.id = 'imgTip'; document.body.appendChild(tip); }
+  const tok = ++tipTok;
+  const lab = `<div class="cap">${esc(s.num)} ${esc(s.name)}${s.vp ? ' · ' + esc(s.vl || 'speciale') : s.rev ? ' · Reverse' : ''}<br><span>${esc(setOf(s))}</span></div>`;
+  tip.innerHTML = '<div class="ph">…</div>' + lab; tip.classList.add('on'); tipMove(ev);
+  const cmc = s.exp && s.p ? state.cm[s.exp]?.cards?.[s.p] : null;
+  let c = null;
+  if (s.vs && !String(s.vs).startsWith('cm:')) for (const pre of ['', '@en']) {
+    try { const S = tcgCached(pre + '/sets/' + encodeURIComponent(s.vs)) || await tcg(pre + '/sets/' + encodeURIComponent(s.vs)); c = (S?.cards || []).find(x => norm(x.localId) === norm(s.num)); } catch (e) {}
+    if (c?.image) break;
+  }
+  if (tok !== tipTok) return;   // il mouse è già andato altrove
+  let srcs = imgSrcs(c?.image, cmc, s.num);
+  if (s.vp && cmc?.i) srcs = [cmc.i, ...srcs.filter(x => x !== cmc.i)];   // varianti speciali: prima la foto di Cardmarket di quella versione
+  tip.innerHTML = (srcs.length ? imgTag(srcs) : '<div class="ph">Foto non disponibile</div>') + lab;
+}
+function tipMove(ev) {
+  const tip = $('imgTip'); if (!tip || !ev) return;
+  const w = 230, h = 360, x = ev.clientX + 18 + w > innerWidth ? ev.clientX - w - 18 : ev.clientX + 18;
+  tip.style.left = Math.max(6, x) + 'px'; tip.style.top = Math.max(6, Math.min(ev.clientY - 40, innerHeight - h - 6)) + 'px';
+}
+function tipHide() { tipTok++; $('imgTip')?.classList.remove('on'); }
 /** carte preparate di un ordine: "3 di 12", o "✓ tutte" */
 function prepTxt(o) {
   const n = o.lines.filter(s => s.prep).length, t = o.lines.length;
   return n === t ? '<span class="prepok">✓ tutte</span>' : n ? `<span class="prepw">${n} di ${t}</span>` : `<span class="small">0 di ${t}</span>`;
 }
 function renderSales() {
+  tipHide();
   // vendite registrate prima che salvassi il numero d'ordine: lo ricavo dal riferimento "Ordine #…"
   state.sold.forEach(x => { if (!x.order) { const m = String(x.file || '').match(/Ordine #(\d+)/); if (m) x.order = m[1]; } });
   const [a, b] = periodRange();
@@ -2836,7 +2863,9 @@ function renderSales() {
         <td>${esc(o.buyer) || '<span class="small">—</span>'}</td><td>${o.q}</td><td><b>${eur(o.v)}</b></td>
         <td data-pc="${esc(o.k)}">${prepTxt(o)}</td>
         <td style="text-align:right"><button class="sm" data-pdf="${esc(o.k)}" title="Copia personale dell'ordine in PDF, creata dal gestionale">📄 PDF</button></td></tr>
-        <tr class="det hide" data-d="${esc(o.k)}"><td colspan="8"><table>${o.lines.map(s => `<tr class="${s.prep ? 'prep' : ''}"><td class="pck"><input type="checkbox" data-prep="${s.i}" ${s.prep ? 'checked' : ''} title="Spunta quando hai preparato questa carta"></td><td>${s.q}×</td><td>${esc(s.num)} ${esc(s.name)}${s.vp ? ` <b style="color:var(--rev)">${esc(s.vl || 'speciale')}</b>` : s.rev ? ' <b style="color:var(--rev)">R</b>' : ''}</td>
+        <tr class="det hide" data-d="${esc(o.k)}"><td colspan="8"><table>
+          <tr class="pall"><td class="pck"><input type="checkbox" data-pall="${esc(o.k)}" ${o.lines.every(s => s.prep) ? 'checked' : ''} title="Spunta o togli la spunta a tutte le carte dell'ordine"></td><td colspan="6"><label data-pall-l="${esc(o.k)}">${o.lines.every(s => s.prep) ? 'Togli la spunta a tutte' : 'Segna tutte come preparate'}</label></td></tr>
+          ${o.lines.map(s => `<tr class="${s.prep ? 'prep' : ''}"><td class="pck"><input type="checkbox" data-prep="${s.i}" ${s.prep ? 'checked' : ''} title="Spunta quando hai preparato questa carta"></td><td>${s.q}×</td><td><span class="pimg" data-si="${s.i}">${esc(s.num)} ${esc(s.name)}</span>${s.vp ? ` <b style="color:var(--rev)">${esc(s.vl || 'speciale')}</b>` : s.rev ? ' <b style="color:var(--rev)">R</b>' : ''}</td>
           <td>${esc(setOf(s))}</td><td>${eur(s.price)}</td><td>${s.listed ? Math.round((new Date(s.date) - new Date(s.listed)) / DAY) + ' gg in vendita' : ''}</td>
           <td><button class="sm" data-undo="${s.i}">annulla vendita</button></td></tr>`).join('')}</table></td></tr>`).join('')}</table></div>
   </div>`}`;
@@ -2850,18 +2879,32 @@ function renderSales() {
   $('fQ').oninput = () => { salesF.q = $('fQ').value; clearTimeout(renderSales.t); renderSales.t = setTimeout(() => { renderSales(); const q = $('fQ'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }, 300); };
   document.querySelectorAll('[data-pdf]').forEach(bt => bt.onclick = e => { e.stopPropagation(); pdfOrder(orders[bt.dataset.pdf]); });
   // casella "preparata": resta salvata nella vendita (anche nel backup) e finisce nel PDF
+  const prepSync = k => {   // conteggio sulla riga dell'ordine e casella "tutte"
+    const o = orders[k]; if (!o) return;
+    const td = document.querySelector(`[data-pc="${CSS.escape(k)}"]`); if (td) td.innerHTML = prepTxt(o);
+    const all = document.querySelector(`[data-pall="${CSS.escape(k)}"]`), n = o.lines.filter(x => x.prep).length;
+    if (all) { all.checked = n === o.lines.length; all.indeterminate = n > 0 && n < o.lines.length; }
+    const lb = document.querySelector(`[data-pall-l="${CSS.escape(k)}"]`); if (lb) lb.textContent = n === o.lines.length ? 'Togli la spunta a tutte' : 'Segna tutte come preparate';
+  };
+  const prepSet = (k, i, on) => {
+    const s = state.sold[i]; if (!s) return;
+    if (on) s.prep = 1; else delete s.prep;
+    (orders[k]?.lines || []).forEach(x => { if (x.i === i) x.prep = s.prep; });   // (le righe dell'ordine sono copie)
+    const cb = document.querySelector(`[data-prep="${i}"]`); if (cb) { cb.checked = on; cb.closest('tr').classList.toggle('prep', on); }
+  };
   document.querySelectorAll('[data-prep]').forEach(cb => {
     cb.onclick = e => e.stopPropagation();
-    cb.onchange = () => {
-      const s = state.sold[+cb.dataset.prep]; if (!s) return;
-      if (cb.checked) s.prep = 1; else delete s.prep;
-      cb.closest('tr').classList.toggle('prep', cb.checked);
-      const k = cb.closest('tr.det').dataset.d, td = document.querySelector(`[data-pc="${CSS.escape(k)}"]`);
-      (orders[k]?.lines || []).forEach(x => { if (x.i === +cb.dataset.prep) x.prep = s.prep; });   // (le righe dell'ordine sono copie)
-      if (td && orders[k]) td.innerHTML = prepTxt(orders[k]);
-      save();
-    };
+    cb.onchange = () => { const k = cb.closest('tr.det').dataset.d; prepSet(k, +cb.dataset.prep, cb.checked); prepSync(k); save(); };
   });
+  document.querySelectorAll('[data-pall]').forEach(cb => {
+    const k = cb.dataset.pall, o = orders[k];
+    if (o) { const n = o.lines.filter(x => x.prep).length; cb.indeterminate = n > 0 && n < o.lines.length; }
+    cb.onclick = e => e.stopPropagation();
+    cb.onchange = () => { (orders[k]?.lines || []).forEach(x => prepSet(k, x.i, cb.checked)); prepSync(k); save(); };
+  });
+  document.querySelectorAll('[data-pall-l]').forEach(lb => lb.onclick = () => { const cb = document.querySelector(`[data-pall="${CSS.escape(lb.dataset.pallL)}"]`); cb.checked = !cb.checked; cb.onchange(); });
+  // passando sopra al nome: foto della carta in un riquadro che segue il mouse
+  document.querySelectorAll('.pimg[data-si]').forEach(el => { el.onmouseenter = e => soldTip(el, e); el.onmousemove = tipMove; el.onmouseleave = tipHide; });
   document.querySelectorAll('tr.ord').forEach(tr => tr.onclick = () => document.querySelector(`tr[data-d="${CSS.escape(tr.dataset.o)}"]`).classList.toggle('hide'));
   document.querySelectorAll('[data-undo]').forEach(bt => bt.onclick = e => {
     e.stopPropagation();

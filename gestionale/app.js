@@ -2682,10 +2682,16 @@ async function pdfOrder(o) {
   try { JsPDF = await pdfLib(); } catch (e) { alert('Non riesco a creare il PDF (serve internet): ' + e.message); return; }
   const D = (o.id && (state.orders || {})[o.id]) || {};
   const full = !!(D.items && D.items.length);
-  const codeOf = s => state.cm[s.exp]?.cards?.[s.p]?.c || '';
+  const codeOf = s => setCode({ exp: s.exp, p: s.p, expName: s.expName }) || '';
+  // riga del PDF → vendita registrata (per la sigla del set degli ordini a mano e per la casella "preparata")
+  // (stesso numero e nome: la variante speciale si riconosce dal commento, che è il suo nome, es. "Reverse Poké Ball")
+  const lineOf = r => { const c = o.lines.filter(s => norm(s.num) === norm(r.num) && s.name === r.name);
+    const vs = r.com && r.com !== 'Reverse Holo' ? c.find(s => s.vp && (s.vl || '') === r.com) : null;
+    return vs || c.find(s => !s.vp && !!s.rev === !!r.rev) || c[0]; };
   const rows = full
-    ? D.items.map(it => ({ q: it.qty, name: it.name, num: it.num, lang: (it.lang || '').toUpperCase(), cond: it.cond || '', code: it.code || '', rar: it.rar || '', com: it.com || (it.rev && !/reverse/i.test(it.com || '') ? 'Reverse Holo' : ''), price: it.price }))
-    : o.lines.map(s => ({ q: s.q, name: s.name, num: s.num, lang: (s.lang || '').toUpperCase(), cond: '', code: codeOf(s) || setOf(s), rar: '', com: s.rev ? 'Reverse Holo' : '', price: s.price }));
+    ? D.items.map(it => ({ q: it.qty, name: it.name, num: it.num, rev: !!it.rev, lang: (it.lang || '').toUpperCase(), cond: it.cond || '', code: it.code || '', rar: it.rar || '', com: it.com || (it.rev && !/reverse/i.test(it.com || '') ? 'Reverse Holo' : ''), price: it.price }))
+    : o.lines.map(s => ({ q: s.q, name: s.name, num: s.num, rev: !!s.rev, lang: (s.lang || '').toUpperCase(), cond: '', code: codeOf(s) || setOf(s), rar: '', com: s.rev ? 'Reverse Holo' : '', price: s.price }));
+  rows.forEach(r => { const s = lineOf(r); if (!r.code && s) r.code = codeOf(s); r.prep = !!(s && (state.sold[s.i] || s).prep); });
   const X = D.x || {}, nArt = X.n || rows.reduce((a, r) => a + r.q, 0);
   const val = X.val != null ? X.val : rows.reduce((a, r) => a + (r.price || 0) * r.q, 0);
   const grand = X.tot != null ? X.tot : val + (X.ship || 0);
@@ -2720,10 +2726,17 @@ async function pdfOrder(o) {
     startY: y + 8, margin: { left: 14, right: 14 }, theme: 'plain',
     styles: { fontSize: 8.8, cellPadding: { top: 1.8, bottom: 1.8, left: 1.6, right: 1.6 }, textColor: ink, lineColor: [227, 231, 238], lineWidth: { bottom: 0.2 } },
     headStyles: { fillColor: [243, 245, 248], textColor: mut, fontStyle: 'bold', fontSize: 7.8 },
-    head: [['Qtà', 'Carta', 'N°', 'Lingua', 'Cond.', 'Set', 'Rarità', 'Commento', 'Prezzo']].map(r => r.map(pdfT)),
-    body: rows.map(r => [r.q, r.name, r.num, r.lang, r.cond, r.code, r.rar, r.com, eurP(r.price)].map(v => pdfT(String(v ?? '')))),
-    columnStyles: { 0: { halign: 'right', cellWidth: 9 }, 1: { fontStyle: 'bold' }, 2: { cellWidth: 11 }, 3: { halign: 'center', cellWidth: 13 }, 4: { halign: 'center', cellWidth: 12 }, 5: { cellWidth: 12 }, 6: { cellWidth: 14 }, 8: { halign: 'right', cellWidth: 18 } },
-    didParseCell: d => { if (d.section === 'body' && d.column.index === 7 && /reverse/i.test(rows[d.row.index].com)) d.cell.styles.textColor = [124, 77, 204]; }
+    head: [['', 'Qtà', 'Carta', 'N°', 'Lingua', 'Cond.', 'Set', 'Rarità', 'Commento', 'Prezzo']].map(r => r.map(pdfT)),
+    body: rows.map(r => ['', r.q, r.name, r.num, r.lang, r.cond, r.code, r.rar, r.com, eurP(r.price)].map(v => pdfT(String(v ?? '')))),
+    columnStyles: { 0: { cellWidth: 7 }, 1: { halign: 'right', cellWidth: 9 }, 2: { fontStyle: 'bold' }, 3: { cellWidth: 11 }, 4: { halign: 'center', cellWidth: 13 }, 5: { halign: 'center', cellWidth: 12 }, 6: { cellWidth: 13 }, 7: { cellWidth: 14 }, 9: { halign: 'right', cellWidth: 18 } },
+    didParseCell: d => { if (d.section === 'body' && d.column.index === 8 && /reverse/i.test(rows[d.row.index].com)) d.cell.styles.textColor = [124, 77, 204]; },
+    // casella da spuntare: piena con il segno se nel gestionale la carta è già segnata come preparata
+    didDrawCell: d => {
+      if (d.section !== 'body' || d.column.index !== 0) return;
+      const sz = 3.4, x = d.cell.x + (d.cell.width - sz) / 2, y0 = d.cell.y + (d.cell.height - sz) / 2;
+      doc.setLineWidth(0.3); doc.setDrawColor(...mut); doc.rect(x, y0, sz, sz);
+      if (rows[d.row.index].prep) { doc.setDrawColor(22, 130, 72); doc.setLineWidth(0.55); doc.line(x + 0.7, y0 + 1.8, x + 1.45, y0 + 2.6); doc.line(x + 1.45, y0 + 2.6, x + 2.8, y0 + 0.8); }
+    }
   });
   if (!full) {
     let ty = doc.lastAutoTable.finalY + 6; if (ty > H - 30) { doc.addPage(); ty = 20; }
@@ -2737,6 +2750,11 @@ async function pdfOrder(o) {
     doc.text(`${i}/${n}`, W - 14, H - 10, { align: 'right' });
   }
   doc.save(`Spedizione_${o.id || dayKey(o.date)}_copia.pdf`);
+}
+/** carte preparate di un ordine: "3 di 12", o "✓ tutte" */
+function prepTxt(o) {
+  const n = o.lines.filter(s => s.prep).length, t = o.lines.length;
+  return n === t ? '<span class="prepok">✓ tutte</span>' : n ? `<span class="prepw">${n} di ${t}</span>` : `<span class="small">0 di ${t}</span>`;
 }
 function renderSales() {
   // vendite registrate prima che salvassi il numero d'ordine: lo ricavo dal riferimento "Ordine #…"
@@ -2813,11 +2831,12 @@ function renderSales() {
     <div class="panel"><h3>Carte più vendute</h3>${bars(byCard, v => pl(v, 'copia', 'copie'))}</div>
     <div class="panel"><h3>Migliori acquirenti</h3>${byBuyer.length ? bars(byBuyer, eur) : '<p class="small">Gli acquirenti arrivano dagli ordini Cardmarket caricati.</p>'}</div>
     <div class="panel wide"><h3>Ordini (${olist.length})</h3>
-      <table class="otable"><tr><th>Data</th><th>Ordine</th><th>Canale</th><th>Acquirente</th><th>Copie</th><th>Totale</th><th></th></tr>
+      <table class="otable"><tr><th>Data</th><th>Ordine</th><th>Canale</th><th>Acquirente</th><th>Copie</th><th>Totale</th><th>Preparate</th><th></th></tr>
       ${olist.map(o => `<tr class="ord" data-o="${esc(o.k)}"><td>${fmtD(o.date)}</td><td>${o.id ? '#' + esc(o.id) : '<span class="small">vendite a mano</span>'}</td><td>${chTag(o.ch)}</td>
         <td>${esc(o.buyer) || '<span class="small">—</span>'}</td><td>${o.q}</td><td><b>${eur(o.v)}</b></td>
+        <td data-pc="${esc(o.k)}">${prepTxt(o)}</td>
         <td style="text-align:right"><button class="sm" data-pdf="${esc(o.k)}" title="Copia personale dell'ordine in PDF, creata dal gestionale">📄 PDF</button></td></tr>
-        <tr class="det hide" data-d="${esc(o.k)}"><td colspan="7"><table>${o.lines.map(s => `<tr><td>${s.q}×</td><td>${esc(s.num)} ${esc(s.name)}${s.rev ? ' <b style="color:var(--rev)">R</b>' : ''}</td>
+        <tr class="det hide" data-d="${esc(o.k)}"><td colspan="8"><table>${o.lines.map(s => `<tr class="${s.prep ? 'prep' : ''}"><td class="pck"><input type="checkbox" data-prep="${s.i}" ${s.prep ? 'checked' : ''} title="Spunta quando hai preparato questa carta"></td><td>${s.q}×</td><td>${esc(s.num)} ${esc(s.name)}${s.vp ? ` <b style="color:var(--rev)">${esc(s.vl || 'speciale')}</b>` : s.rev ? ' <b style="color:var(--rev)">R</b>' : ''}</td>
           <td>${esc(setOf(s))}</td><td>${eur(s.price)}</td><td>${s.listed ? Math.round((new Date(s.date) - new Date(s.listed)) / DAY) + ' gg in vendita' : ''}</td>
           <td><button class="sm" data-undo="${s.i}">annulla vendita</button></td></tr>`).join('')}</table></td></tr>`).join('')}</table></div>
   </div>`}`;
@@ -2830,6 +2849,19 @@ function renderSales() {
   $('fSetS').onchange = () => { salesF.set = $('fSetS').value; renderSales(); };
   $('fQ').oninput = () => { salesF.q = $('fQ').value; clearTimeout(renderSales.t); renderSales.t = setTimeout(() => { renderSales(); const q = $('fQ'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }, 300); };
   document.querySelectorAll('[data-pdf]').forEach(bt => bt.onclick = e => { e.stopPropagation(); pdfOrder(orders[bt.dataset.pdf]); });
+  // casella "preparata": resta salvata nella vendita (anche nel backup) e finisce nel PDF
+  document.querySelectorAll('[data-prep]').forEach(cb => {
+    cb.onclick = e => e.stopPropagation();
+    cb.onchange = () => {
+      const s = state.sold[+cb.dataset.prep]; if (!s) return;
+      if (cb.checked) s.prep = 1; else delete s.prep;
+      cb.closest('tr').classList.toggle('prep', cb.checked);
+      const k = cb.closest('tr.det').dataset.d, td = document.querySelector(`[data-pc="${CSS.escape(k)}"]`);
+      (orders[k]?.lines || []).forEach(x => { if (x.i === +cb.dataset.prep) x.prep = s.prep; });   // (le righe dell'ordine sono copie)
+      if (td && orders[k]) td.innerHTML = prepTxt(orders[k]);
+      save();
+    };
+  });
   document.querySelectorAll('tr.ord').forEach(tr => tr.onclick = () => document.querySelector(`tr[data-d="${CSS.escape(tr.dataset.o)}"]`).classList.toggle('hide'));
   document.querySelectorAll('[data-undo]').forEach(bt => bt.onclick = e => {
     e.stopPropagation();

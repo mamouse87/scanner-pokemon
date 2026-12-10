@@ -11,7 +11,7 @@ window.__csMain = async (csExt) => {
   // nuovo modello (dati di TCGdex): ogni variante speciale è un prodotto Cardmarket a parte → lettera S + numero prodotto (p),
   // con il nome (vl, es. "Reverse Poké Ball") e la sigla (vb, es. "PB") mandati dal gestionale
   const isVx = v => v === 'S';
-  const VER = '10/12';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
+  const VER = '10/12 b';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
   const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;   // "1 copia", "3 copie"
   // ---------- grafica comune dei riquadri (isolata dalla grafica di Cardmarket con lo Shadow DOM) ----------
   const CS_CSS = `
@@ -262,7 +262,8 @@ window.__csMain = async (csExt) => {
       let L = null; try { L = JSON.parse(localStorage.getItem('cs_check_fix')); } catch (e) {}
       if (!Array.isArray(L) || !L.length || ls.get('cs_check_fixfor', 0) === check) return;
       ls.set('cs_check_fixfor', check);
-      const items = L.map(([k, code, exp, u, n, rev, lang, q]) => ({ k, code, exp, u, n, rev: !!rev, lang: lang || 'it', q, qt: q, old: null, price: null }));
+      // (sl = indirizzo del prodotto: distingue carte con lo stesso numero, es. Pikachu TEF 051 normale e con timbro; sp = variante speciale)
+      const items = L.map(([k, code, exp, u, n, rev, lang, q, sl, sp]) => Object.assign({ k, code, exp, u, n, rev: !!rev, lang: lang || 'it', q, qt: q, old: null, price: null }, sl ? { sl } : {}, sp ? { v: 'S' } : {}));
       const keep = job, keepDone = done;
       job = { items }; done = {};
       const m = matchAll();
@@ -393,7 +394,7 @@ window.__csMain = async (csExt) => {
     // legge le pagine di un elenco di offerte; Cardmarket ne mostra al massimo 300 ("300+ Risultati", 15 pagine):
     // capped = c'erano altre offerte non mostrate. probe = mi fermo alla prima pagina se è così
     async function readPages(over, label, probe) {
-      const list = []; let page = 1, pages = 1, capped = false, doc0 = null;
+      const list = []; let page = 1, pages = 1, capped = false, doc0 = null, total = 0;
       do {
         prog(`Leggo ${label}: pagina ${page} di ${pages}${capped ? '+' : ''}…`);
         const r = await fetch(`/it/Pokemon/Stock/Offers/Singles?${filterQs(Object.assign({}, over, { site: page }))}`, { credentials: 'include', cache: 'no-store' });
@@ -408,13 +409,28 @@ window.__csMain = async (csExt) => {
         const pm = tx.match(/Pagina\s+\d+\s+di\s+(\d+)\s*(\+?)/i);
         if (pm) { pages = +pm[1]; capped = capped || !!pm[2]; }
         if (/300\s*\+\s*Risultati/i.test(tx) || /pi[uù] di 300/i.test(tx)) capped = true;
+        const tm = !capped && tx.match(/(\d+)\s+Risultati/i); if (tm) total = +tm[1];
         list.push(...rows);
         if (probe && capped) return { list, capped, doc: doc0 };
         page++;
         await sleep(700);
         if (!rows.length) break;
       } while (page <= pages && page < 200);
-      return { list, capped, doc: doc0 };
+      // Cardmarket ordina per nome: con più offerte dello stesso nome (es. Tromba di Vetro ASC 189 e ASC 260) l'ordine
+      // cambia da una pagina all'altra e un'offerta può comparire due volte e un'altra mai. Se ne mancano rileggo (al massimo 2 volte)
+      const ids = new Set(list.map(o => o.id));
+      for (let round = 1; !capped && total && ids.size < total && round <= 2 && pages > 1; round++) {
+        for (let pg = 1; pg <= pages; pg++) {
+          prog(`Leggo ${label}: ${total - ids.size === 1 ? 'manca 1 offerta' : `mancano ${total - ids.size} offerte`}, rileggo (pagina ${pg} di ${pages})…`);
+          const r = await fetch(`/it/Pokemon/Stock/Offers/Singles?${filterQs(Object.assign({}, over, { site: pg }))}`, { credentials: 'include', cache: 'no-store' });
+          if (!r.ok) break;
+          const rows = parseRows(new DOMParser().parseFromString(await r.text(), 'text/html'), over.isReverseHolo === 'Y');
+          rows.forEach(o => { o.fx = { e: over.idExpansion || '0', r: over.isReverseHolo || '0', s: pg }; if (!ids.has(o.id)) { ids.add(o.id); list.push(o); } });
+          await sleep(700);
+          if (ids.size >= total) break;
+        }
+      }
+      return { list, capped, doc: doc0, short: !capped && total && ids.size < total ? { got: ids.size, total } : null };
     }
     async function readAll() {
       if (running) return;
@@ -426,7 +442,8 @@ window.__csMain = async (csExt) => {
           const RV = rev === 'Y' ? 'Reverse' : 'normali';
           // prima pagina: se c'è scritto "300+ Risultati" lavoro subito per Edizione
           const a = await readPages({ isReverseHolo: rev }, `le offerte ${RV}`, true);
-          if (!a.capped) { list.push(...a.list); okRev[rev] = null; continue; }
+          if (!a.capped && !a.short) { list.push(...a.list); okRev[rev] = null; continue; }
+          if (!a.capped) { list.push(...a.list); okRev[rev] = new Set(); full = false; warn.push(`Offerte ${RV}: lette ${a.short.got} su ${a.short.total} (Cardmarket ha cambiato l'ordine tra le pagine)`); continue; }
           okRev[rev] = new Set();
           // più di 300: leggo set per set (filtro Edizione), i set del gestionale più quelli visti nelle prime pagine
           full = false;
@@ -454,7 +471,8 @@ window.__csMain = async (csExt) => {
             if (other.length && other.length === b.list.length) throw new Error(`il filtro Edizione non funziona (${nm})`);
             list.push(...b.list.filter(o => !o.exp || smp(o.exp) === smp(nm)));
             if (b.capped) warn.push(`${nm} ${RV}: più di 300 offerte, lette solo le prime 300`);
-            if (!b.capped) okRev[rev].add(id);
+            else if (b.short) warn.push(`${nm} ${RV}: lette ${b.short.got} offerte su ${b.short.total} (Cardmarket ha cambiato l'ordine tra le pagine): per questo set niente "Solo nel gestionale"`);
+            if (!b.capped && !b.short) okRev[rev].add(id);
           }
         }
         // la stessa offerta non deve comparire due volte
@@ -485,9 +503,12 @@ window.__csMain = async (csExt) => {
         (byExp[smp(o.exp) + tail] = byExp[smp(o.exp) + tail] || []).push(o);
       });
       const out = [];
+      const claimedSl = new Set(job.items.filter(i => i.sl).map(i => i.sl));
       job.items.forEach(it => {
         const tail = `|${nrm(it.u)}|${it.rev ? 'R' : 'N'}|${it.lang || 'it'}`;
         let os = (it.code && byCode[it.code.toUpperCase() + tail]) || byExp[smp(it.exp) + tail] || [];
+        // le offerte di un prodotto che ha già la sua riga nell'elenco (per indirizzo) non valgono per un'altra riga con lo stesso numero
+        if (!it.sl) os = os.filter(o => !o.sl || !claimedSl.has(o.sl));
         // variante speciale: le offerte di quel prodotto (V1, V2…), Reverse Holo o no (Cardmarket può tenerle fisse su Reverse)
         if (it.sl) {
           const bySl = offers.list.filter(o => o.sl === it.sl && (o.lang || 'it') === (it.lang || 'it') && (isVx(it.v) || !!o.rev === !!it.rev));
@@ -552,17 +573,32 @@ window.__csMain = async (csExt) => {
       const url = s => `/it/Pokemon/Stock/Offers/Singles?${filterQs({ idExpansion: fx.e, isReverseHolo: fx.r, site: s })}`;
       let f = null, doc = null, row = null;
       // pagina in cui l'ho letta, poi le altre pagine dello stesso set
-      const order = [fx.s || 1, ...Array.from({ length: 15 }, (_, i) => i + 1).filter(s => s !== (fx.s || 1))];
-      for (const s of order) {
-        prog(`Apro ${x.o.name} nella sua Edizione (pagina ${s})…`);
-        f = await frameLoad(url(s), visible);
+      // 1° tentativo: filtro Nome con sigla e numero (es. ASC189): una pagina con solo quella carta, che non si sposta
+      const byName = x.o.code && x.o.num && /^[A-Z0-9]{2,6}$/.test(x.o.code);
+      if (byName) {
+        const u0 = `/it/Pokemon/Stock/Offers/Singles?${filterQs({ idExpansion: fx.e, isReverseHolo: fx.r, name: x.o.code + x.o.num, site: 1 })}`;
+        prog(`Apro ${x.o.name} (${x.o.code} ${x.o.num}) su Cardmarket…`);
+        f = await frameLoad(u0, visible);
         try { doc = f.contentDocument; } catch (e) { doc = null; }
-        if (!doc || !doc.body) { f.remove(); return { err: `⚠ Cardmarket non mi lascia aprire la pagina dell'Edizione dentro lo script. Correggi a mano ${x.o.name}.` }; }
-        row = doc.getElementById('stockRow' + x.o.id);
-        if (row) return { f, doc, row, page: s, url: url(s) };
-        const pm = doc.body.textContent.match(/Pagina\s+\d+\s+di\s+(\d+)/i);
-        if (pm && s >= +pm[1] && s !== (fx.s || 1)) break;
-        await sleep(500);
+        row = doc && doc.getElementById('stockRow' + x.o.id);
+        if (row) return { f, doc, row, page: 1, url: u0 };
+        if (f) f.remove();
+      }
+      // poi le pagine dell'Edizione (due giri: con nomi uguali Cardmarket cambia l'ordine tra le pagine)
+      const order = [fx.s || 1, ...Array.from({ length: 15 }, (_, i) => i + 1).filter(s => s !== (fx.s || 1))];
+      for (let round = 1; round <= 2; round++) {
+        if (round === 2) prog(`Non trovo ${x.o.name}: ricontrollo le pagine…`);
+        for (const s of order) {
+          prog(`Apro ${x.o.name} nella sua Edizione (pagina ${s}${round === 2 ? ', secondo giro' : ''})…`);
+          f = await frameLoad(url(s), visible);
+          try { doc = f.contentDocument; } catch (e) { doc = null; }
+          if (!doc || !doc.body) { f.remove(); return { err: `⚠ Cardmarket non mi lascia aprire la pagina dell'Edizione dentro lo script. Correggi a mano ${x.o.name}.` }; }
+          row = doc.getElementById('stockRow' + x.o.id);
+          if (row) return { f, doc, row, page: s, url: url(s) };
+          const pm = doc.body.textContent.match(/Pagina\s+\d+\s+di\s+(\d+)/i);
+          if (pm && s >= +pm[1] && s !== (fx.s || 1)) break;
+          await sleep(500);
+        }
       }
       if (f) f.remove();
       return { err: `⚠ Non trovo la riga di ${x.o.name} su Cardmarket: forse è stata venduta o cambiata. Rileggi le offerte. Mi fermo.` };

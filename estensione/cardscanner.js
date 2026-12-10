@@ -11,7 +11,7 @@ window.__csMain = async (csExt) => {
   // nuovo modello (dati di TCGdex): ogni variante speciale è un prodotto Cardmarket a parte → lettera S + numero prodotto (p),
   // con il nome (vl, es. "Reverse Poké Ball") e la sigla (vb, es. "PB") mandati dal gestionale
   const isVx = v => v === 'S';
-  const VER = '10/12 b';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
+  const VER = '10/12 c';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
   const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;   // "1 copia", "3 copie"
   // ---------- grafica comune dei riquadri (isolata dalla grafica di Cardmarket con lo Shadow DOM) ----------
   const CS_CSS = `
@@ -417,12 +417,14 @@ window.__csMain = async (csExt) => {
         if (!rows.length) break;
       } while (page <= pages && page < 200);
       // Cardmarket ordina per nome: con più offerte dello stesso nome (es. Tromba di Vetro ASC 189 e ASC 260) l'ordine
-      // cambia da una pagina all'altra e un'offerta può comparire due volte e un'altra mai. Se ne mancano rileggo (al massimo 2 volte)
+      // cambia da una pagina all'altra e un'offerta può comparire due volte e un'altra mai (sempre la stessa: rileggere uguale non basta).
+      // Se ne mancano rileggo con un altro ordinamento (Nome Z-A, poi prezzo), così i confini tra le pagine cadono altrove
       const ids = new Set(list.map(o => o.id));
-      for (let round = 1; !capped && total && ids.size < total && round <= 2 && pages > 1; round++) {
+      const SORTS = ['name_desc', 'price_asc', 'price_desc'];
+      for (let round = 1; !capped && total && ids.size < total && round <= SORTS.length && pages > 1; round++) {
         for (let pg = 1; pg <= pages; pg++) {
-          prog(`Leggo ${label}: ${total - ids.size === 1 ? 'manca 1 offerta' : `mancano ${total - ids.size} offerte`}, rileggo (pagina ${pg} di ${pages})…`);
-          const r = await fetch(`/it/Pokemon/Stock/Offers/Singles?${filterQs(Object.assign({}, over, { site: pg }))}`, { credentials: 'include', cache: 'no-store' });
+          prog(`Leggo ${label}: ${total - ids.size === 1 ? 'manca 1 offerta' : `mancano ${total - ids.size} offerte`}, rileggo in un altro ordine (pagina ${pg} di ${pages})…`);
+          const r = await fetch(`/it/Pokemon/Stock/Offers/Singles?${filterQs(Object.assign({}, over, { sortBy: SORTS[round - 1], site: pg }))}`, { credentials: 'include', cache: 'no-store' });
           if (!r.ok) break;
           const rows = parseRows(new DOMParser().parseFromString(await r.text(), 'text/html'), over.isReverseHolo === 'Y');
           rows.forEach(o => { o.fx = { e: over.idExpansion || '0', r: over.isReverseHolo || '0', s: pg }; if (!ids.has(o.id)) { ids.add(o.id); list.push(o); } });

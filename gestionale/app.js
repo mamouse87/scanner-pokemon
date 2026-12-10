@@ -1208,7 +1208,7 @@ function chkSetsParam(fix) {
   Object.values(state.standby || {}).forEach(X => { const e = Object.entries(state.cm).find(([, E]) => simp(E.name) === simp(X.sn)); if (e) ids.add(String(e[0])); });
   const e = [...ids].filter(id => /^\d+$/.test(id)).map(id => [id, state.cm[id]?.name || '']);
   // con "correggi subito": le copie giuste di ogni carta in vendita (lo script abbassa solo quelle in più su Cardmarket)
-  const L = fix ? Object.entries(state.listings).map(([k, l]) => { const r = [k, setCode(l), l.expName || state.cm[l.exp]?.name || '', l.u, info(l).name, l.rev ? 1 : 0, l.lang || 'it', l.q]; const sl = slOfL(l); if (sl) r.push(sl); return r; }) : undefined;
+  const L = fix ? Object.entries(state.listings).map(([k, l]) => { const r = [k, setCode(l), l.expName || state.cm[l.exp]?.name || '', l.u, info(l).name, l.rev ? 1 : 0, l.lang || 'it', l.q]; const sl = slOfL(l); if (sl || l.vp) r.push(sl || ''); if (l.vp) r.push(1); return r; }) : undefined;   // (9° = indirizzo del prodotto, 10° = variante speciale)
   return encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({ e, L })))));
 }
 function openStockCheck() {

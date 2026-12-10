@@ -1057,11 +1057,19 @@ function importCheckFromHash() {
     Object.entries(by).forEach(([set, a]) => logOp('quantita', set, `Controllo: copie corrette su Cardmarket (vale il gestionale): ${a.join(', ')}`, null));
     setTimeout(() => toast(`Copie corrette su Cardmarket durante il controllo: ${d.fixed.filter(r => !r.zero).length}`), 1500);
   }
+  logAnom(d.an, 'controllo con correzione');
   state.chkAt = chk.at; softSave();
   selected = '__chk';
   const n = chkDiffs().length;
   setTimeout(() => toast(n ? `Controllo con Cardmarket: ${n} differenze da guardare` : 'Controllo con Cardmarket: tutto allineato ✔'), 300);
   return true;
+}
+/** fotografia dello script (10/12): carte FUORI dall'elenco che durante il giro hanno perso copie su Cardmarket → registro e avviso */
+function logAnom(an, name) {
+  if (!Array.isArray(an) || !an.length) return;
+  const t = an.map(a => `${a.c || ''}${a.u} ${a.n || ''}${a.r ? ' R' : ''} (${a.x || ''}) ${a.from} → ${a.to ? a.to : 'sparita'}`).join(', ');
+  logOp('quantita', '', `⚠ Fotografia delle offerte${name ? ` (${name})` : ''}: durante il giro dello script hanno perso copie su Cardmarket ${pl(an.length, 'carta che non era', 'carte che non erano')} nell'elenco: ${t}`, null);
+  setTimeout(() => alert(`⚠ Durante il giro dello script su Cardmarket sono cambiate ${pl(an.length, 'offerta che non era', 'offerte che non erano')} nell'elenco:\n\n${an.map(a => `• ${a.c || ''} ${a.u} ${a.n || ''}${a.r ? ' Reverse' : ''}: ${a.from} → ${a.to || 'sparita'}`).join('\n')}\n\nSe non le hai vendute nel frattempo, segnalalo: è scritto anche nel Registro.`), 400);
 }
 /** differenze tra magazzino e offerte lette: [{type, k?, l?, os, ...}] */
 function chkDiffs() {
@@ -3784,6 +3792,7 @@ function importEditFromHash() {
     (d.res || []).forEach(r => { const L = state.listings[r.k] || todoL(r.k); const set = L ? (L.expName || state.cm[L.exp]?.name || '') : '';
       (txtQ[set] = txtQ[set] || []).push(`${L ? cardTxt(L) : r.k} → ${pl(r.qt, 'copia', 'copie')}${r.zero ? ' (offerta da togliere a mano)' : r.qt === 0 ? ' (offerta tolta da Cardmarket)' : ''}`); if (r.zero) zero.push(L ? cardTxt(L) : r.k); });
     Object.entries(txtQ).forEach(([set, a]) => logOp('quantita', set, `Quantità corrette su Cardmarket (script, ${d.name || ''}): ${a.join(', ')}`, null));
+    logAnom(d.an, d.name);
     chkAfterFix(d.res || []);
     (state.cmTodo || []).filter(td => td.name && td.name === d.name).forEach(td => {
       const ok = new Set((d.res || []).filter(r => !r.zero && r.qt != null).map(r => r.k));
@@ -3811,6 +3820,7 @@ function importEditFromHash() {
     n++; copies += L.q;
   });
   Object.entries(txt).forEach(([set, a]) => logOp('prezzo', set, `Prezzi cambiati su Cardmarket (script, ${d.name || ''}): ${a.join(', ')}`, null));
+  logAnom(d.an, d.name);
   chkAfterFix((d.res || []).filter(r => state.listings[r.k]));
   save();
   setTimeout(() => toast(n ? `Prezzi aggiornati: ${pl(n, 'offerta', 'offerte')} (${pl(copies, 'copia', 'copie')}) cambiate su Cardmarket` : 'Nessun prezzo da aggiornare'), 300);

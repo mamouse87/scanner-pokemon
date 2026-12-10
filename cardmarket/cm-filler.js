@@ -10,7 +10,7 @@
   // nuovo modello (dati di TCGdex): ogni variante speciale è un prodotto Cardmarket a parte → lettera S + numero prodotto (p),
   // con il nome (vl, es. "Reverse Poké Ball") e la sigla (vb, es. "PB") mandati dal gestionale
   const isVx = v => v === 'S';
-  const VER = '4/12';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
+  const VER = '10/12';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
   const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;   // "1 copia", "3 copie"
   // ---------- grafica comune dei riquadri (isolata dalla grafica di Cardmarket con lo Shadow DOM) ----------
   const CS_CSS = `
@@ -298,9 +298,10 @@
       if (check) return renderCheck();
       R.querySelector('.hd .m').textContent = 'Cambia prezzi';
       const m = matchAll();
-      const found = m.filter(x => x.o), miss = m.filter(x => !x.o);
+      // (x.gone: da portare a 0 e già sparita da Cardmarket → fatta)
+      const found = m.filter(x => x.o || x.gone), miss = m.filter(x => !x.o && !x.gone);
       const isQ = job && job.type === 'qty';
-      const fatte = m.filter(x => x.o && (x.st === 'ok' || x.st === 'same' || x.st === 'zero'));
+      const fatte = m.filter(x => (x.o || x.gone) && (x.st === 'ok' || x.st === 'same' || x.st === 'zero'));
       const todo = m.filter(x => x.o && x.st !== 'ok' && x.st !== 'same' && x.st !== 'zero');
       const step = !job ? 0 : !offers ? 0 : todo.length ? 1 : 2;
       const sentOk = job && done.__sent;
@@ -318,7 +319,7 @@
       R.getElementById('pnIn').innerHTML = (job ? stepsHtml(['Leggi le offerte', isQ ? 'Correggi le quantità' : 'Cambia i prezzi', 'Invia al gestionale'], step, sentOk ? 3 : step) : '') + `<div class="bd">
         ${job ? `<div class="card info"><div class="nm">${escH(job.name)}</div>
             ${isQ ? `<div>${pl(job.items.length, 'carta', 'carte')} · porto le <b>copie</b> su Cardmarket a quelle del gestionale</div>
-            <div class="mut">Il prezzo non cambia. Le offerte che devono scendere a 0 copie le togli tu da Cardmarket (lo script non cancella offerte).</div>`
+            <div class="mut">Il prezzo non cambia. Le offerte che scendono a 0 copie spariscono da Cardmarket. Alla fine lo script rilegge le offerte e controlla che tutto sia stato salvato.</div>`
             : `<div>${pl(job.items.length, 'offerta', 'offerte')} da cambiare · nuovo prezzo <b>${ruleTxt(job)}</b></div>
             <div class="mut">Il gestionale ha calcolato il prezzo di ogni carta, Normali e Reverse separate.</div>`}</div>`
           : `<div class="card warn"><b>Nessun elenco di prezzi.</b><br>Nel gestionale premi <b>✏️ Cambia prezzi su Cardmarket</b>, scegli il prezzo e premi "Apri le mie offerte": poi premi di nuovo questo pulsante.</div>
@@ -332,7 +333,7 @@
           <div><div class="tabs"><button class="tab ${tab === 'todo' ? 'on' : ''}" data-t="todo">Da fare (${todo.length})</button><button class="tab ${tab === 'done' ? 'on' : ''}" data-t="done">Fatte (${fatte.length})</button><button class="tab ${tab === 'miss' ? 'on' : ''}" data-t="miss">Non trovate (${miss.length})</button></div>
             <div class="list">${listOf.length ? listOf.map(x => `<div class="li"><span class="c">${escH((x.it.code || '') + ' ' + x.it.u)}${isVx(x.it.v) ? ' <span class="rv" style="background:#d99a00">' + escH(x.it.vb || 'SP') + '</span>' : x.it.rev ? ' <span class="rv">R</span>' : ''}</span>
               <span class="n">${escH(x.it.n || x.o?.name || '')}</span>
-              <span class="p">${x.it.qt != null ? `${x.o ? x.o.qty : '—'} → <b>${pl(x.tq ?? x.it.qt, 'copia', 'copie')}</b>` : `${x.o ? eur(x.o.price) : eur(x.it.old)} → <b>${eur(x.it.price)}</b>`} ${!x.o ? '' : x.st === 'zero' ? '<span class="pill err">togli a mano</span>' : x.st === 'ok' ? '<span class="pill ok">fatto</span>' : x.st === 'same' ? '<span class="pill ok">già così</span>' : x.st === 'skip' ? '<span class="pill oth">saltata</span>' : x.st === 'err' ? '<span class="pill err">errore</span>' : ''}</span>
+              <span class="p">${x.it.qt != null ? `${x.o ? x.o.qty : '—'} → <b>${pl(x.tq ?? x.it.qt, 'copia', 'copie')}</b>` : `${x.o ? eur(x.o.price) : eur(x.it.old)} → <b>${eur(x.it.price)}</b>`} ${x.gone ? '<span class="pill ok">tolta</span>' : !x.o ? '' : x.st === 'chk' ? '<span class="pill oth">da controllare</span>' : x.st === 'zero' ? '<span class="pill err">togli a mano</span>' : x.st === 'ok' ? '<span class="pill ok">fatto</span>' : x.st === 'same' ? '<span class="pill ok">già così</span>' : x.st === 'skip' ? '<span class="pill oth">saltata</span>' : x.st === 'err' ? '<span class="pill err">errore</span>' : ''}</span>
               ${!x.o || (x.st === 'err' && x.why) ? `<span class="why">${escH(x.why || '')}</span>` : ''}</div>`).join('')
               : `<div class="mut" style="padding:10px 2px">${tab === 'todo' ? 'Nessuna offerta da cambiare.' : tab === 'done' ? 'Ancora nessuna.' : 'Tutte le carte dell\'elenco sono su Cardmarket.'}</div>`}</div></div>
           ${todo.length && unsent.length ? `<div class="row"><button class="sec" id="oSend">📤 Invia al gestionale le ${fatte.length} già cambiate</button></div>` : ''}`
@@ -394,7 +395,7 @@
       const list = []; let page = 1, pages = 1, capped = false, doc0 = null;
       do {
         prog(`Leggo ${label}: pagina ${page} di ${pages}${capped ? '+' : ''}…`);
-        const r = await fetch(`/it/Pokemon/Stock/Offers/Singles?${filterQs(Object.assign({}, over, { site: page }))}`, { credentials: 'include' });
+        const r = await fetch(`/it/Pokemon/Stock/Offers/Singles?${filterQs(Object.assign({}, over, { site: page }))}`, { credentials: 'include', cache: 'no-store' });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
         if (!doc0) doc0 = doc;
@@ -492,6 +493,8 @@
           // carta normale: se per indirizzo non la trovo, resta l'abbinamento per sigla e numero (come prima)
           if (bySl.length || isVx(it.v)) os = bySl;
         }
+        // da portare a 0 e su Cardmarket non c'è (offerte appena lette): è già a posto
+        if (!os.length && it.qt === 0) { out.push({ it, o: null, tq: 0, st: 'same', gone: 1 }); return; }
         if (!os.length) {
           // perché non c'è? cerco la stessa carta con un'altra variante o lingua
           const same = offers.list.filter(o => nrm(o.num) === nrm(it.u) && ((it.code && o.code === it.code.toUpperCase()) || smp(o.exp) === smp(it.exp)));
@@ -565,8 +568,8 @@
     }
     async function qtyStep(x, auto) {
       const fr = await frameRow(x, !auto);
-      // da portare a 0 e la riga non c'è più in nessuna pagina della sua Edizione: l'offerta è già stata tolta
-      if (fr.err && x.tq === 0 && fr.err.startsWith('⚠ Non trovo la riga')) return 'ok';
+      // da portare a 0 e la riga non c'è più nella sua Edizione: probabilmente già tolta, ma lo dice solo la verifica finale (rilettura)
+      if (fr.err && x.tq === 0 && fr.err.startsWith('⚠ Non trovo la riga')) return 'chk';
       if (fr.err) return fail(fr.err);
       const { f, doc, row } = fr;
       const W = doc.defaultView;
@@ -675,7 +678,7 @@
       // verifica: rileggo la pagina e controllo il prezzo dell'offerta
       await sleep(800);
       try {
-        const r = await fetch(fr.url, { credentials: 'include' });
+        const r = await fetch(fr.url, { credentials: 'include', cache: 'no-store' });
         const d2 = new DOMParser().parseFromString(await r.text(), 'text/html');
         const now = priceOf(d2.getElementById('stockRow' + x.o.id));
         if (now != null && Math.abs(now - target) < 0.005) return 'ok';
@@ -704,9 +707,11 @@
         zOk = confirm(`Con "Conferma automatica" ${zs.length === 1 ? "questa offerta arriva a 0 copie e SPARISCE" : `queste ${zs.length} offerte arrivano a 0 copie e SPARISCONO`} da Cardmarket:\n\n` +
           nm.slice(0, 40).join('\n') + (nm.length > 40 ? `\n… e altre ${nm.length - 40}` : '') + `\n\nOK = le tolgo · Annulla = cambio solo le altre quantità`);
       }
+      let didSome = false;   // qualcosa cambiato in questo giro: alla fine verifica
       for (const x of matchAll()) {
         if (stopReq) break;
         if (!x.o || x.st === 'ok' || x.st === 'same' || x.st === 'zero') continue;
+        didSome = true;
         const key = x.it.k + '#' + x.o.id;
         if (x.tq === 0 && !zOk) continue;
         // copie: il riquadro "Modifica" non le cambia (la sua Quantità dice a quante copie applicare le modifiche);
@@ -716,6 +721,7 @@
           const r = await qtyStep(x, auto);
           done[key] = { st: r, at: new Date().toISOString(), tq: x.tq, ver: r === 'ok' ? 1 : 0, why: r === 'err' ? lastErr : '' }; ls.set(DKEY, done);
           if (r === 'ok') x.o.qty = x.tq;
+          if (r === 'chk') prog(`${x.o.name}: non la trovo più su Cardmarket, la controllo alla fine.`);
           render();
           if (r === 'err') break;
           await sleep(auto ? 3000 : 600);
@@ -732,15 +738,23 @@
       ls.set(OKEY, offers);
       cleanPage();
       running = false; render();
+      // verifica automatica: rileggo le offerte da Cardmarket e conto davvero le copie / i prezzi.
+      // Quello che non è cambiato torna "da fare" (succede se Cardmarket non salva un clic, o con offerte doppie)
+      if (!lastErr && !stopReq && didSome) {
+        prog('Controllo su Cardmarket che le modifiche siano state salvate davvero (rileggo le offerte)…');
+        if (await verify(true)) return;   // qualcosa non è stato salvato: resta il messaggio della verifica
+      }
       const left = matchAll().filter(x => x.o && x.st !== 'ok' && x.st !== 'same' && x.st !== 'zero').length;
       const zero = matchAll().filter(x => x.st === 'zero');
       prog(left ? (lastErr ? `⚠ ${lastErr}` : `Fermo. ${left === 1 ? 'Manca' : 'Mancano'} ${pl(left, 'offerta', 'offerte')}: premi ▶ per continuare.`) : `Finito ✓${zero.length ? ` Togli tu da Cardmarket ${zero.length === 1 ? "l'offerta che va" : 'le ' + zero.length + ' offerte che vanno'} a 0 copie (${zero.map(x => x.o.name).join(', ')}).` : ''} Ogni carta è stata ricontrollata su Cardmarket: premi "📤 Invia al gestionale".`);
     }
 
     // ---- verifica: rilegge le offerte e controlla i prezzi ----
-    async function verify() {
+    async function verify(auto) {
       await readAll();
       if (!offers) return;
+      // offerte sparite (portate a 0): tolgo il segno "da controllare", ci pensa matchAll (non c'è più = a posto)
+      Object.keys(done).forEach(key => { if (key !== '__job' && done[key] && done[key].st === 'chk' && !offers.list.some(o => o.id === key.split('#')[1])) done[key] = { st: 'ok', ver: 1 }; });
       const byId = Object.fromEntries(offers.list.map(o => [o.id, o]));
       let ok = 0, bad = 0;
       Object.keys(done).forEach(key => {
@@ -751,21 +765,28 @@
         const good = done[key].tq != null ? o.qty === done[key].tq : Math.abs(o.price - it.price) < 0.005;
         if (done[key].st === 'zero') return;
         if (good) { done[key] = Object.assign(done[key], { st: 'ok', ver: 1 }); ok++; }
-        else if (done[key].st === 'ok') { done[key] = { st: '', ver: 0 }; bad++; }
+        else if (done[key].st === 'ok' || done[key].st === 'chk') { done[key] = { st: '', ver: 0, why: 'Su Cardmarket non risultava cambiata: la rifaccio' }; bad++; }
       });
       ls.set(DKEY, done); render();
-      prog(`Verifica: ${ok} ${job.type === 'qty' ? 'quantità giuste' : 'prezzi giusti'} su Cardmarket${bad ? `, ${bad} NON cambiati (di nuovo "da fare")` : ''}.`);
+      prog(bad ? `⚠ Verifica su Cardmarket: ${pl(bad, 'offerta non risulta cambiata', 'offerte non risultano cambiate')} (di nuovo "da fare", in alto nell'elenco): premi ▶ per rifarle. ${ok ? `Le altre ${ok} sono giuste.` : ''}`
+        : `Verifica su Cardmarket: tutto giusto ✓ (${pl(ok, job.type === 'qty' ? 'quantità controllata' : 'prezzo controllato', job.type === 'qty' ? 'quantità controllate' : 'prezzi controllati')}). Ora premi "Invia al gestionale".`);
+      return bad;
     }
 
     // ---- invio al gestionale ----
     function send() {
       const res = [];
       const seen = new Set();
-      matchAll().forEach(x => {
-        if (!x.o || (x.st !== 'ok' && x.st !== 'same' && x.st !== 'zero') || seen.has(x.it.k)) return;
+      const M = matchAll();
+      const okSt = y => y.st === 'ok' || y.st === 'same' || y.st === 'zero';
+      M.forEach(x => {
+        if ((!x.o && !x.gone) || !okSt(x) || seen.has(x.it.k)) return;
+        // con più offerte della stessa carta: è a posto solo se lo sono tutte
+        if (M.some(y => y.it.k === x.it.k && y.o && !okSt(y))) return;
         seen.add(x.it.k);
-        const zo = x.it.qt === 0 ? matchAll().filter(y => y.it.k === x.it.k && y.o && y.st === 'ok').map(y => ({ code: y.o.code, num: y.o.num, rev: y.o.rev, lang: y.o.lang })) : null;
-        res.push({ k: x.it.k, qt: x.it.qt ?? null, zo, zero: matchAll().some(y => y.it.k === x.it.k && y.st === 'zero') ? 1 : 0, price: x.it.price, b: x.it.b, o: x.it.o, ref: x.it.ref, at: (done[x.it.k + '#' + x.o.id] || {}).at || new Date().toISOString() });
+        const zo = x.it.qt === 0 ? (x.gone ? [{ code: (x.it.code || '').toUpperCase(), num: x.it.u, rev: !!x.it.rev, lang: x.it.lang || 'it' }]
+          : M.filter(y => y.it.k === x.it.k && y.o && y.st === 'ok').map(y => ({ code: y.o.code, num: y.o.num, rev: y.o.rev, lang: y.o.lang }))) : null;
+        res.push({ k: x.it.k, qt: x.it.qt ?? null, zo, zero: matchAll().some(y => y.it.k === x.it.k && y.st === 'zero') ? 1 : 0, price: x.it.price, b: x.it.b, o: x.it.o, ref: x.it.ref, at: ((x.o && done[x.it.k + '#' + x.o.id]) || {}).at || new Date().toISOString() });
       });
       if (job.fromCheck) {
         // controllo + correzione: mando il controllo (offerte già con le copie corrette) e l'elenco delle correzioni
@@ -1234,7 +1255,7 @@
     for (const rev of ['N', 'Y']) {
       let page = 1, pages = 1;
       do {
-        const r = await fetch(`/it/Pokemon/Stock/Offers/Singles?idExpansion=${encodeURIComponent(idExp)}&isReverseHolo=${rev}&site=${page}`, { credentials: 'include' });
+        const r = await fetch(`/it/Pokemon/Stock/Offers/Singles?idExpansion=${encodeURIComponent(idExp)}&isReverseHolo=${rev}&site=${page}`, { credentials: 'include', cache: 'no-store' });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
         const rows = [...doc.querySelectorAll('[id^="stockRow"]')];

@@ -10,7 +10,7 @@
   // nuovo modello (dati di TCGdex): ogni variante speciale è un prodotto Cardmarket a parte → lettera S + numero prodotto (p),
   // con il nome (vl, es. "Reverse Poké Ball") e la sigla (vb, es. "PB") mandati dal gestionale
   const isVx = v => v === 'S';
-  const VER = '10/12 c';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
+  const VER = '10/12 e';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
   const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;   // "1 copia", "3 copie"
   // ---------- grafica comune dei riquadri (isolata dalla grafica di Cardmarket con lo Shadow DOM) ----------
   const CS_CSS = `
@@ -280,9 +280,9 @@
       render();
       prog(`Lette ${pl(offers.list.length, 'offerta', 'offerte')}. ${fix.length} ${fix.length === 1 ? 'carta ha' : 'carte hanno'} più copie su Cardmarket che nel gestionale: premi ▶ Correggi le quantità. Alla fine "Invia al gestionale" manda anche il controllo.`);
     }
-    function sendCheck(fixed) {
+    function sendCheck(fixed, an) {
       const ex = [], o = offers.list.map(x => { let i = ex.indexOf(x.exp); if (i < 0) i = ex.push(x.exp) - 1; const r = [x.code, x.num, x.rev ? 1 : 0, x.lang, x.qty || 1, x.price, x.name, i]; if (x.sl) r.push(x.sl); return r; });
-      const enc = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, at: offers.at, ex, o, full: offers.full === false ? 0 : 1, rx: offers.rx || [], warn: offers.warn || [], fixed: Array.isArray(fixed) ? fixed : [] }))));
+      const enc = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, at: offers.at, ex, o, full: offers.full === false ? 0 : 1, rx: offers.rx || [], warn: offers.warn || [], fixed: Array.isArray(fixed) ? fixed : [], an: Array.isArray(an) ? an : [] }))));
       toGest('#cmchk=' + encodeURIComponent(enc));
       ls.set('cs_check_sent', check);
       prog(`Inviate ${pl(o.length, 'offerta', 'offerte')} al gestionale ✓ Guarda il risultato nella scheda "Controllo".`);
@@ -317,6 +317,16 @@
       else if (job && todo.length) primary = `<button class="big" id="oGo">${running ? '⏸ Metti in pausa' : isQ ? `▶ Correggi le quantità (${todo.length})` : `▶ Cambia i prezzi (${todo.length})`}</button>`;
       else if (job) primary = sentOk && !unsent.length ? `<button class="big go" disabled>✓ Inviati al gestionale (${fatte.length})</button>`
         : `<button class="big go" id="oSend">📤 Invia al gestionale (${fatte.length})</button>`;
+      // fotografia: carte fuori elenco con meno copie dopo il giro → riquadro rosso, l'invio aspetta "Ho visto"
+      const anom = (job && done.__anom) || [], anomOpen = anom.length && !done.__anomOk;
+      if (anomOpen && /id="oSend"/.test(primary)) primary = '';
+      const anomHtml = !anom.length ? '' : `<div class="card" style="border:2px solid #d33;background:#fff1f1">
+          <div class="nm" style="color:#b00">⚠ Durante questo giro sono cambiate offerte che NON erano nell'elenco</div>
+          <div class="mut">Confronto tra le offerte lette alle ${new Date(done.__anomFrom || Date.now()).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })} e quelle rilette adesso.
+            Se nel frattempo non hai venduto queste carte, manda una foto di questo riquadro.</div>
+          <div style="margin:6px 0">${anom.map(a => `• <b>${escH((a.c || '') + ' ' + a.u)}</b> ${escH(a.n || '')}${a.r ? ' Reverse' : ''} <span class="mut">(${escH(a.x || '')})</span> — ${pl(a.from, 'copia', 'copie')} → ${a.to ? pl(a.to, 'copia', 'copie') : '<b>sparita</b>'}`).join('<br>')}</div>
+          ${anomOpen ? '<button class="big" id="oAnOk" style="background:#fff;border:2px solid #d33;color:#b00">Ho visto: continua</button>' : '<div class="mut">Visto ✓ (l\'elenco va anche nel registro del gestionale).</div>'}
+        </div>`;
       R.getElementById('pnIn').innerHTML = (job ? stepsHtml(['Leggi le offerte', isQ ? 'Correggi le quantità' : 'Cambia i prezzi', 'Invia al gestionale'], step, sentOk ? 3 : step) : '') + `<div class="bd">
         ${job ? `<div class="card info"><div class="nm">${escH(job.name)}</div>
             ${isQ ? `<div>${pl(job.items.length, 'carta', 'carte')} · porto le <b>copie</b> su Cardmarket a quelle del gestionale</div>
@@ -326,6 +336,7 @@
           : `<div class="card warn"><b>Nessun elenco di prezzi.</b><br>Nel gestionale premi <b>✏️ Cambia prezzi su Cardmarket</b>, scegli il prezzo e premi "Apri le mie offerte": poi premi di nuovo questo pulsante.</div>
              <button class="big navy" id="kStart">🔎 Controlla il magazzino con il gestionale</button>`}
         ${msg ? `<div class="msg" id="oProg">${escH(msg)}</div>` : '<div class="msg" id="oProg"></div>'}
+        ${anomHtml}
         ${primary}
         ${job && offers ? `
           <div><div class="stat"><span>Cambiate <b>${fatte.length}</b> di ${found.length}</span><span class="mut">${miss.length ? `${miss.length} non trovate su Cardmarket` : 'tutte trovate'}</span></div>
@@ -352,6 +363,7 @@
       if ($o('oGo')) $o('oGo').onclick = () => { if (running) { stopReq = true; prog('Mi fermo dopo questa carta…'); } else run(); };
       if ($o('oAuto')) $o('oAuto').onchange = () => ls.set('cs_edit_auto', $o('oAuto').checked);
       if ($o('oVer')) $o('oVer').onclick = e => { e.preventDefault(); verify(); };
+      if ($o('oAnOk')) $o('oAnOk').onclick = () => { done.__anomOk = 1; ls.set(DKEY, done); render(); prog('Ora puoi premere "Invia al gestionale": l\'elenco delle offerte cambiate finisce anche nel registro.'); };
       R.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
       if ($o('kStart')) $o('kStart').onclick = () => { check = Date.now(); ls.set('cs_check', check); msg = ''; render(); };
     }
@@ -437,13 +449,14 @@
       if (running) return;
       running = true;
       const list = [], warn = [], okRev = {};   // okRev[rev] = null (lette tutte) oppure Set dei set letti per intero
+      const comp = new Set();   // letture complete: '*|N' (tutte le normali in una volta) o '<set>|N' (un set): serve alla fotografia
       let full = true;
       try {
         for (const rev of ['N', 'Y']) {
           const RV = rev === 'Y' ? 'Reverse' : 'normali';
           // prima pagina: se c'è scritto "300+ Risultati" lavoro subito per Edizione
           const a = await readPages({ isReverseHolo: rev }, `le offerte ${RV}`, true);
-          if (!a.capped && !a.short) { list.push(...a.list); okRev[rev] = null; continue; }
+          if (!a.capped && !a.short) { list.push(...a.list); okRev[rev] = null; comp.add('*|' + rev); continue; }
           if (!a.capped) { list.push(...a.list); okRev[rev] = new Set(); full = false; warn.push(`Offerte ${RV}: lette ${a.short.got} su ${a.short.total} (Cardmarket ha cambiato l'ordine tra le pagine)`); continue; }
           okRev[rev] = new Set();
           // più di 300: leggo set per set (filtro Edizione), i set del gestionale più quelli visti nelle prime pagine
@@ -473,14 +486,14 @@
             list.push(...b.list.filter(o => !o.exp || smp(o.exp) === smp(nm)));
             if (b.capped) warn.push(`${nm} ${RV}: più di 300 offerte, lette solo le prime 300`);
             else if (b.short) warn.push(`${nm} ${RV}: lette ${b.short.got} offerte su ${b.short.total} (Cardmarket ha cambiato l'ordine tra le pagine): per questo set niente "Solo nel gestionale"`);
-            if (!b.capped && !b.short) okRev[rev].add(id);
+            if (!b.capped && !b.short) { okRev[rev].add(id); comp.add(smp(nm) + '|' + rev); }
           }
         }
         // la stessa offerta non deve comparire due volte
         const seen = new Set();
         // set controllati per intero: letti completi sia nelle Normali sia nelle Reverse
         const rx = full ? [] : [...new Set([...(okRev.N || []), ...(okRev.Y || [])])].filter(id => (!okRev.N || okRev.N.has(id)) && (!okRev.Y || okRev.Y.has(id)));
-        offers = { at: new Date().toISOString(), list: list.filter(o => !seen.has(o.id) && seen.add(o.id)), full, rx, warn };
+        offers = { at: new Date().toISOString(), list: list.filter(o => !seen.has(o.id) && seen.add(o.id)), full, rx, warn, comp: [...comp] };
         ls.set(OKEY, offers);
       } catch (e) {
         prog('Errore nella lettura delle offerte: ' + (e.message || e) + '. Riprova tra poco.');
@@ -572,7 +585,21 @@
     async function frameRow(x, visible) {
       const fx = x.o.fx || { e: '0', r: x.o.rev ? 'Y' : 'N', s: 1 };
       const url = s => `/it/Pokemon/Stock/Offers/Singles?${filterQs({ idExpansion: fx.e, isReverseHolo: fx.r, site: s })}`;
-      let f = null, doc = null, row = null;
+      let f = null, doc = null, row = null, seen = 0, same = 0;
+      // la riga per numero d'offerta; se non c'è (Cardmarket a volte cambia il numero dell'offerta) l'unica riga della stessa carta
+      // (sigla, numero, lingua, Reverse, indirizzo) con le stesse copie: in quel caso aggiorno il numero dell'offerta
+      const findRow = d => {
+        const r0 = d.getElementById('stockRow' + x.o.id);
+        if (r0) return r0;
+        const rows = parseRows(d, fx.r === 'Y'); seen += rows.length;
+        const c = rows.filter(o => o.code === x.o.code && nrm(o.num) === nrm(x.o.num) && (o.lang || 'it') === (x.o.lang || 'it') && (!x.o.sl || o.sl === x.o.sl));
+        same += c.length;
+        const c2 = c.length > 1 ? c.filter(o => o.qty === x.o.qty && Math.abs((o.price ?? -1) - (x.o.price ?? -2)) < 0.005) : c;
+        if (c2.length !== 1) return null;
+        prog(`${x.o.name}: su Cardmarket l'offerta ha cambiato numero (${x.o.id} → ${c2[0].id}), la riconosco da carta, copie e prezzo.`);
+        x.o.id = c2[0].id;
+        return d.getElementById('stockRow' + x.o.id);
+      };
       // pagina in cui l'ho letta, poi le altre pagine dello stesso set
       // 1° tentativo: filtro Nome con sigla e numero (es. ASC189): una pagina con solo quella carta, che non si sposta
       const byName = x.o.code && x.o.num && /^[A-Z0-9]{2,6}$/.test(x.o.code);
@@ -581,7 +608,7 @@
         prog(`Apro ${x.o.name} (${x.o.code} ${x.o.num}) su Cardmarket…`);
         f = await frameLoad(u0, visible);
         try { doc = f.contentDocument; } catch (e) { doc = null; }
-        row = doc && doc.getElementById('stockRow' + x.o.id);
+        row = doc && doc.body && findRow(doc);
         if (row) return { f, doc, row, page: 1, url: u0 };
         if (f) f.remove();
       }
@@ -594,7 +621,7 @@
           f = await frameLoad(url(s), visible);
           try { doc = f.contentDocument; } catch (e) { doc = null; }
           if (!doc || !doc.body) { f.remove(); return { err: `⚠ Cardmarket non mi lascia aprire la pagina dell'Edizione dentro lo script. Correggi a mano ${x.o.name}.` }; }
-          row = doc.getElementById('stockRow' + x.o.id);
+          row = findRow(doc);
           if (row) return { f, doc, row, page: s, url: url(s) };
           const pm = doc.body.textContent.match(/Pagina\s+\d+\s+di\s+(\d+)/i);
           if (pm && s >= +pm[1] && s !== (fx.s || 1)) break;
@@ -602,7 +629,7 @@
         }
       }
       if (f) f.remove();
-      return { err: `⚠ Non trovo la riga di ${x.o.name} su Cardmarket: forse è stata venduta o cambiata. Rileggi le offerte. Mi fermo.` };
+      return { err: `⚠ Non trovo la riga di ${x.o.name} su Cardmarket: forse è stata venduta o cambiata. Rileggi le offerte. Mi fermo. (dettagli per l'assistenza: offerta ${x.o.id}, Edizione ${fx.e}, ${fx.r === 'Y' ? 'Reverse' : 'normali'}, ${seen} righe guardate, ${same} della stessa carta)` };
     }
     async function qtyStep(x, auto) {
       const fr = await frameRow(x, !auto);
@@ -745,6 +772,7 @@
         zOk = confirm(`Con "Conferma automatica" ${zs.length === 1 ? "questa offerta arriva a 0 copie e SPARISCE" : `queste ${zs.length} offerte arrivano a 0 copie e SPARISCONO`} da Cardmarket:\n\n` +
           nm.slice(0, 40).join('\n') + (nm.length > 40 ? `\n… e altre ${nm.length - 40}` : '') + `\n\nOK = le tolgo · Annulla = cambio solo le altre quantità`);
       }
+      takeSnap();
       let didSome = false;   // qualcosa cambiato in questo giro: alla fine verifica
       for (const x of matchAll()) {
         if (stopReq) break;
@@ -788,6 +816,33 @@
     }
 
     // ---- verifica: rilegge le offerte e controlla i prezzi ----
+    // ---- fotografia delle offerte (10/12): tutte le offerte prima del giro, riconfrontate dopo la verifica.
+    // Le carte fuori dall'elenco non devono perdere copie: se succede lo script si ferma e lo mostra in rosso.
+    const SKEY = 'cs_snap';
+    const cardKey = o => `${o.code || smp(o.exp)}|${nrm(o.num)}|${o.rev ? 'R' : 'N'}|${o.lang || 'it'}|${o.sl || ''}`;
+    function takeSnap() {
+      if (!job || !offers) return;
+      const cur = ls.get(SKEY, null);
+      if (cur && cur.job === job.name) return;   // già fatta per questo elenco (giro ripreso dopo una pausa)
+      const jobIds = new Set(matchAll().filter(x => x.o).map(x => x.o.id));
+      const jobKeys = [...new Set(offers.list.filter(o => jobIds.has(o.id)).map(cardKey))];
+      ls.set(SKEY, { job: job.name, at: offers.at, comp: offers.comp || null, jobKeys,
+        list: offers.list.map(o => ({ k: cardKey(o), q: o.qty || 0, n: o.name, c: o.code, u: o.num, r: o.rev ? 1 : 0, x: o.exp || '', e: String((o.fx || {}).e || '0') })) });
+    }
+    function compareSnap() {
+      const S = ls.get(SKEY, null);
+      if (!S || !job || S.job !== job.name || !offers) return null;
+      // confronto solo i set (Normali / Reverse) letti per intero in entrambe le letture (oltre 300 o pagine che cambiano ordine: no)
+      if (!S.comp || !offers.comp) return null;
+      const c1 = new Set(S.comp), c2 = new Set(offers.comp);
+      const okC = (x, r) => { const rv = r ? 'Y' : 'N'; return (c1.has('*|' + rv) || c1.has(smp(x) + '|' + rv)) && (c2.has('*|' + rv) || c2.has(smp(x) + '|' + rv)); };
+      const jobKeys = new Set(S.jobKeys), before = {}, after = {};
+      S.list.forEach(o => { if (jobKeys.has(o.k) || !okC(o.x, o.r)) return; (before[o.k] = before[o.k] || Object.assign({}, o, { q: 0 })).q += o.q; });
+      offers.list.forEach(o => { const k = cardKey(o); if (jobKeys.has(k) || !okC(o.exp, o.rev)) return; after[k] = (after[k] || 0) + (o.qty || 0); });
+      const an = [];
+      Object.entries(before).forEach(([k, b]) => { const a = after[k] || 0; if (a < b.q) an.push({ c: b.c, u: b.u, n: b.n, r: b.r, x: b.x, from: b.q, to: a }); });
+      return { an, from: S.at };
+    }
     async function verify(auto) {
       await readAll();
       if (!offers) return;
@@ -805,7 +860,10 @@
         if (good) { done[key] = Object.assign(done[key], { st: 'ok', ver: 1 }); ok++; }
         else if (done[key].st === 'ok' || done[key].st === 'chk') { done[key] = { st: '', ver: 0, why: 'Su Cardmarket non risultava cambiata: la rifaccio' }; bad++; }
       });
+      const cs = compareSnap();
+      if (cs) { done.__anom = cs.an; done.__anomFrom = cs.from; if (!cs.an.length) delete done.__anomOk; }
       ls.set(DKEY, done); render();
+      if (cs && cs.an.length) { prog(`⚠ Fotografia delle offerte: ${pl(cs.an.length, 'carta fuori elenco ha', 'carte fuori elenco hanno')} meno copie di prima. Guarda il riquadro rosso.`); return bad || -1; }
       prog(bad ? `⚠ Verifica su Cardmarket: ${pl(bad, 'offerta non risulta cambiata', 'offerte non risultano cambiate')} (di nuovo "da fare", in alto nell'elenco): premi ▶ per rifarle. ${ok ? `Le altre ${ok} sono giuste.` : ''}`
         : `Verifica su Cardmarket: tutto giusto ✓ (${pl(ok, job.type === 'qty' ? 'quantità controllata' : 'prezzo controllato', job.type === 'qty' ? 'quantità controllate' : 'prezzi controllati')}). Ora premi "Invia al gestionale".`);
       return bad;
@@ -813,6 +871,8 @@
 
     // ---- invio al gestionale ----
     function send() {
+      if ((done.__anom || []).length && !done.__anomOk) { prog('⚠ Prima guarda il riquadro rosso (offerte fuori elenco cambiate) e premi "Ho visto".'); render(); return; }
+      const an = (done.__anom || []).map(a => ({ c: a.c, u: a.u, n: a.n, r: a.r, x: a.x, from: a.from, to: a.to }));
       const res = [];
       const seen = new Set();
       const M = matchAll();
@@ -831,7 +891,7 @@
         ls.set(OKEY, offers);
         check = job.fromCheck;
         const fixed = res.filter(r => r.qt != null).map(r => ({ k: r.k, qt: r.qt, from: (job.items.find(i => i.k === r.k) || {}).from, zero: r.zero, zo: r.zo }));
-        sendCheck(fixed);
+        sendCheck(fixed, an);
         done.__sent = 1; ls.set(DKEY, done);
         job.done = 1; ls.set(EKEY, null); job = null;
         check = 0; ls.set('cs_check', 0);
@@ -840,7 +900,7 @@
         return;
       }
       if (!res.length) { alert(job.type === 'qty' ? 'Nessuna quantità corretta da inviare.' : 'Nessun prezzo cambiato da inviare.'); return; }
-      const enc = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, type: job.type || 'edit', name: job.name, res }))));
+      const enc = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, type: job.type || 'edit', name: job.name, res, an }))));
       toGest('#cmedit=' + encodeURIComponent(enc));
       done.__sent = 1; done.__sentK = res.map(r => r.k); ls.set(DKEY, done);
       prog(`Inviati ${res.length} ${job.type === 'qty' ? 'risultati' : 'prezzi'} al gestionale ✓`);

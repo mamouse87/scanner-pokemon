@@ -10,7 +10,7 @@
   // nuovo modello (dati di TCGdex): ogni variante speciale è un prodotto Cardmarket a parte → lettera S + numero prodotto (p),
   // con il nome (vl, es. "Reverse Poké Ball") e la sigla (vb, es. "PB") mandati dal gestionale
   const isVx = v => v === 'S';
-  const VER = '10/12 e';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
+  const VER = '11/12';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
   const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;   // "1 copia", "3 copie"
   // ---------- grafica comune dei riquadri (isolata dalla grafica di Cardmarket con lo Shadow DOM) ----------
   const CS_CSS = `
@@ -230,7 +230,7 @@
     // elenco nuovo dal gestionale: rileggo le offerte, quelle salvate possono essere vecchie
     if (job && !done.__read) { offers = null; done.__read = 1; ls.set(DKEY, done); }
     let check = +ls.get('cs_check', 0) || 0;   // controllo del magazzino chiesto dal gestionale (ora della richiesta)
-    let running = false, stopReq = false;
+    let running = false, reading = false, stopReq = false;
 
     const { host: P, root: R } = csPanel('Cambia prezzi');
     window.__csOffers = P;
@@ -313,7 +313,8 @@
       const listOf = tab === 'todo' ? todo : tab === 'done' ? fatte : miss;
       const auto = ls.get('cs_edit_auto', false);
       let primary = '';
-      if (job && !offers) primary = `<button class="big navy" id="oRead">🔎 Leggi le mie offerte</button>`;
+      if (job && reading) primary = `<button class="big navy" disabled>⏳ Leggo le offerte su Cardmarket… aspetta la fine</button>`;
+      else if (job && !offers) primary = `<button class="big navy" id="oRead">🔎 Leggi le mie offerte</button>`;
       else if (job && todo.length) primary = `<button class="big" id="oGo">${running ? '⏸ Metti in pausa' : isQ ? `▶ Correggi le quantità (${todo.length})` : `▶ Cambia i prezzi (${todo.length})`}</button>`;
       else if (job) primary = sentOk && !unsent.length ? `<button class="big go" disabled>✓ Inviati al gestionale (${fatte.length})</button>`
         : `<button class="big go" id="oSend">📤 Invia al gestionale (${fatte.length})</button>`;
@@ -447,7 +448,7 @@
     }
     async function readAll() {
       if (running) return;
-      running = true;
+      running = true; reading = true; render();   // pulsanti spenti mentre leggo (niente invio a metà controllo)
       const list = [], warn = [], okRev = {};   // okRev[rev] = null (lette tutte) oppure Set dei set letti per intero
       const comp = new Set();   // letture complete: '*|N' (tutte le normali in una volta) o '<set>|N' (un set): serve alla fotografia
       let full = true;
@@ -497,11 +498,11 @@
         ls.set(OKEY, offers);
       } catch (e) {
         prog('Errore nella lettura delle offerte: ' + (e.message || e) + '. Riprova tra poco.');
-        running = false; render();
+        running = false; reading = false; render();
         prog('Errore nella lettura delle offerte: ' + (e.message || e) + '. Riprova tra poco.');
         return;
       }
-      running = false;
+      running = false; reading = false;
       render();
       prog(`Lette ${pl(offers.list.length, 'offerta', 'offerte')} (${offers.list.filter(o => o.rev).length} Reverse)` + (offers.full === false ? `, set per set (${offers.rx.length} set).` : '.') + (warn.length ? ' ⚠ ' + warn.join(' · ') : ''));
       if (check) prepareFix();
@@ -871,6 +872,7 @@
 
     // ---- invio al gestionale ----
     function send() {
+      if (running) { prog('⏳ Aspetta la fine del controllo su Cardmarket, poi invia.'); return; }
       if ((done.__anom || []).length && !done.__anomOk) { prog('⚠ Prima guarda il riquadro rosso (offerte fuori elenco cambiate) e premi "Ho visto".'); render(); return; }
       const an = (done.__anom || []).map(a => ({ c: a.c, u: a.u, n: a.n, r: a.r, x: a.x, from: a.from, to: a.to }));
       const res = [];

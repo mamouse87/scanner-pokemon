@@ -1072,23 +1072,29 @@ function logAnom(an, name) {
   setTimeout(() => alert(`⚠ Durante il giro dello script su Cardmarket sono cambiate ${pl(an.length, 'offerta che non era', 'offerte che non erano')} nell'elenco:\n\n${an.map(a => `• ${a.c || ''} ${a.u} ${a.n || ''}${a.r ? ' Reverse' : ''}: ${a.from} → ${a.to || 'sparita'}`).join('\n')}\n\nSe non le hai vendute nel frattempo, segnalalo: è scritto anche nel Registro.`), 400);
 }
 /** differenze tra magazzino e offerte lette: [{type, k?, l?, os, ...}] */
-function chkDiffs() {
-  if (!chk) return [];
+/** offerte dell'ultimo controllo che corrispondono a una carta in vendita (stesso abbinamento di chkDiffs) */
+function chkIndex() {
   // varianti speciali: per numero prodotto (dall'indirizzo dell'offerta), senza guardare la casella Reverse
   // un indirizzo con -V1-/-V2- nella pagina del set può essere anche la carta base: è speciale solo se il prodotto è una variante speciale
   const vxSet = new Set([...Object.values(state.listings), ...Object.values(state.standby || {})].filter(x => x.vp).map(x => String(x.vp)));
   const bySl = pidBySlug(), ovp = o => { if (!o.sl) return null; const p = bySl[o.sl]; return p ? (vxSet.has(p) ? p : null) : isSupName(o.exp) ? 'S:' + o.sl : null; };
   const tailOf = (num, rev, lang, vp) => `|${norm(num)}|${vp ? 'X' + vp : rev ? 'R' : 'N'}|${lang || 'it'}`;
-  const byCode = {}, byExp = {}, used = new Set();
+  const byCode = {}, byExp = {};
   chk.list.forEach(o => {
     const t = tailOf(o.num, o.rev, o.lang, ovp(o));
     if (o.code) (byCode[o.code + t] = byCode[o.code + t] || []).push(o);
     if (o.exp) (byExp[simp(o.exp) + t] = byExp[simp(o.exp) + t] || []).push(o);
   });
+  const osOf = l => { const t = tailOf(l.u, l.rev, l.lang, l.vp), code = String(setCode(l) || '').toUpperCase();
+    return (code && byCode[code + t]) || byExp[simp(l.expName || state.cm[l.exp]?.name) + t] || []; };
+  return { osOf, ovp, tailOf };
+}
+function chkDiffs() {
+  if (!chk) return [];
+  const { osOf, ovp, tailOf } = chkIndex(), used = new Set();
   const out = [];
   for (const [k, l] of Object.entries(state.listings)) {
-    const t = tailOf(l.u, l.rev, l.lang, l.vp), code = String(setCode(l) || '').toUpperCase();
-    const os = (code && byCode[code + t]) || byExp[simp(l.expName || state.cm[l.exp]?.name) + t] || [];
+    const os = osOf(l);
     os.forEach(o => used.add(o));
     // messa in vendita (o aggiunte copie) dopo il controllo: quel controllo non la poteva vedere, non la segnalo
     if (l.date && /T/.test(l.date) && Date.parse(l.date) > Date.parse(chk.at)) continue;
@@ -1845,8 +1851,11 @@ function renderLog() {
       const who = s0.file === 'Ordine a mano' ? `Ordine a mano (${OT[s0.source] || s0.source})` : s0.order ? `Ordine #${s0.order}` : s0.source === 'Scambio' ? 'Scambio alla pari' : s0.source && s0.source !== 'Cardmarket' ? 'Vendita diretta' : 'Venduta';
       // le vendite dirette e gli ordini a mano hanno data e ora; quelle dai PDF di Cardmarket solo il giorno
       const full = String(s0.date || '').includes('T');
-      ev.push({ at: (s0.order && orderAt[s0.order]) || (full ? s0.date : s0.date ? s0.date + 'T23:59:00' : ''), day: full ? new Date(s0.date).toLocaleDateString('sv-SE') : s0.date, t: 'venduta', set: s0.expName,
-        txt: `${who}${s0.buyer ? ` (${s0.buyer})` : ''}: ${q} ${q === 1 ? 'copia' : 'copie'}${v ? ', ' + eur(r2(v)) : ''}`, q,
+      // ordine caricato dal PDF: lo metto nel giorno in cui l'hai registrato (come le altre righe del registro), con la data di pagamento nel testo
+      const regAt = s0.order && orderAt[s0.order], payDay = full ? new Date(s0.date).toLocaleDateString('sv-SE') : s0.date;
+      const regDay = regAt ? new Date(regAt).toLocaleDateString('sv-SE') : null;
+      ev.push({ at: regAt || (full ? s0.date : s0.date ? s0.date + 'T23:59:00' : ''), day: regDay || payDay, t: 'venduta', set: s0.expName,
+        txt: `${who}${s0.buyer ? ` (${s0.buyer})` : ''}: ${q} ${q === 1 ? 'copia' : 'copie'}${v ? ', ' + eur(r2(v)) : ''}${regDay && payDay && regDay !== payDay ? ` · pagato il ${new Date(payDay + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'numeric' })}` : ''}`, q,
         d: a.map(s => `${s.num}${vTag(s)} ${s.name || ''} ×${s.q}${s.price != null ? ' a ' + eur(s.price) : ''}`) });
     });
   }
@@ -3124,7 +3133,19 @@ function sell(k, q, source, file, price, date, meta) {
   if (!L) return;
   const c = state.cm[L.exp]?.cards?.[L.p] || {};
   const n = Math.min(q, L.q);
+  // venduta su Cardmarket: Cardmarket toglie da solo le copie dall'offerta. Le tolgo anche dall'ultimo controllo,
+  // altrimenti la carta risulterebbe "Solo su Cardmarket" (o con copie in più) fino al controllo successivo.
+  // Tolgo solo le copie che il controllo ha in più rispetto al gestionale dopo la vendita: se l'ordine era già
+  // stato fatto prima del controllo, quelle copie nel controllo non ci sono già più e non tocco niente.
+  const os = source === 'Cardmarket' && chk ? chkIndex().osOf(L) : [];
   L.q -= n;
+  if (os.length) {
+    let red = Math.min(q, os.reduce((a, o) => a + o.q, 0) - Math.max(0, L.q));
+    // prima le offerte allo stesso prezzo della vendita
+    [...os].sort((x, y) => Math.abs((x.price ?? 0) - (price ?? L.price ?? 0)) - Math.abs((y.price ?? 0) - (price ?? L.price ?? 0)))
+      .forEach(o => { if (red <= 0) return; const t = Math.min(o.q, red); o.q -= t; red -= t; });
+    chk.list = chk.list.filter(o => o.q > 0);
+  }
   if (meta?.force) n0 = q; else n0 = n;
   state.sold.push({ date: date || today(), listed: L.date, p: L.p, exp: L.exp, expName: L.expName, name: c.n || '', num: L.u || c.u || '', rev: L.rev, lang: L.lang, q: n0,
     price: price != null ? price : L.price, source, file: file || '', order: meta?.order || '', buyer: meta?.buyer || '', took: n, ...(L.vp ? { vp: L.vp, vl: L.vl, vs: L.vs } : {}) });

@@ -1045,7 +1045,7 @@ function importCheckFromHash() {
   history.replaceState(null, '', location.pathname);
   let d;
   try { d = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); } catch (e) { alert('Elenco delle offerte non leggibile.'); return true; }
-  const list = (d.o || []).map(r => Object.assign({ code: String(r[0] || '').toUpperCase(), num: r[1], rev: !!r[2], lang: r[3] || 'it', q: +r[4] || 1, price: r[5], name: r[6] || '', exp: (d.ex || [])[r[7]] || '' }, r[8] ? { sl: String(r[8]) } : {}));
+  const list = chkListOf(d);
   if (!list.length) { alert('Lo script non ha letto nessuna offerta: controllo non fatto. Riprova da "Le mie offerte".'); return true; }
   // lettura parziale (più di 300 offerte): ho letto solo i set in rx, per gli altri non segnalo "solo nel gestionale"
   chk = { at: d.at || new Date().toISOString(), list, rx: d.full === 0 ? (d.rx || []).map(String) : null, warn: d.warn || [] };
@@ -1063,6 +1063,21 @@ function importCheckFromHash() {
   const n = chkDiffs().length;
   setTimeout(() => toast(n ? `Controllo con Cardmarket: ${n} differenze da guardare` : 'Controllo con Cardmarket: tutto allineato ✔'), 300);
   return true;
+}
+/** offerte lette dallo script (formato compatto di '#cmchk=') → elenco del controllo */
+function chkListOf(d) {
+  return (d.o || []).map(r => Object.assign({ code: String(r[0] || '').toUpperCase(), num: r[1], rev: !!r[2], lang: r[3] || 'it', q: +r[4] || 1, price: r[5], name: r[6] || '', exp: (d.ex || [])[r[7]] || '' }, r[8] ? { sl: String(r[8]) } : {}));
+}
+/** 12/12: il cambio prezzi / la correzione delle copie rilegge tutte le offerte alla fine (verifica).
+ *  Quella lettura è un controllo completo: diventa l'ultimo controllo con Cardmarket (senza cambiare scheda) */
+function chkFromVerify(c, name) {
+  const list = c ? chkListOf(c) : [];
+  if (!list.length) return false;
+  chk = { at: c.at || new Date().toISOString(), list, rx: c.full === 0 ? (c.rx || []).map(String) : null, warn: c.warn || [], src: 'verifica' };
+  state.chkAt = chk.at;
+  const n = chkDiffs().length;
+  logOp('quantita', '', `Controllo con Cardmarket aggiornato dalla verifica dello script (${name || ''}): ${pl(list.length, 'offerta letta', 'offerte lette')}, ${n ? pl(n, 'differenza', 'differenze') + ' da guardare nella scheda Controllo' : 'tutto allineato ✔'}`, null);
+  return n;
 }
 /** fotografia dello script (10/12): carte FUORI dall'elenco che durante il giro hanno perso copie su Cardmarket → registro e avviso */
 function logAnom(an, name) {
@@ -1284,7 +1299,7 @@ function renderChk() {
     ${chk ? `<div class="figs"><div class="fig ${all.length ? 'f-hi' : 'f-ok'}"><b>${all.length}</b><span>${all.length === 1 ? 'differenza' : 'differenze'}</span></div>
       <div class="fig"><b>${chk.list.length}</b><span>offerte su Cardmarket · ${pl(chk.list.reduce((a, o) => a + o.q, 0), 'copia', 'copie')}</span></div>
       <div class="fig"><b>${nL}</b><span>righe nel gestionale · ${pl(qL, 'copia', 'copie')}</span></div>
-      <div class="fig"><b>${old === 0 ? 'oggi' : old === 1 ? 'ieri' : old + ' gg fa'}</b><span>ultimo controllo · ${fmtDT(chk.at)}</span></div></div>
+      <div class="fig"><b>${old === 0 ? 'oggi' : old === 1 ? 'ieri' : old + ' gg fa'}</b><span>ultimo controllo · ${fmtDT(chk.at)}${chk.src === 'verifica' ? ' (dalla verifica dello script)' : ''}</span></div></div>
     ${(chk.warn || []).length ? `<div class="notice var"><span>⚠ ${esc(chk.warn.join(' · '))}</span></div>` : ''}
     ${chk.rx ? `<div class="notice" style="background:#eef4ff;border:1px solid #cddcf5"><span>Su Cardmarket avevi più di 300 offerte: lo script le ha lette set per set (${chk.rx.length} set). Le carte "Solo nel gestionale" sono controllate solo per quei set.</span></div>` : ''}
     ${old >= 1 ? `<div class="notice var"><span>Le offerte sono state lette ${old === 1 ? 'ieri' : old + ' giorni fa'}: se nel frattempo hai venduto o messo in vendita carte, fai un nuovo controllo prima di correggere.</span></div>` : ''}
@@ -3815,6 +3830,7 @@ function importEditFromHash() {
     Object.entries(txtQ).forEach(([set, a]) => logOp('quantita', set, `Quantità corrette su Cardmarket (script, ${d.name || ''}): ${a.join(', ')}`, null));
     logAnom(d.an, d.name);
     chkAfterFix(d.res || []);
+    const nC = chkFromVerify(d.chk, d.name);
     (state.cmTodo || []).filter(td => td.name && td.name === d.name).forEach(td => {
       const ok = new Set((d.res || []).filter(r => !r.zero && r.qt != null).map(r => r.k));
       td.rows = td.rows.filter(r => !ok.has(r.k));
@@ -3822,7 +3838,7 @@ function importEditFromHash() {
     });
     state.cmTodo = (state.cmTodo || []).filter(td => td.rows.length);
     save();
-    setTimeout(() => toast(`Quantità corrette su Cardmarket: ${(d.res || []).length}${zero.length ? ` · da togliere a mano: ${zero.join(', ')}` : ''}`), 300);
+    setTimeout(() => toast(`Quantità corrette su Cardmarket: ${(d.res || []).length}${zero.length ? ` · da togliere a mano: ${zero.join(', ')}` : ''}${nC === false ? '' : nC ? ` · Controllo aggiornato: ${pl(nC, 'differenza', 'differenze')}` : ' · Controllo aggiornato: tutto allineato ✔'}`), 300);
     return true;
   }
   let n = 0, copies = 0;
@@ -3843,8 +3859,10 @@ function importEditFromHash() {
   Object.entries(txt).forEach(([set, a]) => logOp('prezzo', set, `Prezzi cambiati su Cardmarket (script, ${d.name || ''}): ${a.join(', ')}`, null));
   logAnom(d.an, d.name);
   chkAfterFix((d.res || []).filter(r => state.listings[r.k]));
+  const nC = chkFromVerify(d.chk, d.name);   // dopo i prezzi nuovi: le carte appena cambiate risultano già allineate
   save();
-  setTimeout(() => toast(n ? `Prezzi aggiornati: ${pl(n, 'offerta', 'offerte')} (${pl(copies, 'copia', 'copie')}) cambiate su Cardmarket` : 'Nessun prezzo da aggiornare'), 300);
+  setTimeout(() => toast((n ? `Prezzi aggiornati: ${pl(n, 'offerta', 'offerte')} (${pl(copies, 'copia', 'copie')}) cambiate su Cardmarket` : 'Nessun prezzo da aggiornare') +
+    (nC === false ? '' : nC ? ` · Controllo aggiornato: ${pl(nC, 'differenza', 'differenze')}` : ' · Controllo aggiornato: tutto allineato ✔')), 300);
   return true;
 }
 

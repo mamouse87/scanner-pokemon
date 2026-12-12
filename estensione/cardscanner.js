@@ -11,7 +11,7 @@ window.__csMain = async (csExt) => {
   // nuovo modello (dati di TCGdex): ogni variante speciale è un prodotto Cardmarket a parte → lettera S + numero prodotto (p),
   // con il nome (vl, es. "Reverse Poké Ball") e la sigla (vb, es. "PB") mandati dal gestionale
   const isVx = v => v === 'S';
-  const VER = '11/12';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
+  const VER = '12/12';   // versione mostrata nei riquadri (una sola, da aggiornare a ogni rilascio)
   const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;   // "1 copia", "3 copie"
   // ---------- grafica comune dei riquadri (isolata dalla grafica di Cardmarket con lo Shadow DOM) ----------
   const CS_CSS = `
@@ -281,9 +281,14 @@ window.__csMain = async (csExt) => {
       render();
       prog(`Lette ${pl(offers.list.length, 'offerta', 'offerte')}. ${fix.length} ${fix.length === 1 ? 'carta ha' : 'carte hanno'} più copie su Cardmarket che nel gestionale: premi ▶ Correggi le quantità. Alla fine "Invia al gestionale" manda anche il controllo.`);
     }
-    function sendCheck(fixed, an) {
+    // offerte lette, in forma compatta (per il controllo con Cardmarket nel gestionale)
+    function packOffers() {
       const ex = [], o = offers.list.map(x => { let i = ex.indexOf(x.exp); if (i < 0) i = ex.push(x.exp) - 1; const r = [x.code, x.num, x.rev ? 1 : 0, x.lang, x.qty || 1, x.price, x.name, i]; if (x.sl) r.push(x.sl); return r; });
-      const enc = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, at: offers.at, ex, o, full: offers.full === false ? 0 : 1, rx: offers.rx || [], warn: offers.warn || [], fixed: Array.isArray(fixed) ? fixed : [], an: Array.isArray(an) ? an : [] }))));
+      return { at: offers.at, ex, o, full: offers.full === false ? 0 : 1, rx: offers.rx || [], warn: offers.warn || [] };
+    }
+    function sendCheck(fixed, an) {
+      const P = packOffers(), o = P.o;
+      const enc = btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({ v: 1 }, P, { fixed: Array.isArray(fixed) ? fixed : [], an: Array.isArray(an) ? an : [] })))));
       toGest('#cmchk=' + encodeURIComponent(enc));
       ls.set('cs_check_sent', check);
       prog(`Inviate ${pl(o.length, 'offerta', 'offerte')} al gestionale ✓ Guarda il risultato nella scheda "Controllo".`);
@@ -780,6 +785,7 @@ window.__csMain = async (csExt) => {
         if (stopReq) break;
         if (!x.o || x.st === 'ok' || x.st === 'same' || x.st === 'zero') continue;
         didSome = true;
+        done.__lastChg = new Date().toISOString();   // le offerte lette prima di questo momento non valgono come controllo
         const key = x.it.k + '#' + x.o.id;
         if (x.tq === 0 && !zOk) continue;
         // copie: il riquadro "Modifica" non le cambia (la sua Quantità dice a quante copie applicare le modifiche);
@@ -846,8 +852,10 @@ window.__csMain = async (csExt) => {
       return { an, from: S.at };
     }
     async function verify(auto) {
+      const at0 = offers && offers.at;
       await readAll();
       if (!offers) return;
+      if (offers.at === at0) return 1;   // lettura non riuscita (resta il messaggio d'errore): non verifico con le offerte vecchie
       // offerte sparite (portate a 0): tolgo il segno "da controllare", ci pensa matchAll (non c'è più = a posto)
       Object.keys(done).forEach(key => { if (key !== '__job' && done[key] && done[key].st === 'chk' && !offers.list.some(o => o.id === key.split('#')[1])) done[key] = { st: 'ok', ver: 1 }; });
       const byId = Object.fromEntries(offers.list.map(o => [o.id, o]));
@@ -903,7 +911,9 @@ window.__csMain = async (csExt) => {
         return;
       }
       if (!res.length) { alert(job.type === 'qty' ? 'Nessuna quantità corretta da inviare.' : 'Nessun prezzo cambiato da inviare.'); return; }
-      const enc = btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, type: job.type || 'edit', name: job.name, res, an }))));
+      // offerte rilette DOPO l'ultima modifica (la verifica finale): valgono come controllo con Cardmarket
+      const fresh = offers && offers.at && (!done.__lastChg || offers.at > done.__lastChg);
+      const enc = btoa(unescape(encodeURIComponent(JSON.stringify(Object.assign({ v: 1, type: job.type || 'edit', name: job.name, res, an }, fresh ? { chk: packOffers() } : {})))));
       toGest('#cmedit=' + encodeURIComponent(enc));
       done.__sent = 1; done.__sentK = res.map(r => r.k); ls.set(DKEY, done);
       prog(`Inviati ${res.length} ${job.type === 'qty' ? 'risultati' : 'prezzi'} al gestionale ✓`);

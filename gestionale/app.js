@@ -3230,14 +3230,16 @@ function varOf(k, L) {
 }
 /** soglia: una differenza conta solo se è di almeno c centesimi E almeno pct % (state.thr) */
 function thrCfg() { return state.thr || (state.thr = { c: 2, pct: 10 }); }
-function bigDiff(a, b) { const d = Math.abs(a - b), t = thrCfg(); return d >= t.c / 100 - 1e-9 && d >= Math.max(a, b) * t.pct / 100 - 1e-9; }
+// base: valore su cui calcolare la percentuale (14/12: per Fuori mercato è il Consigliato, come dice la scritta);
+// senza base, la percentuale è sul più alto dei due (variazioni del prezzo di mercato rispetto al riferimento)
+function bigDiff(a, b, base) { const d = Math.abs(a - b), t = thrCfg(); return d >= t.c / 100 - 1e-9 && d >= (base ?? Math.max(a, b)) * t.pct / 100 - 1e-9; }
 /** carta in vendita fuori mercato: il tuo prezzo è lontano dal Consigliato (oltre la soglia) */
 function outOf(k, L) {
   if (!L || L.price == null) return null;
   const M = mOf(k);
   if (!M || (L.rev && !M.rv) || M.x) return null;
   const C = consOf(M);
-  if (!C || !bigDiff(L.price, C.v)) return null;
+  if (!C || !bigDiff(L.price, C.v, C.v)) return null;
   return { dir: L.price > C.v ? 'hi' : 'lo', cons: C.v, d: r2(L.price - C.v), pct: Math.round((L.price - C.v) / C.v * 100), M };
 }
 const outAll = () => Object.entries(state.listings).map(([k, l]) => ({ k, l, o: outOf(k, l) })).filter(x => x.o);
